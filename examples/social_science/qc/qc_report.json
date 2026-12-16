@@ -62,7 +62,7 @@
       "name": "video:scene_001.mp4",
       "pass": true,
       "detail": {
-        "path": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\research-visual-mcp\\runtime\\four_workflows_v2\\projects\\prj_7633bb1751b7\\renders\\scene_001.mp4",
+        "path": "examples\\social_science\\renders\\scene_001.mp4",
         "passed": true,
         "checks": [
           {
@@ -100,7 +100,7 @@
       "name": "video:scene_002.mp4",
       "pass": true,
       "detail": {
-        "path": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\research-visual-mcp\\runtime\\four_workflows_v2\\projects\\prj_7633bb1751b7\\renders\\scene_002.mp4",
+        "path": "examples\\social_science\\renders\\scene_002.mp4",
         "passed": true,
         "checks": [
           {
@@ -138,7 +138,7 @@
       "name": "video:scene_003.mp4",
       "pass": true,
       "detail": {
-        "path": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\research-visual-mcp\\runtime\\four_workflows_v2\\projects\\prj_7633bb1751b7\\renders\\scene_003.mp4",
+        "path": "examples\\social_science\\renders\\scene_003.mp4",
         "passed": true,
         "checks": [
           {
@@ -176,7 +176,7 @@
       "name": "video:scene_004.mp4",
       "pass": true,
       "detail": {
-        "path": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\research-visual-mcp\\runtime\\four_workflows_v2\\projects\\prj_7633bb1751b7\\renders\\scene_004.mp4",
+        "path": "examples\\social_science\\renders\\scene_004.mp4",
         "passed": true,
         "checks": [
           {
@@ -214,7 +214,7 @@
       "name": "video:scene_005.mp4",
       "pass": true,
       "detail": {
-        "path": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\research-visual-mcp\\runtime\\four_workflows_v2\\projects\\prj_7633bb1751b7\\renders\\scene_005.mp4",
+        "path": "examples\\social_science\\renders\\scene_005.mp4",
         "passed": true,
         "checks": [
           {
@@ -252,7 +252,7 @@
       "name": "video:silent.mp4",
       "pass": true,
       "detail": {
-        "path": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\research-visual-mcp\\runtime\\four_workflows_v2\\projects\\prj_7633bb1751b7\\renders\\silent.mp4",
+        "path": "examples\\social_science\\renders\\silent.mp4",
         "passed": true,
         "checks": [
           {
@@ -294,7 +294,7 @@
       "name": "export:final.mp4",
       "pass": true,
       "detail": {
-        "path": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\research-visual-mcp\\runtime\\four_workflows_v2\\projects\\prj_7633bb1751b7\\exports\\final.mp4",
+        "path": "examples\\social_science\\exports\\final.mp4",
         "passed": true,
         "checks": [
           {

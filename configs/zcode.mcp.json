@@ -3,11 +3,11 @@
     "servers": {
       "research-visual-mcp": {
         "type": "stdio",
-        "command": "C:/Users/admin/.zcode/workspace/draft-23f97b43-4487-42bf-922c-735442f60496/research-visual-mcp/.venv/Scripts/python.exe",
+        "command": "/absolute/path/to/research-visual-mcp/.venv/Scripts/python.exe",
         "args": ["-m", "research_visual_mcp"],
-        "cwd": "C:/Users/admin/.zcode/workspace/draft-23f97b43-4487-42bf-922c-735442f60496/research-visual-mcp",
+        "cwd": "/absolute/path/to/research-visual-mcp",
         "env": {
-          "RV_ROOT": "C:/Users/admin/.research-visual-mcp"
+          "RV_ROOT": "/absolute/path/to/rv-data"
         },
         "timeoutMs": 120000
       }

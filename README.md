@@ -76,7 +76,7 @@ cp .env.example .env
 python -m research_visual_mcp --transport stdio
 ```
 
-ZCode 工作区配置示例（`configs/zcode.mcp.json` 已提供本机可用版本）：
+ZCode 工作区配置示例（`configs/zcode.mcp.json` 是模板，使用前替换为本机绝对路径）：
 
 ```json
 {

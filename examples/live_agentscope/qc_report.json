@@ -1,6 +1,6 @@
 {
   "qwen_concept_cover": {
-    "path": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\research-visual-mcp\\examples\\live_agentscope\\qwen_concept_cover.png",
+    "path": ".\\examples\\live_agentscope\\qwen_concept_cover.png",
     "passed": true,
     "checks": [
       {
@@ -32,7 +32,7 @@
     }
   },
   "qwen_lab_cover": {
-    "path": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\research-visual-mcp\\examples\\live_agentscope\\qwen_lab_cover.png",
+    "path": ".\\examples\\live_agentscope\\qwen_lab_cover.png",
     "passed": true,
     "checks": [
       {
@@ -64,7 +64,7 @@
     }
   },
   "qwen_social_bg": {
-    "path": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\research-visual-mcp\\examples\\live_agentscope\\qwen_social_bg.png",
+    "path": ".\\examples\\live_agentscope\\qwen_social_bg.png",
     "passed": true,
     "checks": [
       {
@@ -96,7 +96,7 @@
     }
   },
   "wan3_neural_t2v": {
-    "path": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\research-visual-mcp\\examples\\live_agentscope\\wan3_neural_t2v.mp4",
+    "path": ".\\examples\\live_agentscope\\wan3_neural_t2v.mp4",
     "passed": true,
     "checks": [
       {
@@ -133,7 +133,7 @@
     "freeze_starts": []
   },
   "wan3_lab_i2v": {
-    "path": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\research-visual-mcp\\examples\\live_agentscope\\wan3_lab_i2v.mp4",
+    "path": ".\\examples\\live_agentscope\\wan3_lab_i2v.mp4",
     "passed": true,
     "checks": [
       {
@@ -170,7 +170,7 @@
     "freeze_starts": []
   },
   "wan3_social_t2v": {
-    "path": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\research-visual-mcp\\examples\\live_agentscope\\wan3_social_t2v.mp4",
+    "path": ".\\examples\\live_agentscope\\wan3_social_t2v.mp4",
     "passed": true,
     "checks": [
       {

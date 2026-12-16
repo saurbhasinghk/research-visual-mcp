@@ -89,7 +89,7 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--reuse-existing", action="store_true", help="reuse an existing project/job when output already exists")
     args = parser.parse_args()
-    load_dotenv(os.getenv("MEDIA_API_ENV", r"C:/Users/admin/.gemini/config/media_api.env"))
+    load_dotenv(os.getenv("MEDIA_API_ENV") or None)
     os.environ.setdefault("RV_ROOT", str(RUNTIME))
 
     from research_visual_mcp.jobs import collect_job, confirm_job, poll_job, preview_job, submit_job
