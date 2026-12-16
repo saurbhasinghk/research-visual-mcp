@@ -1,32 +1,46 @@
 # research-visual-mcp
 
-**把论文、摘要和实验材料变成可审核的科研视觉内容：论文解释视频、graphical abstract / 期刊封面、会议报告视觉、招新 / 科普短视频。**
+> **一句话**：把论文、摘要和实验材料变成可审核的科研视觉内容——论文解释视频、graphical abstract / 期刊封面、会议报告视觉、招新 / 科普短视频。
+>
+> 作者：牛旭东 ｜ 版本：0.1.0 ｜ 领域：AI4S 科研视觉 / MCP 工作流 ｜ 作品链接：`https://github.com/saurbhasinghk/research-visual-mcp`
 
-它是一个本地 **MCP Server**，不是“让 AI 随便画科研图”的提示词集合。核心流程是：
+**结论先行**：普通生图 / 生视频工具能“画得像”，但很难保证“科研不出错、可追溯、可复现”。research-visual-mcp 用 **17 个 MCP 工具**把流程锁成：证据账本 → 分镜校验 → 代码图 / 装饰 B-roll → 付费确认 → QC → 带引用、校验和与 AI 披露的导出。已完成 **4 类科研视觉工作流**、**14 项自动化测试**、MCP stdio / HTTP 冒烟，以及 **6 个真实 AgentScope demo**（qwen-image-3.0 × 3 + wan3.0-video-prime × 3，6/6 QC 通过，全程不调用上传接口）。
 
-> 文献 / 材料 → 证据账本 → 分镜与旁白 → 真实图表 / 代码示意图 / 装饰性 B-roll → 付费生产确认 → QC → 带引用和 AI 披露的导出
+## 一、业务价值：解决什么问题？
 
-## 已实现
+论文组会、开题、会议报告和论文宣传中，科研人员常要反复做讲解视频、graphical abstract、标题页和科普短视频；普通 AI 工具容易编造数据图、漏引用、把示意图伪装成实验结果，生成任务还可能重复扣费。适合：需要做论文汇报、会议视觉、科研短视频的研究生、课题组与科研传播人员。
 
-| 工作流 | 默认规格 | 产出 |
+## 二、解决方案：核心思路
+
+不是提示词集合，而是本地 **MCP Server**：
+
+| 工作流 | 规格 | 产出 |
 |---|---|---|
 | `paper_explainer` | 60–180s，16:9 | 论文讲解视频、字幕、引用、真实图表、代码示意图、装饰 B-roll |
-| `graphical_abstract` | 16:9 / 4:3 / 1:1 | graphical abstract、期刊封面、会议海报；PNG/PDF/SVG |
+| `graphical_abstract` | 16:9 / 4:3 / 1:1 | graphical abstract、期刊封面、会议海报；PNG/PDF |
 | `talk_visuals` | 16:9 | 标题页、章节页、图表页、转场、结束页 |
 | `social_science` | 30–60s，9:16 | 招新 / 科普短视频、钩子、短句字幕、平台安全区 |
 
-当前版本已完成 **17 个 MCP 工具**、四种工作流 preset、离线 fixture 端到端、MCP stdio 与 Streamable HTTP 冒烟测试。已通过 AgentScope 网关完成 6 个真实 demo（`qwen-image-3.0` × 3、`wan3.0-video-prime` × 3，全程未调用上传接口）。注：`wan3.0-video` 在当前网关返回 `ASP.BIZ.MODEL_PRICE_NOT_FOUND`，因此真实 demo 使用可用的 `wan3.0-video-prime`。
+1. **证据先于画面**：`rv_ingest_sources` 建证据账本，旁白、屏幕文字、数字和单位必须映射到 `CLAIM-*` 与来源；
+2. **科研红线内嵌**：真实数据图、显微镜 / 凝胶 / 分子结构禁止 AI 重绘，数据图用代码确定性渲染，AI 只做装饰 B-roll 并强制披露；
+3. **付费安全闸门**：`rv_preview_job → rv_confirm_job → rv_run_job → rv_job_collect`，任务指纹 + 一次性确认，中断可恢复不重投；
+4. **可审核导出**：图像 / 视频 QC、引用清单、文件校验和、AI disclosure 一起打包。
 
-## 科研准确性红线
+## 三、实际效果
 
-1. **证据先生成，画面后生成**：没有 evidence ledger 不能进入分镜 / 生产；
-2. 每条旁白、屏幕文字、数字和单位必须映射到 `CLAIM-*` 与来源页码 / 段落；
-3. 真实数据图、论文图表、显微镜 / 凝胶 / 分子结构默认禁止 AI 重绘；
-4. 数据图、公式、流程图优先用代码确定性渲染；
-5. AI 生成图只用于装饰 / 概念性 B-roll，必须在 manifest 与成片中标注；
-6. 不编造引用、作者、数据集、实验结果或因果结论；
-7. 人工检查点：证据账本 → 分镜 → 试片资产 → 成片；
-8. 导出必须带来源清单、引用、许可证、校验和与 AI 披露。
+- **真实产物**：6 个 AgentScope demo（3 图 + 3 段 5s / 480P 视频，其中 1 段用 qwen-image 返回 URL 作参考图的 I2V，无上传），全部 QC 通过；另有 4 个合成示例覆盖四类工作流，见 `examples/live_agentscope/`。
+- **工程验证**：14 项测试通过；MCP stdio 与 Streamable HTTP 均完成工具列表与调用链冒烟。
+- **三组增益现状（如实）**：尚未完成与“白板 Agent / 简单 Prompt / GitHub 同领域 Top SKILL”的同任务量化对照，因此暂不报分；当前可复核的增量是：相比一次性提示词 / 通用生图工具，本仓库强制提供证据账本、任务确认与恢复、去上传约束、QC 与可校验 manifest——这些是提示词层面难以稳定保证的工程能力。下一步补三臂对照。
+- **已知问题**：当前网关 `wan3.0-video` 返回 `ASP.BIZ.MODEL_PRICE_NOT_FOUND`，真实 demo 使用 `wan3.0-video-prime`。
+
+## 四、引用与致敬
+
+- **原创**：MCP 工具面、证据账本与数字校验、付费确认 / 恢复状态机、四类工作流 preset、QC 与导出 manifest、真实 demo 脚本。
+- **借鉴**：`manhuaju-skills-pack` / `short-drama-produce`（MIT）的 prepare→confirm→run→collect→audit 与任务指纹思想；`media-api-hub` 的 AgentScope / ShyfAI 端点契约；`wan3-prompt-expert` 的提示词契约校验思想；`asset-qc-audit` 与 `ai-drama-studio-wan3` 的 QC 思路；Bohrium CLI；`paper-ready` 的确定性渲染与数字溯源理念；Okabe-Ito 色盲友好配色。未复制第三方代码，详见 `THIRD_PARTY_NOTICES.md`。
+
+**欢迎试用反馈**：欢迎在 GitHub / Gitee 评论区留下真实使用反馈（优缺点均可）并附**玻尔学术码**：`<your-bohr-code>`。有效反馈赠 10,000 光子，高质量反馈赠 30,000 光子。
+
+---
 
 ## MCP 工具
 
