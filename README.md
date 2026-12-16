@@ -38,7 +38,7 @@
 - **原创**：MCP 工具面、证据账本与数字校验、付费确认 / 恢复状态机、四类工作流 preset、QC 与导出 manifest、真实 demo 脚本。
 - **借鉴**：`manhuaju-skills-pack` / `short-drama-produce`（MIT）的 prepare→confirm→run→collect→audit 与任务指纹思想；`media-api-hub` 的 AgentScope / ShyfAI 端点契约；`wan3-prompt-expert` 的提示词契约校验思想；`asset-qc-audit` 与 `ai-drama-studio-wan3` 的 QC 思路；Bohrium CLI；`paper-ready` 的确定性渲染与数字溯源理念；Okabe-Ito 色盲友好配色。未复制第三方代码，详见 `THIRD_PARTY_NOTICES.md`。
 
-**欢迎试用反馈**：欢迎在 GitHub / Gitee 评论区留下真实使用反馈（优缺点均可）并附**玻尔学术码**：`<your-bohr-code>`。有效反馈赠 10,000 光子，高质量反馈赠 30,000 光子。
+**欢迎试用反馈**：欢迎在 GitHub / Gitee 评论区留下真实使用反馈（优缺点均可）并附**玻尔学术码**：`8aifbchk`。有效反馈赠 10,000 光子，高质量反馈赠 30,000 光子。
 
 ---
 
