@@ -1,0 +1,57 @@
+{
+  "project_id": "prj_829164ce8147",
+  "generated_at": "2026-12-16T22:31:50+0800",
+  "provider": "AgentScope",
+  "upload_endpoint_used": false,
+  "files": [
+    {
+      "path": "qwen_concept_cover.png",
+      "bytes": 2339911,
+      "sha256": "09f378cd8ef477f5520f768e009f5aa90dbf2e653d146b924f08d1f4771605e7",
+      "kind": "image",
+      "model": "qwen-image-3.0",
+      "qc_passed": true
+    },
+    {
+      "path": "qwen_lab_cover.png",
+      "bytes": 2190450,
+      "sha256": "6636202278be2aa70ef47aa9732f14a478256b949f5f1299947d693c31648afb",
+      "kind": "image",
+      "model": "qwen-image-3.0",
+      "qc_passed": true
+    },
+    {
+      "path": "qwen_social_bg.png",
+      "bytes": 2605774,
+      "sha256": "29cc6369402827d576342ebc7dae1ab00709e98fe2762c9b9647c5262330bad7",
+      "kind": "image",
+      "model": "qwen-image-3.0",
+      "qc_passed": true
+    },
+    {
+      "path": "wan3_neural_t2v.mp4",
+      "bytes": 7238623,
+      "sha256": "94ee6250e4f7d11713d88b078c3bc1d0378ff21ecc4dbf78d511cb9c9a7ba5b2",
+      "kind": "video",
+      "model": "wan3.0-video-prime",
+      "qc_passed": true
+    },
+    {
+      "path": "wan3_lab_i2v.mp4",
+      "bytes": 2936080,
+      "sha256": "17513beb60636272f1357f70b64836aeb050583bf7509095af9930f8c1e5041d",
+      "kind": "video",
+      "model": "wan3.0-video-prime",
+      "qc_passed": true
+    },
+    {
+      "path": "wan3_social_t2v.mp4",
+      "bytes": 9026724,
+      "sha256": "57920d67cf85333e448b3cd9baaa33a1724a14837ab22584987f4beb92e1db8b",
+      "kind": "video",
+      "model": "wan3.0-video-prime",
+      "qc_passed": true
+    }
+  ],
+  "note": "Signed OSS URLs are intentionally redacted. No local file was uploaded to AgentScope."
+}

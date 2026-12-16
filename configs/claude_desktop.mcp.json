@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "research-visual-mcp": {
+      "command": "C:/Users/admin/.zcode/workspace/draft-23f97b43-4487-42bf-922c-735442f60496/research-visual-mcp/.venv/Scripts/python.exe",
+      "args": ["-m", "research_visual_mcp"],
+      "env": {
+        "RV_ROOT": "C:/Users/admin/.research-visual-mcp"
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+We tested 120 samples. The treatment group had mean 12.5 and the control group had mean 10.0. The difference was significant (p = 0.003). Our method improved accuracy by 18%. No adverse events were observed.

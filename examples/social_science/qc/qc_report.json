@@ -1,0 +1,342 @@
+{
+  "project_id": "prj_7633bb1751b7",
+  "stage": "all",
+  "passed": true,
+  "score": 1.0,
+  "checks": [
+    {
+      "name": "storyboard_validation",
+      "pass": true,
+      "detail": {
+        "project_id": "prj_7633bb1751b7",
+        "passed": true,
+        "score": 1.0,
+        "errors": [],
+        "warnings": [],
+        "checks": [
+          {
+            "name": "non_empty",
+            "pass": true,
+            "detail": "storyboard has at least one scene"
+          },
+          {
+            "name": "duration_range",
+            "pass": true,
+            "detail": "total 28.1s not in 15..90s"
+          },
+          {
+            "name": "aspect_ratio",
+            "pass": true,
+            "detail": "aspect ratio 9:16 is unusual for social_science"
+          },
+          {
+            "name": "evidence_present",
+            "pass": true,
+            "detail": "at least one evidence claim is required"
+          },
+          {
+            "name": "claim_coverage",
+            "pass": true,
+            "detail": "only 60% of claims are used"
+          }
+        ],
+        "used_claims": [
+          "claim_src_860b344f3a60_001",
+          "claim_src_860b344f3a60_002",
+          "claim_src_860b344f3a60_003"
+        ],
+        "total_claims": 5
+      }
+    },
+    {
+      "name": "sources_present",
+      "pass": true,
+      "detail": "1 source(s)"
+    },
+    {
+      "name": "claims_present",
+      "pass": true,
+      "detail": "5 claim(s)"
+    },
+    {
+      "name": "video:scene_001.mp4",
+      "pass": true,
+      "detail": {
+        "path": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\research-visual-mcp\\runtime\\four_workflows_v2\\projects\\prj_7633bb1751b7\\renders\\scene_001.mp4",
+        "passed": true,
+        "checks": [
+          {
+            "name": "video_stream",
+            "pass": true,
+            "detail": "video stream present"
+          },
+          {
+            "name": "black_frames",
+            "pass": true,
+            "detail": "0 black segment(s)"
+          },
+          {
+            "name": "freeze_frames",
+            "pass": true,
+            "detail": "1 static segment(s); allowed for title/text cards"
+          }
+        ],
+        "duration": 4.0,
+        "video": {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 1280,
+          "r_frame_rate": "30/1",
+          "pix_fmt": "yuv420p"
+        },
+        "audio": null,
+        "black_segments": [],
+        "freeze_starts": [
+          "0"
+        ]
+      }
+    },
+    {
+      "name": "video:scene_002.mp4",
+      "pass": true,
+      "detail": {
+        "path": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\research-visual-mcp\\runtime\\four_workflows_v2\\projects\\prj_7633bb1751b7\\renders\\scene_002.mp4",
+        "passed": true,
+        "checks": [
+          {
+            "name": "video_stream",
+            "pass": true,
+            "detail": "video stream present"
+          },
+          {
+            "name": "black_frames",
+            "pass": true,
+            "detail": "0 black segment(s)"
+          },
+          {
+            "name": "freeze_frames",
+            "pass": true,
+            "detail": "1 static segment(s); allowed for title/text cards"
+          }
+        ],
+        "duration": 6.7,
+        "video": {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 1280,
+          "r_frame_rate": "30/1",
+          "pix_fmt": "yuv420p"
+        },
+        "audio": null,
+        "black_segments": [],
+        "freeze_starts": [
+          "0"
+        ]
+      }
+    },
+    {
+      "name": "video:scene_003.mp4",
+      "pass": true,
+      "detail": {
+        "path": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\research-visual-mcp\\runtime\\four_workflows_v2\\projects\\prj_7633bb1751b7\\renders\\scene_003.mp4",
+        "passed": true,
+        "checks": [
+          {
+            "name": "video_stream",
+            "pass": true,
+            "detail": "video stream present"
+          },
+          {
+            "name": "black_frames",
+            "pass": true,
+            "detail": "0 black segment(s)"
+          },
+          {
+            "name": "freeze_frames",
+            "pass": true,
+            "detail": "1 static segment(s); allowed for title/text cards"
+          }
+        ],
+        "duration": 6.7,
+        "video": {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 1280,
+          "r_frame_rate": "30/1",
+          "pix_fmt": "yuv420p"
+        },
+        "audio": null,
+        "black_segments": [],
+        "freeze_starts": [
+          "0"
+        ]
+      }
+    },
+    {
+      "name": "video:scene_004.mp4",
+      "pass": true,
+      "detail": {
+        "path": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\research-visual-mcp\\runtime\\four_workflows_v2\\projects\\prj_7633bb1751b7\\renders\\scene_004.mp4",
+        "passed": true,
+        "checks": [
+          {
+            "name": "video_stream",
+            "pass": true,
+            "detail": "video stream present"
+          },
+          {
+            "name": "black_frames",
+            "pass": true,
+            "detail": "0 black segment(s)"
+          },
+          {
+            "name": "freeze_frames",
+            "pass": true,
+            "detail": "1 static segment(s); allowed for title/text cards"
+          }
+        ],
+        "duration": 6.7,
+        "video": {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 1280,
+          "r_frame_rate": "30/1",
+          "pix_fmt": "yuv420p"
+        },
+        "audio": null,
+        "black_segments": [],
+        "freeze_starts": [
+          "0"
+        ]
+      }
+    },
+    {
+      "name": "video:scene_005.mp4",
+      "pass": true,
+      "detail": {
+        "path": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\research-visual-mcp\\runtime\\four_workflows_v2\\projects\\prj_7633bb1751b7\\renders\\scene_005.mp4",
+        "passed": true,
+        "checks": [
+          {
+            "name": "video_stream",
+            "pass": true,
+            "detail": "video stream present"
+          },
+          {
+            "name": "black_frames",
+            "pass": true,
+            "detail": "0 black segment(s)"
+          },
+          {
+            "name": "freeze_frames",
+            "pass": true,
+            "detail": "1 static segment(s); allowed for title/text cards"
+          }
+        ],
+        "duration": 4.0,
+        "video": {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 1280,
+          "r_frame_rate": "30/1",
+          "pix_fmt": "yuv420p"
+        },
+        "audio": null,
+        "black_segments": [],
+        "freeze_starts": [
+          "0"
+        ]
+      }
+    },
+    {
+      "name": "video:silent.mp4",
+      "pass": true,
+      "detail": {
+        "path": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\research-visual-mcp\\runtime\\four_workflows_v2\\projects\\prj_7633bb1751b7\\renders\\silent.mp4",
+        "passed": true,
+        "checks": [
+          {
+            "name": "video_stream",
+            "pass": true,
+            "detail": "video stream present"
+          },
+          {
+            "name": "black_frames",
+            "pass": true,
+            "detail": "0 black segment(s)"
+          },
+          {
+            "name": "freeze_frames",
+            "pass": true,
+            "detail": "5 static segment(s); allowed for title/text cards"
+          }
+        ],
+        "duration": 28.1,
+        "video": {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 1280,
+          "r_frame_rate": "30/1",
+          "pix_fmt": "yuv420p"
+        },
+        "audio": null,
+        "black_segments": [],
+        "freeze_starts": [
+          "0",
+          "4",
+          "10.7",
+          "17.4",
+          "24.1"
+        ]
+      }
+    },
+    {
+      "name": "export:final.mp4",
+      "pass": true,
+      "detail": {
+        "path": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\research-visual-mcp\\runtime\\four_workflows_v2\\projects\\prj_7633bb1751b7\\exports\\final.mp4",
+        "passed": true,
+        "checks": [
+          {
+            "name": "video_stream",
+            "pass": true,
+            "detail": "video stream present"
+          },
+          {
+            "name": "duration",
+            "pass": true,
+            "detail": "actual 28.10s vs expected 28.10s"
+          },
+          {
+            "name": "black_frames",
+            "pass": true,
+            "detail": "0 black segment(s)"
+          },
+          {
+            "name": "freeze_frames",
+            "pass": true,
+            "detail": "5 static segment(s); allowed for title/text cards"
+          }
+        ],
+        "duration": 28.1,
+        "video": {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 1280,
+          "r_frame_rate": "30/1",
+          "pix_fmt": "yuv420p"
+        },
+        "audio": null,
+        "black_segments": [],
+        "freeze_starts": [
+          "0",
+          "4",
+          "10.7",
+          "17.4",
+          "24.1"
+        ]
+      }
+    }
+  ],
+  "generated_at": "2026-12-16T13:57:45+00:00"
+}

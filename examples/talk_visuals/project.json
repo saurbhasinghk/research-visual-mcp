@@ -1,0 +1,182 @@
+{
+  "id": "prj_c36d0f6ee892",
+  "name": "talk_visuals",
+  "workflow": "talk_visuals",
+  "audience": "researchers",
+  "platform": "web",
+  "duration": 30.0,
+  "aspect_ratio": "16:9",
+  "style_refs": [],
+  "budget_usd": 5.0,
+  "providers": {},
+  "evidence": {
+    "sources": [
+      {
+        "id": "src_087a520166fc",
+        "type": "text",
+        "path": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\research-visual-mcp\\runtime\\four_workflows_v2\\projects\\prj_c36d0f6ee892\\sources\\src_087a520166fc.txt",
+        "title": "Fixture Study",
+        "authors": [],
+        "year": null,
+        "doi": null,
+        "url": null,
+        "license": null,
+        "rights_note": null,
+        "locator": null,
+        "metadata": {}
+      }
+    ],
+    "claims": [
+      {
+        "id": "claim_src_087a520166fc_001",
+        "text": "Our method improved accuracy by 18%.",
+        "source_ids": [
+          "src_087a520166fc"
+        ],
+        "locator": "paragraph 1",
+        "quote": "Our method improved accuracy by 18%.",
+        "confidence": 0.75,
+        "caveats": []
+      },
+      {
+        "id": "claim_src_087a520166fc_002",
+        "text": "The difference was significant (p = 0.",
+        "source_ids": [
+          "src_087a520166fc"
+        ],
+        "locator": "paragraph 1",
+        "quote": "The difference was significant (p = 0.",
+        "confidence": 0.75,
+        "caveats": []
+      },
+      {
+        "id": "claim_src_087a520166fc_003",
+        "text": "We tested 120 samples.",
+        "source_ids": [
+          "src_087a520166fc"
+        ],
+        "locator": "paragraph 1",
+        "quote": "We tested 120 samples.",
+        "confidence": 0.75,
+        "caveats": []
+      },
+      {
+        "id": "claim_src_087a520166fc_004",
+        "text": "The treatment group had mean 12.",
+        "source_ids": [
+          "src_087a520166fc"
+        ],
+        "locator": "paragraph 1",
+        "quote": "The treatment group had mean 12.",
+        "confidence": 0.75,
+        "caveats": []
+      },
+      {
+        "id": "claim_src_087a520166fc_005",
+        "text": "5 and the control group had mean 10.",
+        "source_ids": [
+          "src_087a520166fc"
+        ],
+        "locator": "paragraph 1",
+        "quote": "5 and the control group had mean 10.",
+        "confidence": 0.75,
+        "caveats": []
+      }
+    ],
+    "figures": []
+  },
+  "storyboard": {
+    "scenes": [
+      {
+        "id": "shot_458f70725dfd",
+        "title": "Talk title",
+        "duration": 5.0,
+        "narration": "",
+        "on_screen_text": "Fixture Study",
+        "claim_ids": [],
+        "visual_type": "title",
+        "visual_prompt": "Conference title slide, 16:9, strong hierarchy, no fake data",
+        "source_figure_ids": [],
+        "citation": "Fixture Study",
+        "transition": "cut",
+        "ai_generated": false,
+        "metadata": {
+          "instruction": ""
+        }
+      },
+      {
+        "id": "shot_4687fa263325",
+        "title": "Section 1",
+        "duration": 8.0,
+        "narration": "",
+        "on_screen_text": "Our method improved accuracy by 18%.",
+        "claim_ids": [
+          "claim_src_087a520166fc_001"
+        ],
+        "visual_type": "code_diagram",
+        "visual_prompt": "Deterministic conceptual diagram: Our method improved accuracy by 18%.",
+        "source_figure_ids": [],
+        "citation": "Fixture Study, paragraph 1",
+        "transition": "cut",
+        "ai_generated": false,
+        "metadata": {}
+      },
+      {
+        "id": "shot_2f075bb959a8",
+        "title": "Section 2",
+        "duration": 8.0,
+        "narration": "",
+        "on_screen_text": "The difference was significant (p = 0.",
+        "claim_ids": [
+          "claim_src_087a520166fc_002"
+        ],
+        "visual_type": "code_diagram",
+        "visual_prompt": "Deterministic conceptual diagram: The difference was significant (p = 0.",
+        "source_figure_ids": [],
+        "citation": "Fixture Study, paragraph 1",
+        "transition": "cut",
+        "ai_generated": false,
+        "metadata": {}
+      },
+      {
+        "id": "shot_da8087282fb5",
+        "title": "Section 3",
+        "duration": 8.0,
+        "narration": "",
+        "on_screen_text": "We tested 120 samples.",
+        "claim_ids": [
+          "claim_src_087a520166fc_003"
+        ],
+        "visual_type": "code_diagram",
+        "visual_prompt": "Deterministic conceptual diagram: We tested 120 samples.",
+        "source_figure_ids": [],
+        "citation": "Fixture Study, paragraph 1",
+        "transition": "cut",
+        "ai_generated": false,
+        "metadata": {}
+      },
+      {
+        "id": "shot_25d7a5d2c8f1",
+        "title": "Closing",
+        "duration": 5.0,
+        "narration": "",
+        "on_screen_text": "谢谢 · 欢迎交流",
+        "claim_ids": [],
+        "visual_type": "text_card",
+        "visual_prompt": "Minimal closing slide",
+        "source_figure_ids": [],
+        "citation": "Fixture Study",
+        "transition": "cut",
+        "ai_generated": false,
+        "metadata": {}
+      }
+    ],
+    "total_duration": 34.0,
+    "aspect_ratio": "16:9",
+    "language": "zh-CN",
+    "preset": "talk_visuals"
+  },
+  "created_at": "2026-12-16T13:57:40+00:00",
+  "updated_at": "2026-12-16T13:57:40+00:00",
+  "metadata": {}
+}

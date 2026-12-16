@@ -1,0 +1,33 @@
+from __future__ import annotations
+
+import pytest
+
+from research_visual_mcp.jobs import collect_job, confirm_job, preview_job, submit_job
+from research_visual_mcp.models import JobModality, Project, Workflow
+from research_visual_mcp.store import new_id, save_project
+
+
+def _project():
+    p = Project(id=new_id("prj"), name="Jobs", workflow=Workflow.PAPER_EXPLAINER, budget_usd=1.0)
+    save_project(p)
+    return p
+
+
+def test_fixture_job_requires_confirmation_and_collects():
+    p = _project()
+    job = preview_job(p.id, JobModality.IMAGE, "fixture", {"prompt": "decorative", "size": [512, 512]}, ["assets/a.png"])
+    with pytest.raises(ValueError):
+        submit_job(p.id, job.id)
+    with pytest.raises(ValueError):
+        confirm_job(p.id, job.id, "WRONG")
+    confirm_job(p.id, job.id, f"CONFIRM {job.id} {job.confirmation_code}")
+    submit_job(p.id, job.id)
+    collected = collect_job(p.id, job.id)
+    assert collected.state.value == "collected"
+    assert collected.metadata["collected_files"][0]["bytes"] > 0
+
+
+def test_budget_limit_blocks_preview():
+    p = _project()
+    with pytest.raises(ValueError):
+        preview_job(p.id, JobModality.IMAGE, "fixture", {"prompt": "x"}, ["assets/a.png"], estimated_cost_usd=2.0)

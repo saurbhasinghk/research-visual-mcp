@@ -1,0 +1,213 @@
+#!/usr/bin/env python3
+"""Paid-job safety gate: preview -> confirm -> submit -> poll -> collect -> audit."""
+from __future__ import annotations
+
+import secrets
+import shutil
+from pathlib import Path
+from typing import Any
+
+from .config import get_settings
+from .models import Job, JobModality, JobState
+from .providers.base import get_adapter
+from .store import (
+    append_log,
+    canonical_fingerprint,
+    load_job,
+    load_project,
+    new_id,
+    project_dir,
+    project_spent_usd,
+    save_job,
+    sha256_file,
+)
+
+
+def _validate_outputs(outputs: list[str]) -> list[str]:
+    if not outputs:
+        raise ValueError("at least one output path is required")
+    clean = []
+    for rel in outputs:
+        p = Path(rel)
+        if p.is_absolute() or ".." in p.parts or not p.parts:
+            raise ValueError(f"unsafe output path: {rel}")
+        clean.append(p.as_posix())
+    return clean
+
+
+def preview_job(
+    project_id: str,
+    modality: JobModality,
+    provider: str,
+    payload: dict[str, Any],
+    outputs: list[str],
+    estimated_cost_usd: float = 0.0,
+    metadata: dict[str, Any] | None = None,
+) -> Job:
+    project = load_project(project_id)
+    settings = get_settings()
+    outputs = _validate_outputs(outputs)
+    cost = max(0.0, float(estimated_cost_usd))
+    if cost > settings.max_job_usd:
+        raise ValueError(f"estimated cost ${cost:.2f} exceeds per-job limit ${settings.max_job_usd:.2f}")
+    if project_spent_usd(project_id) + cost > min(project.budget_usd, settings.max_project_usd):
+        raise ValueError("project budget would be exceeded")
+    adapter = get_adapter(provider, modality)
+    cost = max(cost, float(adapter.estimate_cost(modality, payload)))
+    fingerprint = canonical_fingerprint({"modality": modality.value, "provider": provider, "payload": payload, "outputs": outputs})
+    job = Job(
+        id=new_id("job"),
+        project_id=project_id,
+        modality=modality,
+        provider=provider,
+        payload=payload,
+        outputs=outputs,
+        fingerprint=fingerprint,
+        confirmation_code=secrets.token_hex(3).upper(),
+        estimated_cost_usd=cost,
+        metadata=metadata or {},
+    )
+    save_job(job)
+    append_log("job_previewed", project_id=project_id, job_id=job.id, modality=modality.value,
+               provider=provider, estimated_cost_usd=cost)
+    return job
+
+
+def confirm_job(project_id: str, job_id: str, confirmation: str) -> Job:
+    job = load_job(project_id, job_id)
+    if job.state != JobState.PREVIEWED:
+        raise ValueError(f"job is not previewed (state={job.state.value})")
+    parts = confirmation.strip().split()
+    if len(parts) == 3:
+        prefix, jid, code = parts
+        if prefix.upper() != "CONFIRM" or jid != job.id:
+            raise ValueError("confirmation does not name this job")
+    elif len(parts) == 1:
+        code = parts[0]
+    else:
+        raise ValueError("confirmation must be 'CONFIRM <job_id> <code>' or '<code>'")
+    if not job.confirmation_code or code.upper() != job.confirmation_code.upper():
+        raise ValueError("invalid confirmation code")
+    current = canonical_fingerprint({"modality": job.modality.value, "provider": job.provider,
+                                     "payload": job.payload, "outputs": job.outputs})
+    if current != job.fingerprint:
+        raise ValueError("job changed after preview; preview again")
+    job.state = JobState.CONFIRMED
+    job.confirmed_fingerprint = job.fingerprint
+    job.confirmation_code = None
+    save_job(job)
+    append_log("job_confirmed", project_id=project_id, job_id=job.id)
+    return job
+
+
+def submit_job(project_id: str, job_id: str) -> Job:
+    job = load_job(project_id, job_id)
+    if job.state != JobState.CONFIRMED:
+        raise ValueError(f"job requires a fresh confirmation (state={job.state.value})")
+    if not job.confirmed_fingerprint or job.confirmed_fingerprint != job.fingerprint:
+        raise ValueError("confirmation fingerprint mismatch")
+    if project_spent_usd(project_id) + job.estimated_cost_usd > load_project(project_id).budget_usd:
+        raise ValueError("project budget would be exceeded")
+    adapter = get_adapter(job.provider, job.modality)
+    job.state = JobState.RUNNING
+    job.attempt += 1
+    job.spent_usd = round(job.spent_usd + job.estimated_cost_usd, 6)
+    save_job(job)
+    append_log("job_submitting", project_id=project_id, job_id=job.id, attempt=job.attempt)
+    try:
+        handle = adapter.submit(job, project_dir(project_id))
+    except Exception as exc:
+        job.state = JobState.FAILED
+        job.error = f"{type(exc).__name__}: {exc}"
+        save_job(job)
+        append_log("job_submit_failed", project_id=project_id, job_id=job.id, error=job.error)
+        raise
+    job.provider_handle = handle
+    save_job(job)
+    append_log("job_submitted", project_id=project_id, job_id=job.id, provider_handle=handle)
+    return job
+
+
+def poll_job(project_id: str, job_id: str) -> Job:
+    job = load_job(project_id, job_id)
+    if job.state != JobState.RUNNING or not job.provider_handle:
+        return job
+    adapter = get_adapter(job.provider, job.modality)
+    try:
+        status = adapter.poll(job.provider_handle)
+    except Exception as exc:  # noqa: BLE001 - provider errors are recorded on the job
+        job.state = JobState.FAILED
+        job.error = f"{type(exc).__name__}: {exc}"
+        save_job(job)
+        return job
+    if status.state == "succeeded":
+        job.state = JobState.SUCCEEDED
+    elif status.state in {"failed", "cancelled", "expired"}:
+        job.state = JobState.FAILED
+        job.error = status.detail or status.state
+    job.metadata["provider_status"] = {"state": status.state, "detail": status.detail,
+                                       "outputs": status.outputs, "retryable": status.retryable}
+    save_job(job)
+    return job
+
+
+def collect_job(project_id: str, job_id: str) -> Job:
+    job = poll_job(project_id, job_id)
+    if job.state == JobState.RUNNING:
+        return job
+    if job.state != JobState.SUCCEEDED:
+        raise ValueError(f"job is not ready to collect (state={job.state.value})")
+    if not job.provider_handle:
+        raise ValueError("job has no provider handle")
+    adapter = get_adapter(job.provider, job.modality)
+    pdir = project_dir(project_id)
+    download_dir = pdir / "assets" / job.id
+    files = adapter.download(job.provider_handle, download_dir)
+    if len(files) != len(job.outputs):
+        raise ValueError(f"provider returned {len(files)} files, expected {len(job.outputs)}")
+    manifest = []
+    for rel, src in zip(job.outputs, files):
+        src = Path(src)
+        dst = pdir / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        if src.resolve() != dst.resolve():
+            shutil.copy2(src, dst)
+        manifest.append({"path": rel, "bytes": dst.stat().st_size, "sha256": sha256_file(dst)})
+    job.state = JobState.COLLECTED
+    job.metadata["collected_files"] = manifest
+    save_job(job)
+    append_log("job_collected", project_id=project_id, job_id=job.id, files=manifest)
+    return job
+
+
+def cancel_job(project_id: str, job_id: str) -> Job:
+    job = load_job(project_id, job_id)
+    if job.state not in {JobState.RUNNING, JobState.CONFIRMED}:
+        return job
+    if job.provider_handle:
+        try:
+            get_adapter(job.provider, job.modality).cancel(job.provider_handle)
+        except Exception as exc:  # noqa: BLE001 - cancellation is best-effort
+            append_log("job_cancel_failed", project_id=project_id, job_id=job.id, error=str(exc))
+    job.state = JobState.CANCELLED
+    save_job(job)
+    return job
+
+
+def audit_jobs(project_id: str) -> dict[str, Any]:
+    from .store import list_jobs
+    findings = []
+    for job in list_jobs(project_id):
+        if job.state == JobState.RUNNING and job.provider_handle:
+            findings.append({"job_id": job.id, "code": "orphaned_provider_job",
+                             "action": "collect_before_retry", "detail": "poll/collect the existing provider task; do not resubmit"})
+        elif job.state == JobState.FAILED:
+            findings.append({"job_id": job.id, "code": "failed_job",
+                             "action": "preview_and_confirm_again_if_retryable", "detail": job.error or "failed"})
+        elif job.state == JobState.COLLECTED:
+            for item in job.metadata.get("collected_files", []):
+                path = project_dir(project_id) / item["path"]
+                if not path.exists() or sha256_file(path) != item["sha256"]:
+                    findings.append({"job_id": job.id, "code": "output_drift", "action": "review_current_bytes",
+                                     "detail": item["path"]})
+    return {"project_id": project_id, "spent_usd": project_spent_usd(project_id), "findings": findings}

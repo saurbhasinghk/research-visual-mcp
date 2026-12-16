@@ -1,0 +1,89 @@
+{
+  "scenes": [
+    {
+      "id": "shot_34cd59fce0ae",
+      "title": "Hook",
+      "duration": 4.0,
+      "narration": "一个关于科研的关键发现。",
+      "on_screen_text": "科研发现 · 30 秒",
+      "claim_ids": [],
+      "visual_type": "ai_broll",
+      "visual_prompt": "Decorative conceptual science background only; no data chart, no fake microscopy, no text",
+      "source_figure_ids": [],
+      "citation": "Fixture Study",
+      "transition": "cut",
+      "ai_generated": true,
+      "metadata": {}
+    },
+    {
+      "id": "shot_e54cd0108fdd",
+      "title": "Our method improved accuracy by 18%.",
+      "duration": 6.7,
+      "narration": "Our method improved accuracy by 18%.",
+      "on_screen_text": "Our method improved accuracy by 18%.",
+      "claim_ids": [
+        "claim_src_860b344f3a60_001"
+      ],
+      "visual_type": "text_card",
+      "visual_prompt": "Create a deterministic conceptual diagram explaining the claim with no invented data, no fake chart, no text: Our method improved accuracy by 18%.",
+      "source_figure_ids": [],
+      "citation": "Fixture Study, paragraph 1",
+      "transition": "cut",
+      "ai_generated": false,
+      "metadata": {}
+    },
+    {
+      "id": "shot_68f2e148cae6",
+      "title": "The difference was significant (p = 0.",
+      "duration": 6.7,
+      "narration": "The difference was significant (p = 0.",
+      "on_screen_text": "The difference was significant (p = 0.",
+      "claim_ids": [
+        "claim_src_860b344f3a60_002"
+      ],
+      "visual_type": "text_card",
+      "visual_prompt": "Create a deterministic conceptual diagram explaining the claim with no invented data, no fake chart, no text: The difference was significant (p = 0.",
+      "source_figure_ids": [],
+      "citation": "Fixture Study, paragraph 1",
+      "transition": "cut",
+      "ai_generated": false,
+      "metadata": {}
+    },
+    {
+      "id": "shot_d7a8beb0d511",
+      "title": "We tested 120 samples.",
+      "duration": 6.7,
+      "narration": "We tested 120 samples.",
+      "on_screen_text": "We tested 120 samples.",
+      "claim_ids": [
+        "claim_src_860b344f3a60_003"
+      ],
+      "visual_type": "text_card",
+      "visual_prompt": "Create a deterministic conceptual diagram explaining the claim with no invented data, no fake chart, no text: We tested 120 samples.",
+      "source_figure_ids": [],
+      "citation": "Fixture Study, paragraph 1",
+      "transition": "cut",
+      "ai_generated": false,
+      "metadata": {}
+    },
+    {
+      "id": "shot_7aec758549d8",
+      "title": "CTA",
+      "duration": 4.0,
+      "narration": "关注我们，了解更多科研进展。",
+      "on_screen_text": "关注 · 转发 · 讨论",
+      "claim_ids": [],
+      "visual_type": "ai_broll",
+      "visual_prompt": "Decorative conceptual science background only; no data chart, no text",
+      "source_figure_ids": [],
+      "citation": "Fixture Study",
+      "transition": "cut",
+      "ai_generated": true,
+      "metadata": {}
+    }
+  ],
+  "total_duration": 28.1,
+  "aspect_ratio": "9:16",
+  "language": "zh-CN",
+  "preset": "social_science"
+}

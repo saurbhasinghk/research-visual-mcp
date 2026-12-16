@@ -1,0 +1,20 @@
+{
+  "providers": {
+    "image": "agentscope",
+    "video": "agentscope",
+    "tts": "edge",
+    "diagram": "local"
+  },
+  "defaults": {
+    "image_model": "qwen-image-3.0",
+    "image_size": "1920*1080",
+    "video_model": "happywan",
+    "video_resolution": "480P",
+    "video_duration": 5,
+    "tts_voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "limits": {
+    "max_job_usd": 5.0,
+    "max_project_usd": 25.0
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "scenes": [
+    {
+      "id": "shot_458f70725dfd",
+      "title": "Talk title",
+      "duration": 5.0,
+      "narration": "",
+      "on_screen_text": "Fixture Study",
+      "claim_ids": [],
+      "visual_type": "title",
+      "visual_prompt": "Conference title slide, 16:9, strong hierarchy, no fake data",
+      "source_figure_ids": [],
+      "citation": "Fixture Study",
+      "transition": "cut",
+      "ai_generated": false,
+      "metadata": {
+        "instruction": ""
+      }
+    },
+    {
+      "id": "shot_4687fa263325",
+      "title": "Section 1",
+      "duration": 8.0,
+      "narration": "",
+      "on_screen_text": "Our method improved accuracy by 18%.",
+      "claim_ids": [
+        "claim_src_087a520166fc_001"
+      ],
+      "visual_type": "code_diagram",
+      "visual_prompt": "Deterministic conceptual diagram: Our method improved accuracy by 18%.",
+      "source_figure_ids": [],
+      "citation": "Fixture Study, paragraph 1",
+      "transition": "cut",
+      "ai_generated": false,
+      "metadata": {}
+    },
+    {
+      "id": "shot_2f075bb959a8",
+      "title": "Section 2",
+      "duration": 8.0,
+      "narration": "",
+      "on_screen_text": "The difference was significant (p = 0.",
+      "claim_ids": [
+        "claim_src_087a520166fc_002"
+      ],
+      "visual_type": "code_diagram",
+      "visual_prompt": "Deterministic conceptual diagram: The difference was significant (p = 0.",
+      "source_figure_ids": [],
+      "citation": "Fixture Study, paragraph 1",
+      "transition": "cut",
+      "ai_generated": false,
+      "metadata": {}
+    },
+    {
+      "id": "shot_da8087282fb5",
+      "title": "Section 3",
+      "duration": 8.0,
+      "narration": "",
+      "on_screen_text": "We tested 120 samples.",
+      "claim_ids": [
+        "claim_src_087a520166fc_003"
+      ],
+      "visual_type": "code_diagram",
+      "visual_prompt": "Deterministic conceptual diagram: We tested 120 samples.",
+      "source_figure_ids": [],
+      "citation": "Fixture Study, paragraph 1",
+      "transition": "cut",
+      "ai_generated": false,
+      "metadata": {}
+    },
+    {
+      "id": "shot_25d7a5d2c8f1",
+      "title": "Closing",
+      "duration": 5.0,
+      "narration": "",
+      "on_screen_text": "谢谢 · 欢迎交流",
+      "claim_ids": [],
+      "visual_type": "text_card",
+      "visual_prompt": "Minimal closing slide",
+      "source_figure_ids": [],
+      "citation": "Fixture Study",
+      "transition": "cut",
+      "ai_generated": false,
+      "metadata": {}
+    }
+  ],
+  "total_duration": 34.0,
+  "aspect_ratio": "16:9",
+  "language": "zh-CN",
+  "preset": "talk_visuals"
+}

@@ -1,0 +1,209 @@
+{
+  "qwen_concept_cover": {
+    "path": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\research-visual-mcp\\examples\\live_agentscope\\qwen_concept_cover.png",
+    "passed": true,
+    "checks": [
+      {
+        "name": "png_integrity",
+        "pass": true,
+        "detail": "decoded successfully"
+      },
+      {
+        "name": "minimum_size",
+        "pass": true,
+        "detail": "1920x1080"
+      },
+      {
+        "name": "corner_artifact_screen",
+        "pass": true,
+        "detail": "no high-edge corner region"
+      }
+    ],
+    "size": [
+      1920,
+      1080
+    ],
+    "mode": "RGB",
+    "corner_edge_means": {
+      "top_left": 1.06,
+      "top_right": 3.23,
+      "bottom_left": 2.75,
+      "bottom_right": 1.16
+    }
+  },
+  "qwen_lab_cover": {
+    "path": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\research-visual-mcp\\examples\\live_agentscope\\qwen_lab_cover.png",
+    "passed": true,
+    "checks": [
+      {
+        "name": "png_integrity",
+        "pass": true,
+        "detail": "decoded successfully"
+      },
+      {
+        "name": "minimum_size",
+        "pass": true,
+        "detail": "1920x1080"
+      },
+      {
+        "name": "corner_artifact_screen",
+        "pass": true,
+        "detail": "no high-edge corner region"
+      }
+    ],
+    "size": [
+      1920,
+      1080
+    ],
+    "mode": "RGB",
+    "corner_edge_means": {
+      "top_left": 5.89,
+      "top_right": 11.07,
+      "bottom_left": 3.42,
+      "bottom_right": 4.91
+    }
+  },
+  "qwen_social_bg": {
+    "path": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\research-visual-mcp\\examples\\live_agentscope\\qwen_social_bg.png",
+    "passed": true,
+    "checks": [
+      {
+        "name": "png_integrity",
+        "pass": true,
+        "detail": "decoded successfully"
+      },
+      {
+        "name": "minimum_size",
+        "pass": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "corner_artifact_screen",
+        "pass": true,
+        "detail": "no high-edge corner region"
+      }
+    ],
+    "size": [
+      1080,
+      1920
+    ],
+    "mode": "RGB",
+    "corner_edge_means": {
+      "top_left": 1.73,
+      "top_right": 3.57,
+      "bottom_left": 3.82,
+      "bottom_right": 4.12
+    }
+  },
+  "wan3_neural_t2v": {
+    "path": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\research-visual-mcp\\examples\\live_agentscope\\wan3_neural_t2v.mp4",
+    "passed": true,
+    "checks": [
+      {
+        "name": "video_stream",
+        "pass": true,
+        "detail": "video stream present"
+      },
+      {
+        "name": "duration",
+        "pass": true,
+        "detail": "actual 5.00s vs expected 5.00s"
+      },
+      {
+        "name": "black_frames",
+        "pass": true,
+        "detail": "0 black segment(s)"
+      },
+      {
+        "name": "freeze_frames",
+        "pass": true,
+        "detail": "no freeze segment"
+      }
+    ],
+    "duration": 5.0,
+    "video": {
+      "codec_name": "h264",
+      "width": 854,
+      "height": 480,
+      "r_frame_rate": "30/1",
+      "pix_fmt": "yuv420p"
+    },
+    "audio": null,
+    "black_segments": [],
+    "freeze_starts": []
+  },
+  "wan3_lab_i2v": {
+    "path": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\research-visual-mcp\\examples\\live_agentscope\\wan3_lab_i2v.mp4",
+    "passed": true,
+    "checks": [
+      {
+        "name": "video_stream",
+        "pass": true,
+        "detail": "video stream present"
+      },
+      {
+        "name": "duration",
+        "pass": true,
+        "detail": "actual 5.00s vs expected 5.00s"
+      },
+      {
+        "name": "black_frames",
+        "pass": true,
+        "detail": "0 black segment(s)"
+      },
+      {
+        "name": "freeze_frames",
+        "pass": true,
+        "detail": "no freeze segment"
+      }
+    ],
+    "duration": 5.0,
+    "video": {
+      "codec_name": "h264",
+      "width": 854,
+      "height": 480,
+      "r_frame_rate": "30/1",
+      "pix_fmt": "yuv420p"
+    },
+    "audio": null,
+    "black_segments": [],
+    "freeze_starts": []
+  },
+  "wan3_social_t2v": {
+    "path": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\research-visual-mcp\\examples\\live_agentscope\\wan3_social_t2v.mp4",
+    "passed": true,
+    "checks": [
+      {
+        "name": "video_stream",
+        "pass": true,
+        "detail": "video stream present"
+      },
+      {
+        "name": "duration",
+        "pass": true,
+        "detail": "actual 5.00s vs expected 5.00s"
+      },
+      {
+        "name": "black_frames",
+        "pass": true,
+        "detail": "0 black segment(s)"
+      },
+      {
+        "name": "freeze_frames",
+        "pass": true,
+        "detail": "no freeze segment"
+      }
+    ],
+    "duration": 5.0,
+    "video": {
+      "codec_name": "h264",
+      "width": 480,
+      "height": 854,
+      "r_frame_rate": "30/1",
+      "pix_fmt": "yuv420p"
+    },
+    "audio": null,
+    "black_segments": [],
+    "freeze_starts": []
+  }
+}

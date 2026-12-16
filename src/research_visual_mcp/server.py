@@ -1,0 +1,232 @@
+#!/usr/bin/env python3
+"""MCP server entry point and tool surface for research-visual-mcp."""
+from __future__ import annotations
+
+import argparse
+import logging
+from pathlib import Path
+from typing import Any
+
+from mcp.server.fastmcp import FastMCP
+
+from .config import get_settings
+from .export import export_project
+from .ingest.evidence import ingest_sources
+from .jobs import audit_jobs, cancel_job, collect_job, confirm_job, poll_job, preview_job, submit_job
+from .models import JobModality
+from .qc import qc_project
+from .render.diagrams import render_diagram
+from .store import (
+    list_projects,
+    load_evidence,
+    load_project,
+    load_storyboard,
+    new_id,
+    project_dir,
+    save_storyboard,
+)
+from .storyboard import create_storyboard, validate_storyboard
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+logger = logging.getLogger("research-visual-mcp")
+
+mcp = FastMCP(
+    "research-visual-mcp",
+    instructions=(
+        "Evidence-locked research visual production. Always ingest sources and build evidence before storyboarding. "
+        "Never use generative AI to invent data figures, citations, numbers or units. Paid jobs require preview and "
+        "explicit confirmation; collect existing provider tasks instead of resubmitting after interruption."
+    ),
+    host=get_settings().http_host,
+    port=get_settings().http_port,
+)
+
+
+def _dump(model: Any) -> dict:
+    return model.model_dump(mode="json") if hasattr(model, "model_dump") else model
+
+
+@mcp.tool()
+def rv_init_project(
+    name: str,
+    workflow: str,
+    audience: str = "researchers",
+    platform: str = "web",
+    duration: float = 90,
+    aspect_ratio: str = "16:9",
+    style_refs: list[str] | None = None,
+    budget_usd: float = 25.0,
+    providers: dict[str, str] | None = None,
+    language: str = "zh-CN",
+) -> dict:
+    """Create a research-visual project. workflow: paper_explainer | graphical_abstract | talk_visuals | social_science."""
+    from .models import Project, Workflow
+    project = Project(
+        id=new_id("prj"), name=name, workflow=Workflow(workflow), audience=audience,
+        platform=platform, duration=duration, aspect_ratio=aspect_ratio,
+        style_refs=style_refs or [], budget_usd=budget_usd,
+        providers=providers or get_settings().default_providers,
+        metadata={"language": language},
+    )
+    from .store import save_project
+    save_project(project)
+    return _dump(project)
+
+
+@mcp.tool()
+def rv_list_projects() -> dict:
+    """List all local research-visual projects."""
+    return {"projects": [_dump(p) for p in list_projects()]}
+
+
+@mcp.tool()
+def rv_get_project(project_id: str) -> dict:
+    """Return project metadata, evidence and storyboard."""
+    project = load_project(project_id)
+    return {"project": _dump(project), "evidence": _dump(load_evidence(project_id)),
+            "storyboard": _dump(load_storyboard(project_id)) if load_storyboard(project_id) else None}
+
+
+@mcp.tool()
+def rv_ingest_sources(
+    project_id: str,
+    sources: list[dict[str, Any]],
+    allow_paid: bool = False,
+    max_claims: int = 16,
+) -> dict:
+    """Ingest file/text/doi/url/bohr_pdf sources into an evidence ledger.
+
+    Source examples:
+      {"type":"file","path":"/abs/paper.pdf","license":"CC-BY"}
+      {"type":"text","title":"Lab notes","content":"..."}
+      {"type":"doi","value":"10.1038/..."}
+      {"type":"url","value":"https://..."}
+      {"type":"bohr_pdf","path":"/abs/paper.pdf"}  # requires allow_paid=true
+    """
+    ledger = ingest_sources(project_id, sources, allow_paid=allow_paid, max_claims=max_claims)
+    return {"project_id": project_id, "sources": len(ledger.sources), "claims": len(ledger.claims),
+            "figures": len(ledger.figures), "evidence": _dump(ledger)}
+
+
+@mcp.tool()
+def rv_build_evidence(project_id: str) -> dict:
+    """Return the current evidence ledger. Ingest automatically builds the first ledger."""
+    ledger = load_evidence(project_id)
+    return {"project_id": project_id, "sources": len(ledger.sources), "claims": len(ledger.claims),
+            "figures": len(ledger.figures), "evidence": _dump(ledger)}
+
+
+@mcp.tool()
+def rv_create_storyboard(
+    project_id: str,
+    scenes: list[dict[str, Any]] | None = None,
+    instruction: str = "",
+    max_claims: int = 6,
+) -> dict:
+    """Create a deterministic draft storyboard, or validate and save explicit scenes supplied by the caller."""
+    board = create_storyboard(project_id, scenes=scenes, instruction=instruction, max_claims=max_claims)
+    save_storyboard(project_id, board)
+    return {"storyboard": _dump(board), "validation": validate_storyboard(project_id, board)}
+
+
+@mcp.tool()
+def rv_validate_storyboard(project_id: str) -> dict:
+    """Validate claim coverage, citations, numbers/units, figure references, AI-broll policy, timing and aspect ratio."""
+    board = load_storyboard(project_id)
+    if not board:
+        raise ValueError("project has no storyboard")
+    return validate_storyboard(project_id, board)
+
+
+@mcp.tool()
+def rv_render_diagram(project_id: str, payload: dict[str, Any], output: str = "assets/diagram.png") -> dict:
+    """Render a deterministic diagram locally. kind: bar | line | scatter | flowchart | text_card."""
+    rel = Path(output)
+    if rel.is_absolute() or ".." in rel.parts:
+        raise ValueError("output must be a safe project-relative path")
+    dest = project_dir(project_id) / rel
+    render_diagram(payload, dest)
+    return {"project_id": project_id, "path": str(dest)}
+
+
+@mcp.tool()
+def rv_preview_job(
+    project_id: str,
+    modality: str,
+    provider: str,
+    payload: dict[str, Any],
+    outputs: list[str],
+    estimated_cost_usd: float = 0.0,
+    metadata: dict[str, Any] | None = None,
+) -> dict:
+    """Preview a media job without calling a provider. Returns a one-time confirmation code."""
+    job = preview_job(project_id, JobModality(modality), provider, payload, outputs,
+                      estimated_cost_usd=estimated_cost_usd, metadata=metadata)
+    return {"job": _dump(job), "confirmation": f"CONFIRM {job.id} {job.confirmation_code}",
+            "note": "No provider call has been made. Review the full preview before confirming."}
+
+
+@mcp.tool()
+def rv_confirm_job(project_id: str, job_id: str, confirmation: str) -> dict:
+    """Confirm the exact previewed job. Any payload/output/provider change invalidates this confirmation."""
+    return _dump(confirm_job(project_id, job_id, confirmation))
+
+
+@mcp.tool()
+def rv_run_job(project_id: str, job_id: str) -> dict:
+    """Submit a confirmed job. The confirmation is consumed once; retries require a new preview and confirmation."""
+    return _dump(submit_job(project_id, job_id))
+
+
+@mcp.tool()
+def rv_job_status(project_id: str, job_id: str) -> dict:
+    """Poll an existing provider task without resubmitting it."""
+    return _dump(poll_job(project_id, job_id))
+
+
+@mcp.tool()
+def rv_job_collect(project_id: str, job_id: str) -> dict:
+    """Collect an already-paid completed provider task. Does not resubmit and does not need a new confirmation."""
+    return _dump(collect_job(project_id, job_id))
+
+
+@mcp.tool()
+def rv_job_cancel(project_id: str, job_id: str) -> dict:
+    """Cancel a running/confirmed job when the provider supports cancellation."""
+    return _dump(cancel_job(project_id, job_id))
+
+
+@mcp.tool()
+def rv_job_audit(project_id: str) -> dict:
+    """Audit jobs for orphaned provider handles, retryable failures and output drift."""
+    return audit_jobs(project_id)
+
+
+@mcp.tool()
+def rv_qc_project(project_id: str, stage: str = "all") -> dict:
+    """Run evidence, image, video and audio QC and save qc/qc_report.json."""
+    return _dump(qc_project(project_id, stage=stage))
+
+
+@mcp.tool()
+def rv_export_project(project_id: str, output_dir: str | None = None) -> dict:
+    """Export video/visuals, subtitles, citations, QC, source manifest, checksums and AI disclosure."""
+    return export_project(project_id, output_dir=output_dir)
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(prog="research-visual-mcp")
+    parser.add_argument("--transport", choices=["stdio", "streamable-http"], default="stdio")
+    parser.add_argument("--host", default=get_settings().http_host)
+    parser.add_argument("--port", type=int, default=get_settings().http_port)
+    args = parser.parse_args(argv)
+    if args.transport == "streamable-http" and args.host not in {"127.0.0.1", "localhost", "::1"}:
+        logger.warning("HTTP mode is intended for localhost; exposing it requires an authenticated reverse proxy")
+    mcp.settings.host = args.host
+    mcp.settings.port = args.port
+    logger.info("starting research-visual-mcp transport=%s host=%s port=%s", args.transport, args.host, args.port)
+    mcp.run(transport=args.transport)
+
+
+if __name__ == "__main__":
+    main()

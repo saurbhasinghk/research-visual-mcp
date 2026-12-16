@@ -1,0 +1,63 @@
+{
+  "project_id": "prj_faaf0378aca1",
+  "stage": "all",
+  "passed": true,
+  "score": 1.0,
+  "checks": [
+    {
+      "name": "storyboard_validation",
+      "pass": true,
+      "detail": {
+        "project_id": "prj_faaf0378aca1",
+        "passed": true,
+        "score": 1.0,
+        "errors": [],
+        "warnings": [],
+        "checks": [
+          {
+            "name": "non_empty",
+            "pass": true,
+            "detail": "storyboard has at least one scene"
+          },
+          {
+            "name": "duration_range",
+            "pass": true,
+            "detail": "total 5.0s not in 1..30s"
+          },
+          {
+            "name": "aspect_ratio",
+            "pass": true,
+            "detail": "aspect ratio 16:9 is unusual for graphical_abstract"
+          },
+          {
+            "name": "evidence_present",
+            "pass": true,
+            "detail": "at least one evidence claim is required"
+          },
+          {
+            "name": "claim_coverage",
+            "pass": true,
+            "detail": "only 60% of claims are used"
+          }
+        ],
+        "used_claims": [
+          "claim_src_8e84ae4f0f04_001",
+          "claim_src_8e84ae4f0f04_002",
+          "claim_src_8e84ae4f0f04_003"
+        ],
+        "total_claims": 5
+      }
+    },
+    {
+      "name": "sources_present",
+      "pass": true,
+      "detail": "1 source(s)"
+    },
+    {
+      "name": "claims_present",
+      "pass": true,
+      "detail": "5 claim(s)"
+    }
+  ],
+  "generated_at": "2026-12-16T13:57:40+00:00"
+}

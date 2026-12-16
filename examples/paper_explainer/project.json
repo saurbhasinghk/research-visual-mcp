@@ -1,0 +1,182 @@
+{
+  "id": "prj_0442ee6a4139",
+  "name": "paper_explainer",
+  "workflow": "paper_explainer",
+  "audience": "researchers",
+  "platform": "web",
+  "duration": 30.0,
+  "aspect_ratio": "16:9",
+  "style_refs": [],
+  "budget_usd": 5.0,
+  "providers": {},
+  "evidence": {
+    "sources": [
+      {
+        "id": "src_1f13cb6b0237",
+        "type": "text",
+        "path": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\research-visual-mcp\\runtime\\four_workflows_v2\\projects\\prj_0442ee6a4139\\sources\\src_1f13cb6b0237.txt",
+        "title": "Fixture Study",
+        "authors": [],
+        "year": null,
+        "doi": null,
+        "url": null,
+        "license": null,
+        "rights_note": null,
+        "locator": null,
+        "metadata": {}
+      }
+    ],
+    "claims": [
+      {
+        "id": "claim_src_1f13cb6b0237_001",
+        "text": "Our method improved accuracy by 18%.",
+        "source_ids": [
+          "src_1f13cb6b0237"
+        ],
+        "locator": "paragraph 1",
+        "quote": "Our method improved accuracy by 18%.",
+        "confidence": 0.75,
+        "caveats": []
+      },
+      {
+        "id": "claim_src_1f13cb6b0237_002",
+        "text": "The difference was significant (p = 0.",
+        "source_ids": [
+          "src_1f13cb6b0237"
+        ],
+        "locator": "paragraph 1",
+        "quote": "The difference was significant (p = 0.",
+        "confidence": 0.75,
+        "caveats": []
+      },
+      {
+        "id": "claim_src_1f13cb6b0237_003",
+        "text": "We tested 120 samples.",
+        "source_ids": [
+          "src_1f13cb6b0237"
+        ],
+        "locator": "paragraph 1",
+        "quote": "We tested 120 samples.",
+        "confidence": 0.75,
+        "caveats": []
+      },
+      {
+        "id": "claim_src_1f13cb6b0237_004",
+        "text": "The treatment group had mean 12.",
+        "source_ids": [
+          "src_1f13cb6b0237"
+        ],
+        "locator": "paragraph 1",
+        "quote": "The treatment group had mean 12.",
+        "confidence": 0.75,
+        "caveats": []
+      },
+      {
+        "id": "claim_src_1f13cb6b0237_005",
+        "text": "5 and the control group had mean 10.",
+        "source_ids": [
+          "src_1f13cb6b0237"
+        ],
+        "locator": "paragraph 1",
+        "quote": "5 and the control group had mean 10.",
+        "confidence": 0.75,
+        "caveats": []
+      }
+    ],
+    "figures": []
+  },
+  "storyboard": {
+    "scenes": [
+      {
+        "id": "shot_3f5079be4081",
+        "title": "Title",
+        "duration": 4.0,
+        "narration": "这条视频解读：Fixture Study。",
+        "on_screen_text": "Fixture Study",
+        "claim_ids": [],
+        "visual_type": "title",
+        "visual_prompt": "Clean academic title card, 16:9, no fake data",
+        "source_figure_ids": [],
+        "citation": "Fixture Study",
+        "transition": "cut",
+        "ai_generated": false,
+        "metadata": {
+          "instruction": ""
+        }
+      },
+      {
+        "id": "shot_b8cb804557db",
+        "title": "Our method improved accuracy by 18%.",
+        "duration": 7.3,
+        "narration": "Our method improved accuracy by 18%.",
+        "on_screen_text": "Our method improved accuracy by 18%.",
+        "claim_ids": [
+          "claim_src_1f13cb6b0237_001"
+        ],
+        "visual_type": "code_diagram",
+        "visual_prompt": "Create a deterministic conceptual diagram explaining the claim with no invented data, no fake chart, no text: Our method improved accuracy by 18%.",
+        "source_figure_ids": [],
+        "citation": "Fixture Study, paragraph 1",
+        "transition": "cut",
+        "ai_generated": false,
+        "metadata": {}
+      },
+      {
+        "id": "shot_e4ebeaefc898",
+        "title": "The difference was significant (p = 0.",
+        "duration": 7.3,
+        "narration": "The difference was significant (p = 0.",
+        "on_screen_text": "The difference was significant (p = 0.",
+        "claim_ids": [
+          "claim_src_1f13cb6b0237_002"
+        ],
+        "visual_type": "code_diagram",
+        "visual_prompt": "Create a deterministic conceptual diagram explaining the claim with no invented data, no fake chart, no text: The difference was significant (p = 0.",
+        "source_figure_ids": [],
+        "citation": "Fixture Study, paragraph 1",
+        "transition": "cut",
+        "ai_generated": false,
+        "metadata": {}
+      },
+      {
+        "id": "shot_503430c54f3c",
+        "title": "We tested 120 samples.",
+        "duration": 7.3,
+        "narration": "We tested 120 samples.",
+        "on_screen_text": "We tested 120 samples.",
+        "claim_ids": [
+          "claim_src_1f13cb6b0237_003"
+        ],
+        "visual_type": "code_diagram",
+        "visual_prompt": "Create a deterministic conceptual diagram explaining the claim with no invented data, no fake chart, no text: We tested 120 samples.",
+        "source_figure_ids": [],
+        "citation": "Fixture Study, paragraph 1",
+        "transition": "cut",
+        "ai_generated": false,
+        "metadata": {}
+      },
+      {
+        "id": "shot_c6ab69744118",
+        "title": "Takeaway",
+        "duration": 4.0,
+        "narration": "以上是这篇工作的核心结论。完整证据与引用见随附报告。",
+        "on_screen_text": "结论 · 证据 · 引用",
+        "claim_ids": [],
+        "visual_type": "text_card",
+        "visual_prompt": "Minimal academic closing card",
+        "source_figure_ids": [],
+        "citation": "Fixture Study",
+        "transition": "cut",
+        "ai_generated": false,
+        "metadata": {}
+      }
+    ],
+    "total_duration": 29.9,
+    "aspect_ratio": "16:9",
+    "language": "zh-CN",
+    "preset": "paper_explainer"
+  },
+  "created_at": "2026-12-16T13:57:36+00:00",
+  "updated_at": "2026-12-16T13:57:36+00:00",
+  "metadata": {}
+}

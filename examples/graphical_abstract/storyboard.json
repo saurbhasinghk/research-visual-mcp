@@ -1,0 +1,30 @@
+{
+  "scenes": [
+    {
+      "id": "shot_fee8c0bd1d81",
+      "title": "Graphical abstract",
+      "duration": 5.0,
+      "narration": "",
+      "on_screen_text": "Fixture Study\n\n• Our method improved accuracy by 18%.\n• The difference was significant (p = 0.\n• We tested 120 samples.",
+      "claim_ids": [
+        "claim_src_8e84ae4f0f04_001",
+        "claim_src_8e84ae4f0f04_002",
+        "claim_src_8e84ae4f0f04_003"
+      ],
+      "visual_type": "code_diagram",
+      "visual_prompt": "Journal-style graphical abstract layout; use only verified claims; no invented data",
+      "source_figure_ids": [],
+      "citation": "Fixture Study",
+      "transition": "cut",
+      "ai_generated": false,
+      "metadata": {
+        "layout": "graphical_abstract",
+        "instruction": ""
+      }
+    }
+  ],
+  "total_duration": 5.0,
+  "aspect_ratio": "16:9",
+  "language": "zh-CN",
+  "preset": "graphical_abstract"
+}

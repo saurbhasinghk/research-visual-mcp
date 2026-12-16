@@ -1,0 +1,76 @@
+{
+  "sources": [
+    {
+      "id": "src_087a520166fc",
+      "type": "text",
+      "path": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\research-visual-mcp\\runtime\\four_workflows_v2\\projects\\prj_c36d0f6ee892\\sources\\src_087a520166fc.txt",
+      "title": "Fixture Study",
+      "authors": [],
+      "year": null,
+      "doi": null,
+      "url": null,
+      "license": null,
+      "rights_note": null,
+      "locator": null,
+      "metadata": {}
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim_src_087a520166fc_001",
+      "text": "Our method improved accuracy by 18%.",
+      "source_ids": [
+        "src_087a520166fc"
+      ],
+      "locator": "paragraph 1",
+      "quote": "Our method improved accuracy by 18%.",
+      "confidence": 0.75,
+      "caveats": []
+    },
+    {
+      "id": "claim_src_087a520166fc_002",
+      "text": "The difference was significant (p = 0.",
+      "source_ids": [
+        "src_087a520166fc"
+      ],
+      "locator": "paragraph 1",
+      "quote": "The difference was significant (p = 0.",
+      "confidence": 0.75,
+      "caveats": []
+    },
+    {
+      "id": "claim_src_087a520166fc_003",
+      "text": "We tested 120 samples.",
+      "source_ids": [
+        "src_087a520166fc"
+      ],
+      "locator": "paragraph 1",
+      "quote": "We tested 120 samples.",
+      "confidence": 0.75,
+      "caveats": []
+    },
+    {
+      "id": "claim_src_087a520166fc_004",
+      "text": "The treatment group had mean 12.",
+      "source_ids": [
+        "src_087a520166fc"
+      ],
+      "locator": "paragraph 1",
+      "quote": "The treatment group had mean 12.",
+      "confidence": 0.75,
+      "caveats": []
+    },
+    {
+      "id": "claim_src_087a520166fc_005",
+      "text": "5 and the control group had mean 10.",
+      "source_ids": [
+        "src_087a520166fc"
+      ],
+      "locator": "paragraph 1",
+      "quote": "5 and the control group had mean 10.",
+      "confidence": 0.75,
+      "caveats": []
+    }
+  ],
+  "figures": []
+}

@@ -1,0 +1,53 @@
+{
+  "project_id": "prj_c36d0f6ee892",
+  "stage": "all",
+  "passed": true,
+  "score": 1.0,
+  "checks": [
+    {
+      "name": "storyboard_validation",
+      "pass": true,
+      "detail": {
+        "project_id": "prj_c36d0f6ee892",
+        "passed": true,
+        "score": 1.0,
+        "errors": [],
+        "warnings": [],
+        "checks": [
+          {
+            "name": "non_empty",
+            "pass": true,
+            "detail": "storyboard has at least one scene"
+          },
+          {
+            "name": "duration_range",
+            "pass": true,
+            "detail": "total 34.0s not in 10..600s"
+          },
+          {
+            "name": "aspect_ratio",
+            "pass": true,
+            "detail": "aspect ratio 16:9 is unusual for talk_visuals"
+          }
+        ],
+        "used_claims": [
+          "claim_src_087a520166fc_001",
+          "claim_src_087a520166fc_002",
+          "claim_src_087a520166fc_003"
+        ],
+        "total_claims": 5
+      }
+    },
+    {
+      "name": "sources_present",
+      "pass": true,
+      "detail": "1 source(s)"
+    },
+    {
+      "name": "claims_present",
+      "pass": true,
+      "detail": "5 claim(s)"
+    }
+  ],
+  "generated_at": "2026-12-16T13:57:41+00:00"
+}
