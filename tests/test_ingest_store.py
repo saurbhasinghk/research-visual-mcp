@@ -65,3 +65,11 @@ def test_paper_ready_results_source_builds_evidence_and_figure(tmp_path):
     fig = ledger.figures[0]
     assert fig.source_id == src.id and fig.caption == "Figure 1. Demo figure."
     assert Path(fig.path).is_file()
+
+    from research_visual_mcp.store import save_storyboard
+    from research_visual_mcp.storyboard import create_storyboard, validate_storyboard
+
+    board = create_storyboard(project.id, max_claims=4)
+    save_storyboard(project.id, board)
+    validation = validate_storyboard(project.id, board)
+    assert validation["passed"], validation["errors"]

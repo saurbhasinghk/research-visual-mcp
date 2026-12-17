@@ -78,7 +78,7 @@ def _paper_explainer(project: Project, claims: list[Claim], instruction: str) ->
 
 
 def _graphical_abstract(project: Project, claims: list[Claim], instruction: str) -> list[Scene]:
-    bullets = "\n".join(f"• {c.text[:120]}" for c in claims[:4]) or "• 待补充证据"
+    bullets = "\n".join(f"• {_clip(c.text, 120)}" for c in claims[:4]) or "• 待补充证据"
     return [Scene(id=new_id("shot"), title="Graphical abstract", duration=5.0,
                   narration="", on_screen_text=f"{_title(project)}\n\n{bullets}",
                   claim_ids=[c.id for c in claims[:4]], visual_type=VisualType.CODE_DIAGRAM,

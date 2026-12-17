@@ -9,7 +9,7 @@
 - Real-LLM three-arm benchmark script and recorded results (`benchmark/run_llm_three_arm.py`, `benchmark/results/llm_three_arm/`).
 
 ### Tests
-- 23 tests passing locally and in GitHub Actions CI.
+- 24 tests passing locally and in GitHub Actions CI.
 
 ## [0.2.0] - 2026-12-17
 

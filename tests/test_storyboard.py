@@ -61,3 +61,23 @@ def test_preset_display_text_does_not_cut_numbers(tmp_path):
     joined = "\n".join(s.on_screen_text for s in board.scenes)
     assert "0.003" in joined
     assert "p = 0.\n" not in joined
+
+def test_graphical_abstract_truncation_keeps_valid_numbers():
+    from research_visual_mcp.ingest.evidence import ingest_sources
+    from research_visual_mcp.models import Project, Workflow
+    from research_visual_mcp.store import new_id, save_project
+    from research_visual_mcp.storyboard import create_storyboard, validate_storyboard
+
+    p = Project(id=new_id("prj"), name="Long numeric claim", workflow=Workflow.GRAPHICAL_ABSTRACT,
+                aspect_ratio="16:9", duration=5)
+    save_project(p)
+    text = (
+        "For score, the Control group (mean ± SD = 51.2 ± 12.2, n = 30) was compared with the Treated "
+        "group (mean ± SD = 57.6 ± 10.1, n = 30): t(58) = -2.24, p = 0.029; Hedges' g = -0.57 "
+        "(95% CI [-1.05, -0.107]); mean difference = -6.49 (95% CI [-12.3, -0.684])."
+    )
+    ingest_sources(p.id, [{"type": "text", "title": "Bridge text", "content": text}], max_claims=2)
+    board = create_storyboard(p.id, max_claims=2)
+    result = validate_storyboard(p.id, board)
+    assert result["passed"], result["errors"]
+    assert "57.6" in board.scenes[0].on_screen_text or "10.1" not in board.scenes[0].on_screen_text
