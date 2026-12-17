@@ -3,9 +3,9 @@
 > 同模型 `qwen4-max`、temperature 0、同 3 个合成科研摘要的真实 LLM 三臂对照。仅调用 OpenAI 兼容的 `/chat/completions`（纯文本、合成材料），**未调用上传接口**，零媒体生成费用。
 
 - 生成时间：2026-12-17 12:29:23
-- Provider: AgentScope chat completions (OpenAI-compatible) ｜ Model: `qwen4-max` ｜ temperature: 0
+- Provider: OpenAI-compatible gateway chat completions ｜ Model: `qwen4-max` ｜ temperature: 0
 - 任务数：3（task_01, task_02, task_03）
-- 复现：`python benchmark/run_llm_three_arm.py`（需设置 `AGENTSCOPE_API_KEY` 与 `AGENTSCOPE_CHAT_BASE_URL`）
+- 复现：`python benchmark/run_llm_three_arm.py`（需设置 `GATEWAY_API_KEY` 与 `GATEWAY_CHAT_BASE_URL`）
 
 | Arm | 通过 / 可能 | 通过率 | LLM 调用数 | Token 总数 | 平均 LLM 延迟 | 耗时/任务 |
 |---|---:|---:|---:|---:|---:|---:|

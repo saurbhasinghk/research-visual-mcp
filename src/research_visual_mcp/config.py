@@ -20,8 +20,8 @@ class Settings:
     max_project_usd: float
     require_cost_estimate: bool = False
     default_providers: dict[str, str] = field(default_factory=lambda: {
-        "image": "agentscope",
-        "video": "agentscope",
+        "image": "gateway",
+        "video": "gateway",
         "tts": "edge",
         "diagram": "local",
     })

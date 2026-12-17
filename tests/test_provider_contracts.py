@@ -5,7 +5,8 @@ import json
 import pytest
 
 from research_visual_mcp.models import Job, JobModality
-from research_visual_mcp.providers.agentscope import AgentScopeAdapter
+from research_visual_mcp.providers.agentscope import AgentScopeAdapter, _key
+from research_visual_mcp.providers.base import get_adapter
 
 
 def _job(modality: JobModality, payload: dict) -> Job:
@@ -52,3 +53,11 @@ def test_agentscope_image_poll_captures_usage_from_handle(tmp_path):
                       encoding="utf-8")
     status = adapter.poll(str(handle))
     assert status.state == "succeeded" and status.usage == usage
+
+def test_gateway_provider_alias_and_generic_key(monkeypatch):
+    adapter = get_adapter("gateway", JobModality.IMAGE)
+    assert isinstance(adapter, AgentScopeAdapter)
+    monkeypatch.setenv("GATEWAY_API_KEY", "generic-key")
+    monkeypatch.delenv("AGENTSCOPE_API_KEY", raising=False)
+    monkeypatch.delenv("WAN3_API_KEY", raising=False)
+    assert _key() == "generic-key"

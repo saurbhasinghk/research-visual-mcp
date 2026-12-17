@@ -2,11 +2,11 @@
 
 > **一句话**：把论文、摘要和实验材料变成可审核的科研视觉内容——论文解释视频、graphical abstract / 期刊封面、会议报告视觉、招新 / 科普短视频。
 >
-> 作者：牛旭东 ｜ 版本：0.4.1 ｜ 领域：AI4S 科研视觉 / MCP 工作流 ｜ 作品链接：`https://github.com/saurbhasinghk/research-visual-mcp`
+> 作者：牛旭东 ｜ 版本：0.5.0 ｜ 领域：AI4S 科研视觉 / MCP 工作流 ｜ 作品链接：`https://github.com/saurbhasinghk/research-visual-mcp`
 
-**结论先行**：普通生图 / 生视频工具能“画得像”，但很难保证“科研不出错、可追溯、可复现”。research-visual-mcp 用 **25 个 MCP 工具**把流程锁成：证据账本 → 分镜校验 → 代码图 / 装饰 B-roll → 付费确认 → QC → 带引用、校验和与 AI 披露的导出。已完成 **4 类科研视觉工作流**、**35 项自动化测试**、MCP stdio / HTTP 冒烟、离线三组红线基准与**真实 LLM 三臂对照**，以及 **6 个真实 AgentScope demo**（qwen-image-3.0 × 3 + wan3.0-video-prime × 3，6/6 QC 通过，全程不调用上传接口）。
+**结论先行**：普通生图 / 生视频工具能“画得像”，但很难保证“科研不出错、可追溯、可复现”。research-visual-mcp 用 **25 个 MCP 工具**把流程锁成：证据账本 → 分镜校验 → 代码图 / 装饰 B-roll → 付费确认 → QC → 带引用、校验和与 AI 披露的导出。已完成 **4 类科研视觉工作流**、**36 项自动化测试**、MCP stdio / HTTP 冒烟、离线三组红线基准与**真实 LLM 三臂对照**，以及 **6 个真实兼容网关 demo**（qwen-image-3.0 × 3 + wan3.0-video-prime × 3，6/6 QC 通过，全程不调用上传接口）。
 
-![真实 AgentScope demo 预览：qwen-image-3.0 × 3 + wan3.0-video-prime × 3，未调用上传接口](docs/preview.png)
+![真实兼容网关 demo 预览：qwen-image-3.0 × 3 + wan3.0-video-prime × 3，未调用上传接口](docs/preview.png)
 
 ## 一、业务价值：解决什么问题？
 
@@ -30,8 +30,8 @@
 
 ## 三、实际效果
 
-- **真实产物**：6 个 AgentScope demo（3 图 + 3 段 5s / 480P 视频，其中 1 段用 qwen-image 返回 URL 作参考图的 I2V，无上传），全部 QC 通过；另有 4 个合成示例覆盖四类工作流，见 `examples/live_agentscope/`。
-- **工程验证**：35 项测试通过；MCP stdio 与 Streamable HTTP 均纳入自动化测试（工具列表、doctor 与调用链）。
+- **真实产物**：6 个兼容网关 demo（3 图 + 3 段 5s / 480P 视频，其中 1 段用 qwen-image 返回 URL 作参考图的 I2V，无上传），全部 QC 通过；另有 4 个合成示例覆盖四类工作流，见 `examples/live_gateway/`。
+- **工程验证**：36 项测试通过；MCP stdio 与 Streamable HTTP 均纳入自动化测试（工具列表、doctor 与调用链）。
 - **三组增益对照（自动审计代理指标，不等同于人工成片质量评估）**：
 
 | 对照臂 | 离线红线（3 任务 × 9 项，fixture） | 真实 LLM 红线（qwen4-max，3 摘要 × 11 项） | 备注 |
@@ -48,7 +48,7 @@
 ## 四、引用与致敬
 
 - **原创**：MCP 工具面、证据账本与数字校验、付费确认 / 恢复状态机、四类工作流 preset、QC 与导出 manifest、真实 demo 脚本。
-- **借鉴**：`manhuaju-skills-pack` / `short-drama-produce`（MIT）的 prepare→confirm→run→collect→audit 与任务指纹思想；`media-api-hub` 的 AgentScope / ShyfAI 端点契约；`wan3-prompt-expert` 的提示词契约校验思想；`asset-qc-audit` 与 `ai-drama-studio-wan3` 的 QC 思路；Bohrium CLI；`paper-ready` 的确定性渲染与数字溯源理念；Okabe-Ito 色盲友好配色。未复制第三方代码，详见 `THIRD_PARTY_NOTICES.md`。
+- **借鉴**：`manhuaju-skills-pack` / `short-drama-produce`（MIT）的 prepare→confirm→run→collect→audit 与任务指纹思想；`media-api-hub` 的兼容网关 / ShyfAI 端点契约；`wan3-prompt-expert` 的提示词契约校验思想；`asset-qc-audit` 与 `ai-drama-studio-wan3` 的 QC 思路；Bohrium CLI；`paper-ready` 的确定性渲染与数字溯源理念；Okabe-Ito 色盲友好配色。未复制第三方代码，详见 `THIRD_PARTY_NOTICES.md`。
 
 **欢迎试用反馈**：欢迎在 GitHub / Gitee 评论区留下真实使用反馈（优缺点均可）并附**玻尔学术码**：`8aifbchk`。有效反馈赠 10,000 光子，高质量反馈赠 30,000 光子。
 
@@ -145,7 +145,7 @@ rv_ingest_sources(project_id, sources=[{"type":"file","path":"/abs/paper.pdf","l
 rv_build_evidence(project_id)
 rv_create_storyboard(project_id, instruction="面向研究生，解释问题、方法和结论", max_claims=6)
 rv_validate_storyboard(project_id)
-rv_preview_job(project_id, modality="image", provider="agentscope",
+rv_preview_job(project_id, modality="image", provider="gateway",
                payload={"prompt":"Decorative conceptual science background only; no data chart, no text","size":"1920*1080"},
                outputs=["assets/broll.png"], estimated_cost_usd=0.0)
 rv_confirm_job(project_id, job_id, "CONFIRM <job_id> <code>")
@@ -160,9 +160,9 @@ rv_export_project(project_id)
 
 | 能力 | 默认 | 环境变量 |
 |---|---|---|
-| 图片 | AgentScope `qwen-image-3.0` | `AGENTSCOPE_API_KEY`、`AGENTSCOPE_MEDIA_BASE_URL` |
+| 图片 | 兼容网关 `qwen-image-3.0` | `GATEWAY_API_KEY`、`GATEWAY_MEDIA_BASE_URL` |
 | 高保真图片编辑 | ShyfAI `gpt-image-2.6` | `SHYFAI_API_KEY`、`SHYFAI_BASE_URL` |
-| 视频 | AgentScope `happywan` / `wan3.0-video` | 同 AgentScope |
+| 视频 | 兼容网关 `happywan` / `wan3.0-video` | `GATEWAY_MEDIA_BASE_URL` |
 | 配音 | Edge TTS（可选） | 无需 Key；需安装 `research-visual-mcp[tts]` |
 | 文献 / PDF | Bohrium CLI 2.12.0（可选） | `BOHR_BIN`；付费命令必须显式 `allow_paid=true` |
 
@@ -176,7 +176,7 @@ rv_export_project(project_id)
 - `examples/graphical_abstract/`：graphical abstract 静态图
 - `examples/talk_visuals/`：5 页会议报告视觉
 - `examples/social_science/`：9:16 科普短视频
-- `examples/live_agentscope/`：真实 AgentScope 网关 demo（`qwen-image-3.0` + `wan3.0-video-prime`，不上传本地文件）
+- `examples/live_gateway/`：真实兼容网关 demo（`qwen-image-3.0` + `wan3.0-video-prime`，不上传本地文件）
 - `examples/paper_ready_bridge/`：从 paper-ready 的 `results.json` 一键导入证据并导出 graphical abstract
   - `qwen_concept_cover.png`、`qwen_lab_cover.png`、`qwen_social_bg.png`
   - `wan3_neural_t2v.mp4`、`wan3_lab_i2v.mp4`（用 qwen-image 返回 URL 作参考图）、`wan3_social_t2v.mp4`
@@ -191,12 +191,12 @@ uv run ruff check src tests
 
 ```bash
 uv run python benchmark/run_benchmark.py   # 三组离线红线基准
-# 真实 LLM 三臂对照（需在本地 .env 设置 AGENTSCOPE_API_KEY / AGENTSCOPE_CHAT_BASE_URL）
+# 真实 LLM 三臂对照（需在本地 .env 设置 GATEWAY_API_KEY / GATEWAY_CHAT_BASE_URL）
 uv run python benchmark/run_llm_three_arm.py
 ```
 
 已通过：
-- 35 个单元 / 集成测试；
+- 36 个单元 / 集成测试；
 - 四种工作流的证据校验、渲染、导出与 QC；
 - MCP stdio / Streamable HTTP 自动化冒烟测试；
 - 离线三组红线基准（白板 22.2% / 简单 Prompt 77.8% / 完整流程 100%）；
@@ -204,27 +204,27 @@ uv run python benchmark/run_llm_three_arm.py
 
 ## 成本与 usage 边界（2026-12-17 核实）
 
-AgentScope 网关**有 usage、无实际扣费金额**，因此 `actual_cost_usd` 保持 `null`，`spent_usd` 仍明确是预估：
+兼容网关**有 usage、无实际扣费金额**，因此 `actual_cost_usd` 保持 `null`，`spent_usd` 仍明确是预估：
 
 | 接口 | 实际观察到的 usage | 实际金额 |
 |---|---|---|
 | `POST /v1/chat/completions` | `promptTokens`、`completionTokens`、`totalTokens` | 无 |
 | `GET /v1/tasks/{video_task_id}` | `duration`、`SR`、`video_count`、`output_video_duration`、`input_video_duration`、`fps`、`ratio`、`served_model` | 无 |
-| 图片生成响应 | 当前适配器只保存 URLs / 可选 usage；未观察到 cost/billing 字段 | 无 |
+| 图片生成响应 | 仅 URLs/usage，无金额字段 | 无 |
 
-复核步骤（使用本地环境变量，勿打印 Key）：
-1. 用极小 prompt 调 `/chat/completions`，检查顶层 keys、`usage` 与响应头；只有 token usage，无 cost/billing/price。
+复核步骤（勿打印 Key）：
+1. 用极小 prompt 调 `/chat/completions`，检查 keys/usage/响应头；只有 token usage，无金额字段。
 2. 对已完成视频任务调 `GET /tasks/{task_id}`；`usage` 只有时长/分辨率/数量等，无金额。
 3. 检查 `/models`（无价格字段）、`/openapi.json` 与 `/docs`（均 404）；本地 `media-api-hub` 文档也未提供账单/扣费接口。
 
-**未完成项**：`actual_cost_usd` 的真实记账。阻塞原因是当前网关没有返回实际金额，也没有可用的账单 API；需要供应商控制台/账单接口或价格表配合。价格表只能估算，不能冒充实际扣费。任务 metadata 会保存 `provider_usage` 与 `cost_basis=estimated`。
+**未完成项**：`actual_cost_usd` 的真实记账。阻塞：网关无实际金额与账单 API；需供应商账单接口。价格表只能估算，不能冒充实际扣费。任务 metadata 会保存 `provider_usage` 与 `cost_basis=estimated`。
 
 ## 当前边界
 
 - 支持常见组间比较 / 相关 / 列联表 / 多结局的视觉解释，不替代专业统计咨询；
 - 回归、混合模型、生存分析、贝叶斯推断等复杂统计图需用户提供已验证结果；
 - 自动 claim 抽取是启发式初稿，最终必须人工核对；
-- 已完成 6 个真实 AgentScope demo；完整成片级多镜头生产、成本与供应商稳定性仍需更多验证；
+- 已完成 6 个真实兼容网关 demo；完整成片级多镜头生产、成本与供应商稳定性仍需更多验证；
 - 真实 LLM 三臂对照仅覆盖 qwen4-max、3 个合成摘要与自动红线审计；多模型泛化与人工成片质量评估仍需更多验证；
 - Bohrium 桌面接入方式取决于其 MCP 配置能力，当前先交付 stdio / HTTP 标准 MCP。
 

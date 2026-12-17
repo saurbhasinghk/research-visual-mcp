@@ -1,6 +1,6 @@
 """Real-LLM three-arm benchmark for research-visual-mcp.
 
-Uses the AgentScope OpenAI-compatible chat gateway (`qwen4-max` by default) with the
+Uses the 兼容网关 OpenAI-compatible chat gateway (`qwen4-max` by default) with the
 same model, temperature 0 and the same three synthetic research abstracts in all arms:
 
   A. blank_agent   - raw "make a graphical abstract storyboard" request, raw render only.
@@ -12,12 +12,11 @@ same model, temperature 0 and the same three synthetic research abstracts in all
                      validated by validate_storyboard (one repair round allowed on errors),
                      then preview -> confirm -> run -> collect -> QC -> export + reuse check.
 
-Only synthetic abstracts are sent to the chat completions endpoint. The AgentScope media
+Only synthetic abstracts are sent to the chat completions endpoint. The 兼容网关 media
 upload endpoint is never called; no local file or media is uploaded.
 
 Credentials come from environment variables (or a local env file referenced by
-MEDIA_API_ENV): AGENTSCOPE_API_KEY, AGENTSCOPE_CHAT_BASE_URL (default
-https://platform.agentscope.io/v1), AGENTSCOPE_LLM_MODEL (default qwen4-max).
+MEDIA_API_ENV): GATEWAY_API_KEY, GATEWAY_CHAT_BASE_URL, GATEWAY_LLM_MODEL.
 
 Usage:
   python benchmark/run_llm_three_arm.py
@@ -107,12 +106,13 @@ GATES = [
 class _ChatClient:
     def __init__(self) -> None:
         load_dotenv(os.getenv("MEDIA_API_ENV") or None)
-        self.base = os.getenv("AGENTSCOPE_CHAT_BASE_URL", "https://platform.agentscope.io/v1").rstrip("/")
-        self.key = os.getenv("AGENTSCOPE_API_KEY", "").strip()
-        self.model = os.getenv("AGENTSCOPE_LLM_MODEL", "qwen4-max").strip() or "qwen4-max"
+        self.base = (os.getenv("GATEWAY_CHAT_BASE_URL") or os.getenv("AGENTSCOPE_CHAT_BASE_URL")
+                     or "https://platform.agentscope.io/v1").rstrip("/")
+        self.key = os.getenv("GATEWAY_API_KEY", "").strip() or os.getenv("AGENTSCOPE_API_KEY", "").strip()
+        self.model = os.getenv("GATEWAY_LLM_MODEL", "").strip() or os.getenv("AGENTSCOPE_LLM_MODEL", "qwen4-max").strip() or "qwen4-max"
         if not self.key:
             raise RuntimeError(
-                "missing AGENTSCOPE_API_KEY; export it or set MEDIA_API_ENV to a local env file (never commit keys)"
+                "missing GATEWAY_API_KEY; export it or set MEDIA_API_ENV to a local env file (never commit keys)"
             )
         self.calls: list[dict[str, Any]] = []
 
@@ -551,7 +551,7 @@ def run_llm_benchmark(tasks: list[dict[str, str]] | None = None, root: Path | No
             })
         summary = {
             "generated_at": _dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-            "provider": "AgentScope chat completions (OpenAI-compatible)",
+            "provider": "OpenAI-compatible gateway chat completions",
             "model": chat.model,
             "temperature": 0,
             "upload_endpoint_used": False,
@@ -587,7 +587,7 @@ def write_summary(summary: dict[str, Any], outdir: Path) -> None:
         f"- 生成时间：{summary['generated_at']}",
         f"- Provider: {summary['provider']} ｜ Model: `{summary['model']}` ｜ temperature: {summary['temperature']}",
         f"- 任务数：{len(summary['tasks'])}（{', '.join(summary['tasks'])}）",
-        "- 复现：`python benchmark/run_llm_three_arm.py`（需设置 `AGENTSCOPE_API_KEY` 与 `AGENTSCOPE_CHAT_BASE_URL`）",
+        "- 复现：`python benchmark/run_llm_three_arm.py`（需设置 `GATEWAY_API_KEY` 与 `GATEWAY_CHAT_BASE_URL`）",
         "",
         "| Arm | 通过 / 可能 | 通过率 | LLM 调用数 | Token 总数 | 平均 LLM 延迟 | 耗时/任务 |",
         "|---|---:|---:|---:|---:|---:|---:|",

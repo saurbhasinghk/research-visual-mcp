@@ -1,13 +1,22 @@
 # Changelog
 
+## [0.5.0] - 2026-12-17
+
+### Added
+- Generic `gateway` provider alias and `GATEWAY_API_KEY` / `GATEWAY_MEDIA_BASE_URL` / `GATEWAY_CHAT_BASE_URL` / `GATEWAY_LLM_MODEL` environment variables; legacy provider/env names remain accepted for backward compatibility.
+- Public README/CHANGELOG/config examples now use vendor-neutral “兼容网关” wording; live demo directory renamed to `examples/live_gateway/`.
+
+### Tests
+- 36 tests passing locally and in GitHub Actions CI.
+
 ## [0.4.1] - 2026-12-17
 
 ### Added
-- Capture AgentScope `usage` metadata from image handles and video task polling into `job.metadata.provider_usage`.
+- Capture 兼容网关 `usage` metadata from image handles and video task polling into `job.metadata.provider_usage`.
 - Explicit `Job.actual_cost_usd: null` field and `rv_list_jobs` output to distinguish unavailable actual billing from estimates.
 
 ### Investigated / blocked
-- Verified AgentScope chat completions return token usage only; video task status returns duration/resolution/count usage only; no cost/billing/price fields in responses or headers. `/models` has no pricing, `/openapi.json` and `/docs` return 404, and local gateway docs provide no billing endpoint.
+- Verified 兼容网关 chat completions return token usage only; video task status returns duration/resolution/count usage only; no cost/billing/price fields in responses or headers. `/models` has no pricing, `/openapi.json` and `/docs` return 404, and local gateway docs provide no billing endpoint.
 - Therefore actual monetary cost recording (`actual_cost_usd`) remains unimplemented; `spent_usd` stays estimated. Reproduction steps and blocker are documented in README “成本与 usage 边界”.
 
 ### Tests
@@ -60,7 +69,7 @@
 ### Added
 - `rv_preview_batch`: preview multiple media jobs without provider calls, with per-item reuse/confirmation/error status (25 MCP tools total).
 - `benchmark/run_benchmark.py`: deterministic offline three-arm workflow-compliance benchmark (fixture provider, 3 tasks × 9 gates).
-- `benchmark/run_llm_three_arm.py`: real-LLM three-arm benchmark via AgentScope chat completions (`qwen4-max`, temperature 0, 3 synthetic tasks × 11 gates, no upload endpoint).
+- `benchmark/run_llm_three_arm.py`: real-LLM three-arm benchmark via 兼容网关 chat completions (`qwen4-max`, temperature 0, 3 synthetic tasks × 11 gates, no upload endpoint).
 - Automated MCP Streamable HTTP smoke test (`tests/test_mcp_http_smoke.py`).
 - README preview contact sheet (`docs/preview.png`) and feedback issue template.
 - Export converts provider raster assets (PNG) to valid PDF when PDF output is requested.
@@ -79,4 +88,4 @@
 
 ## [0.1.0] - 2026-12-16
 
-- Initial public release: 4 workflows, evidence ledger, storyboard validation, paid-job safety gate, QC/export, 6 real AgentScope demos.
+- Initial public release: 4 workflows, evidence ledger, storyboard validation, paid-job safety gate, QC/export, 6 real 兼容网关 demos.

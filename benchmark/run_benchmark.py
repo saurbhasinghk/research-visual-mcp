@@ -447,7 +447,7 @@ def write_summary(summary: dict[str, Any], outdir: Path) -> None:
               "- `blank_agent`：直接生成并导出图片，不建证据账本、不经过预览确认、不做 QC/manifest/引用披露。",
               "- `simple_prompt`：建证据账本 + preset 分镜 + 导出包，但直接调用 provider（绕过 preview/confirm），无任务复用与审计。",
               "- `skill_workflow`：完整证据→分镜校验→批量预览→确认→提交→收集→QC→导出，并验证相同任务二次预览复用已收集任务。",
-              "- 该基准量化的是**工程红线与流程约束**，不能替代真实 LLM Agent 的任务质量对照；真实 AgentScope demo 见 `examples/live_agentscope/`。",
+              "- 该基准量化的是**工程红线与流程约束**，不能替代真实 LLM Agent 的任务质量对照；真实网关 demo 见 `examples/live_gateway/`。",
               ""]
     (outdir / "SUMMARY.md").write_text("\n".join(lines), encoding="utf-8")
 

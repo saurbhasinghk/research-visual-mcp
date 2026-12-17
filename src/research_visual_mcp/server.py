@@ -201,7 +201,7 @@ def rv_doctor() -> dict:
         add("rv_root_writable", True, str(settings.root))
     except Exception as exc:  # noqa: BLE001 - diagnostic reports the failure
         add("rv_root_writable", False, str(exc))
-    for env_name in ("AGENTSCOPE_API_KEY", "SHYFAI_API_KEY"):
+    for env_name in ("GATEWAY_API_KEY", "SHYFAI_API_KEY"):
         add(env_name, bool(os.getenv(env_name)), "set" if os.getenv(env_name) else "not set", required=False)
     bohr_path = shutil.which(settings.bohr_bin) or shutil.which("bohr")
     add("bohr_cli", bool(bohr_path), bohr_path or "not found (optional)", required=False)

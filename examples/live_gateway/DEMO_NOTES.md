@@ -1,6 +1,6 @@
-# AgentScope live demos
+# 兼容网关 live demos
 
-真实调用 AgentScope 网关生成；**没有调用上传接口**。
+真实调用 兼容网关 网关生成；**没有调用上传接口**。
 
 | Demo | Model | 规格 | 文件 | QC |
 |---|---|---|---|---|

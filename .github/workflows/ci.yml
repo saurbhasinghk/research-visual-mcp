@@ -26,6 +26,6 @@ jobs:
           pip install -e ".[dev,pdf]"
       - name: Lint
         if: matrix.python-version == '3.12'
-        run: ruff check src tests benchmark examples/live_agentscope/run_live_demos.py
+        run: ruff check src tests benchmark examples/live_gateway/run_live_demos.py
       - name: Run tests
         run: pytest -q

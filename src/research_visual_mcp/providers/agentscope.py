@@ -27,13 +27,15 @@ IMAGE_SIZES = {"1920*1080", "1080*1920", "1024*1024"}
 
 
 def _base() -> str:
-    return os.getenv("AGENTSCOPE_MEDIA_BASE_URL", "https://platform.agentscope.io/api/v1").rstrip("/")
+    return (os.getenv("GATEWAY_MEDIA_BASE_URL") or os.getenv("AGENTSCOPE_MEDIA_BASE_URL")
+            or "https://platform.agentscope.io/api/v1").rstrip("/")
 
 
 def _key() -> str:
-    key = os.getenv("AGENTSCOPE_API_KEY", "").strip() or os.getenv("WAN3_API_KEY", "").strip()
+    key = (os.getenv("GATEWAY_API_KEY", "").strip() or os.getenv("AGENTSCOPE_API_KEY", "").strip()
+           or os.getenv("WAN3_API_KEY", "").strip())
     if not key:
-        raise RuntimeError("missing AGENTSCOPE_API_KEY")
+        raise RuntimeError("missing GATEWAY_API_KEY (legacy AGENTSCOPE_API_KEY is also accepted)")
     return key
 
 

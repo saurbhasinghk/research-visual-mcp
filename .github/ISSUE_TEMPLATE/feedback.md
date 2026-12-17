@@ -13,7 +13,7 @@ labels: feedback
 **2. 环境**
 - 系统：
 - Python 版本：
-- 使用的 provider（fixture / agentscope / shyfai / edge / local）：
+- 使用的 provider（fixture / gateway / shyfai / edge / local）：
 
 **3. 做得好的地方**
 

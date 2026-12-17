@@ -44,7 +44,7 @@ def get_adapter(provider: str, modality: JobModality) -> ProviderAdapter:
     if provider == "fixture":
         from .fixture import FixtureAdapter
         return FixtureAdapter()
-    if provider == "agentscope":
+    if provider in {"gateway", "agentscope"}:
         from .agentscope import AgentScopeAdapter
         return AgentScopeAdapter()
     if provider == "shyfai":

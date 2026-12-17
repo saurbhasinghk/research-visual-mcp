@@ -1,12 +1,12 @@
-"""Generate real AgentScope demos for research-visual-mcp.
+"""Generate real 兼容网关 demos for research-visual-mcp.
 
 - qwen-image-3.0: text-to-image only (no upload endpoint).
 - wan3.0-video-prime: text-to-video, or reference_image using the OSS URL returned by qwen-image.
-- Local files are never uploaded to AgentScope.
+- Local files are never uploaded to 兼容网关.
 
 Usage:
-  python examples/live_agentscope/run_live_demos.py
-  python examples/live_agentscope/run_live_demos.py --reuse-existing
+  python examples/live_gateway/run_live_demos.py
+  python examples/live_gateway/run_live_demos.py --reuse-existing
 """
 from __future__ import annotations
 
@@ -23,8 +23,8 @@ from urllib.parse import urlsplit, urlunsplit
 from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parents[2]
-RUNTIME = ROOT / "runtime" / "live_agentscope"
-EXPORT = ROOT / "examples" / "live_agentscope"
+RUNTIME = ROOT / "runtime" / "live_gateway"
+EXPORT = ROOT / "examples" / "live_gateway"
 
 IMAGE_JOBS = [
     {
@@ -101,7 +101,7 @@ def main() -> int:
     if args.reuse_existing and project_file.exists():
         project = load_project(json.loads(project_file.read_text(encoding="utf-8"))["id"])
     else:
-        project = Project(id=new_id("prj"), name="AgentScope live demos", workflow=Workflow.PAPER_EXPLAINER,
+        project = Project(id=new_id("prj"), name="兼容网关 live demos", workflow=Workflow.PAPER_EXPLAINER,
                           duration=30, aspect_ratio="16:9", budget_usd=50,
                           metadata={"purpose": "real qwen-image-3.0 + wan3.0-video-prime demos"})
         save_project(project)
@@ -120,7 +120,7 @@ def main() -> int:
         if existing:
             job = existing
         else:
-            job = preview_job(project.id, modality, "agentscope", payload, [output_rel],
+            job = preview_job(project.id, modality, "gateway", payload, [output_rel],
                               estimated_cost_usd=0.0, metadata={"demo_id": job_id})
             confirm_job(project.id, job.id, f"CONFIRM {job.id} {job.confirmation_code}")
             submit_job(project.id, job.id)
@@ -134,7 +134,7 @@ def main() -> int:
                 job = collect_job(project.id, job.id)
         if job.state.value != "collected":
             raise RuntimeError(f"{job_id} failed: {job.error or job.state.value}")
-        local = ROOT / "runtime" / "live_agentscope" / "projects" / project.id / output_rel
+        local = ROOT / "runtime" / "live_gateway" / "projects" / project.id / output_rel
         urls = job.metadata.get("provider_status", {}).get("outputs", [])
         return {"job": job, "path": local, "urls": urls}
 
@@ -179,12 +179,12 @@ def main() -> int:
 
     (EXPORT / "qc_report.json").write_text(json.dumps(qc, ensure_ascii=False, indent=2), encoding="utf-8")
     manifest = {"project_id": project.id, "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
-                "provider": "AgentScope", "upload_endpoint_used": False, "files": files,
-                "note": "Signed OSS URLs are intentionally redacted. No local file was uploaded to AgentScope."}
+                "provider": "compatible gateway", "upload_endpoint_used": False, "files": files,
+                "note": "Signed OSS URLs are intentionally redacted. No local file was uploaded to 兼容网关."}
     (EXPORT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    lines = ["# AgentScope live demos", "",
-             "真实调用 AgentScope 网关生成；**没有调用上传接口**。", "",
+    lines = ["# 兼容网关 live demos", "",
+             "真实调用 兼容网关 网关生成；**没有调用上传接口**。", "",
              "| Demo | Model | 规格 | 文件 | QC |", "|---|---|---|---|---|"]
     for demo_id, rec in records.items():
         spec = rec["spec"]

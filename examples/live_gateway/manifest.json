@@ -1,7 +1,7 @@
 {
   "project_id": "prj_829164ce8147",
   "generated_at": "2026-12-16T22:31:50+0800",
-  "provider": "AgentScope",
+  "provider": "compatible gateway",
   "upload_endpoint_used": false,
   "files": [
     {
@@ -53,5 +53,5 @@
       "qc_passed": true
     }
   ],
-  "note": "Signed OSS URLs are intentionally redacted. No local file was uploaded to AgentScope."
+  "note": "Signed OSS URLs are intentionally redacted. No local file was uploaded to 兼容网关."
 }

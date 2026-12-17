@@ -1,6 +1,6 @@
 {
   "generated_at": "2026-12-17 12:29:23",
-  "provider": "AgentScope chat completions (OpenAI-compatible)",
+  "provider": "OpenAI-compatible gateway chat completions",
   "model": "qwen4-max",
   "temperature": 0,
   "upload_endpoint_used": false,

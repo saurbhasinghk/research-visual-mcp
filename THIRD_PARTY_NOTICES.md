@@ -6,7 +6,7 @@ documents and design patterns were used as references:
 | Source | Use in this repository | License / status |
 |---|---|---|
 | `manhuaju-skills-pack` / `short-drama-produce` | prepare → confirm → run → collect → audit safety-gate pattern, job fingerprinting, provider adapter boundaries | MIT; no source file copied verbatim |
-| `media-api-hub` | AgentScope and ShyfAI endpoint/model contracts; upload, polling and response-shape reference | Machine-local documentation; adapter code here is an original implementation |
+| `media-api-hub` | 兼容网关 and ShyfAI endpoint/model contracts; upload, polling and response-shape reference | Machine-local documentation; adapter code here is an original implementation |
 | `wan3-prompt-expert` | Prompt-contract validation ideas (duration, aspect ratio, reference caps) | Design reference only; no code copied |
 | `asset-qc-audit` and `D:\ai-drama-studio-wan3` review/OCR tools | Image corner audit, contact sheet, black/freeze and OCR QC ideas | Design reference only; no code copied |
 | Bohrium CLI 2.12.0 | Optional `bohr paper`, `bohr pdf`, `bohr lkm` integration | External dependency; not bundled |

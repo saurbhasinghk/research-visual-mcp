@@ -1,7 +1,7 @@
 {
   "providers": {
-    "image": "agentscope",
-    "video": "agentscope",
+    "image": "gateway",
+    "video": "gateway",
     "tts": "edge",
     "diagram": "local"
   },
