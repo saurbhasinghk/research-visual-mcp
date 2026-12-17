@@ -4,7 +4,7 @@
 >
 > 作者：牛旭东 ｜ 版本：0.1.0 ｜ 领域：AI4S 科研视觉 / MCP 工作流 ｜ 作品链接：`https://github.com/saurbhasinghk/research-visual-mcp`
 
-**结论先行**：普通生图 / 生视频工具能“画得像”，但很难保证“科研不出错、可追溯、可复现”。research-visual-mcp 用 **17 个 MCP 工具**把流程锁成：证据账本 → 分镜校验 → 代码图 / 装饰 B-roll → 付费确认 → QC → 带引用、校验和与 AI 披露的导出。已完成 **4 类科研视觉工作流**、**14 项自动化测试**、MCP stdio / HTTP 冒烟，以及 **6 个真实 AgentScope demo**（qwen-image-3.0 × 3 + wan3.0-video-prime × 3，6/6 QC 通过，全程不调用上传接口）。
+**结论先行**：普通生图 / 生视频工具能“画得像”，但很难保证“科研不出错、可追溯、可复现”。research-visual-mcp 用 **22 个 MCP 工具**把流程锁成：证据账本 → 分镜校验 → 代码图 / 装饰 B-roll → 付费确认 → QC → 带引用、校验和与 AI 披露的导出。已完成 **4 类科研视觉工作流**、**15 项自动化测试**、MCP stdio / HTTP 冒烟，以及 **6 个真实 AgentScope demo**（qwen-image-3.0 × 3 + wan3.0-video-prime × 3，6/6 QC 通过，全程不调用上传接口）。
 
 ## 一、业务价值：解决什么问题？
 
@@ -46,12 +46,13 @@
 
 ### 项目与证据
 - `rv_init_project` / `rv_list_projects` / `rv_get_project`
+- `rv_create_demo`：一键生成四类工作流之一的本地合成 demo 项目
 - `rv_ingest_sources`：支持 `file`、`text`、`doi`、`url`、`bohr_pdf`
-- `rv_build_evidence` / `rv_list_jobs`
+- `rv_build_evidence` / `rv_update_claim` / `rv_list_jobs`
 - `rv_doctor`：检查 Python、ffmpeg、RV_ROOT、可选 API Key 与 Bohrium CLI
 
 ### 分镜与渲染
-- `rv_create_storyboard` / `rv_validate_storyboard`
+- `rv_create_storyboard` / `rv_update_scene` / `rv_validate_storyboard`
 - `rv_render_diagram`：`bar` / `line` / `scatter` / `flowchart` / `text_card`
 
 ### 付费生产安全闸门

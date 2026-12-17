@@ -24,9 +24,20 @@ def test_mcp_stdio_tool_chain(tmp_path):
         async with stdio_client(params) as (read, write), ClientSession(read, write) as session:
             await session.initialize()
             tools = await session.list_tools()
-            assert len(tools.tools) >= 19
+            assert len(tools.tools) >= 22
             doctor = _result(await session.call_tool("rv_doctor", {}))
             assert doctor["ok"], doctor
+            demo = _result(await session.call_tool("rv_create_demo", {"workflow": "graphical_abstract"}))
+            demo_pid = demo["project"]["id"]
+            demo_update = _result(await session.call_tool("rv_update_scene", {
+                "project_id": demo_pid, "scene_id": demo["storyboard"]["scenes"][0]["id"],
+                "patch": {"on_screen_text": "Updated graphical abstract"}}))
+            assert demo_update["scene"]["on_screen_text"] == "Updated graphical abstract"
+            claim_id = demo["validation"]["used_claims"][0]
+            claim_update = _result(await session.call_tool("rv_update_claim", {
+                "project_id": demo_pid, "claim_id": claim_id,
+                "updates": {"caveats": ["manual review required"]}}))
+            assert claim_update["claim"]["caveats"] == ["manual review required"]
             project = _result(await session.call_tool("rv_init_project", {
                 "name": "MCP test", "workflow": "paper_explainer", "duration": 30}))
             pid = project["id"]

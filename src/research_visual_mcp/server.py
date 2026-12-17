@@ -10,6 +10,7 @@ from mcp.server.fastmcp import FastMCP
 
 from . import __version__
 from .config import get_settings
+from .editing import create_demo, update_claim, update_scene
 from .export import export_project
 from .ingest.evidence import ingest_sources, rebuild_evidence
 from .jobs import audit_jobs, cancel_job, collect_job, confirm_job, poll_job, preview_job, submit_job
@@ -164,6 +165,24 @@ def rv_doctor() -> dict:
         version = __version__
     add("package", True, version)
     return {"ok": all(c["pass"] for c in checks if c["required"]), "version": version, "checks": checks}
+
+
+@mcp.tool()
+def rv_create_demo(workflow: str = "paper_explainer", name: str | None = None) -> dict:
+    """Create a local synthetic demo project (evidence + storyboard) for onboarding."""
+    return create_demo(workflow, name=name)
+
+
+@mcp.tool()
+def rv_update_claim(project_id: str, claim_id: str, updates: dict[str, Any]) -> dict:
+    """Update editable claim fields: text, quote, locator, confidence, caveats, source_ids."""
+    return update_claim(project_id, claim_id, updates)
+
+
+@mcp.tool()
+def rv_update_scene(project_id: str, scene_id: str, patch: dict[str, Any]) -> dict:
+    """Patch one storyboard scene (narration, on_screen_text, duration, claim_ids, visual fields, etc.)."""
+    return update_scene(project_id, scene_id, patch)
 
 
 @mcp.tool()
