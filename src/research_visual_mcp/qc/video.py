@@ -16,7 +16,7 @@ def _run(cmd: list[str]) -> str:
     return proc.stdout + "\n" + proc.stderr
 
 
-def check_video(path: str | Path, expected_duration: float | None = None) -> dict[str, Any]:
+def check_video(path: str | Path, expected_duration: float | None = None, *, allow_freeze: bool = True) -> dict[str, Any]:
     p = Path(path)
     result: dict[str, Any] = {"path": str(p), "passed": True, "checks": []}
     if not shutil.which("ffprobe") or not shutil.which("ffmpeg"):
@@ -42,8 +42,12 @@ def check_video(path: str | Path, expected_duration: float | None = None) -> dic
     result["black_segments"] = black
     result["freeze_starts"] = freeze
     result["checks"].append({"name": "black_frames", "pass": not black, "detail": f"{len(black)} black segment(s)"})
-    result["checks"].append({"name": "freeze_frames", "pass": True,
-                             "detail": f"{len(freeze)} static segment(s); allowed for title/text cards" if freeze else "no freeze segment"})
+    freeze_ok = allow_freeze or not freeze
+    result["freeze_allowed"] = bool(allow_freeze)
+    result["checks"].append({"name": "freeze_frames", "pass": freeze_ok,
+                             "detail": (f"{len(freeze)} static segment(s); allowed for static/title/diagram scenes" if allow_freeze
+                                        else f"{len(freeze)} unexpected static segment(s) in dynamic video")
+                             if freeze else "no freeze segment"})
     result["passed"] = all(c["pass"] for c in result["checks"])
     return result
 

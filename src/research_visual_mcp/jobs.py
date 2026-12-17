@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import secrets
 import shutil
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -90,6 +91,7 @@ def preview_job(
             append_log("job_preview_reused", project_id=project_id, job_id=existing.id)
             return existing
     meta = dict(metadata or {})
+    meta.setdefault("cost_basis", "estimated")
     if warnings:
         existing_warnings = list(meta.get("warnings", []))
         meta["warnings"] = existing_warnings + [w for w in warnings if w not in existing_warnings]
@@ -185,8 +187,14 @@ def submit_job(project_id: str, job_id: str) -> Job:
         raise ValueError(f"job requires a fresh confirmation (state={job.state.value})")
     if not job.confirmed_fingerprint or job.confirmed_fingerprint != job.fingerprint:
         raise ValueError("confirmation fingerprint mismatch")
-    if project_spent_usd(project_id) + job.estimated_cost_usd > load_project(project_id).budget_usd:
-        raise ValueError("project budget would be exceeded")
+    project = load_project(project_id)
+    settings = get_settings()
+    budget_limit = min(project.budget_usd, settings.max_project_usd)
+    if project_spent_usd(project_id) + job.estimated_cost_usd > budget_limit + 1e-9:
+        raise ValueError(
+            f"project budget would be exceeded (limit=${budget_limit:.2f}, "
+            f"already=${project_spent_usd(project_id):.2f}, job=${job.estimated_cost_usd:.2f})"
+        )
     adapter = get_adapter(job.provider, job.modality)
     job.state = JobState.RUNNING
     job.attempt += 1
@@ -265,11 +273,24 @@ def cancel_job(project_id: str, job_id: str) -> Job:
         return job
     if job.provider_handle:
         try:
-            get_adapter(job.provider, job.modality).cancel(job.provider_handle)
-        except Exception as exc:  # noqa: BLE001 - cancellation is best-effort
-            append_log("job_cancel_failed", project_id=project_id, job_id=job.id, error=str(exc))
+            cancelled = bool(get_adapter(job.provider, job.modality).cancel(job.provider_handle))
+        except Exception as exc:  # noqa: BLE001 - keep the provider task visible when cancellation fails
+            job.metadata["cancel_error"] = f"{type(exc).__name__}: {exc}"
+            job.metadata["cancel_requested"] = True
+            save_job(job)
+            append_log("job_cancel_failed", project_id=project_id, job_id=job.id, error=job.metadata["cancel_error"])
+            return job
+        if not cancelled:
+            job.metadata["cancel_supported"] = False
+            job.metadata["cancel_requested"] = True
+            save_job(job)
+            append_log("job_cancel_unsupported", project_id=project_id, job_id=job.id,
+                       detail="provider did not confirm cancellation; task remains active")
+            return job
     job.state = JobState.CANCELLED
+    job.metadata["cancelled_at"] = datetime.now(UTC).isoformat(timespec="seconds")
     save_job(job)
+    append_log("job_cancelled", project_id=project_id, job_id=job.id)
     return job
 
 
@@ -278,8 +299,14 @@ def audit_jobs(project_id: str) -> dict[str, Any]:
     findings = []
     for job in list_jobs(project_id):
         if job.state == JobState.RUNNING and job.provider_handle:
-            findings.append({"job_id": job.id, "code": "orphaned_provider_job",
-                             "action": "collect_before_retry", "detail": "poll/collect the existing provider task; do not resubmit"})
+            if job.metadata.get("cancel_error"):
+                code, action = "cancel_failed", "review provider state and poll/collect; do not assume cancellation succeeded"
+            elif job.metadata.get("cancel_supported") is False:
+                code, action = "cancel_unsupported", "provider cancellation unavailable; poll/collect or wait for completion; do not resubmit"
+            else:
+                code, action = "orphaned_provider_job", "collect_before_retry"
+            findings.append({"job_id": job.id, "code": code, "action": action,
+                             "detail": job.metadata.get("cancel_error") or "poll/collect the existing provider task; do not resubmit"})
         elif job.state == JobState.FAILED:
             findings.append({"job_id": job.id, "code": "failed_job",
                              "action": "preview_and_confirm_again_if_retryable", "detail": job.error or "failed"})
@@ -289,7 +316,8 @@ def audit_jobs(project_id: str) -> dict[str, Any]:
                 if not path.exists() or sha256_file(path) != item["sha256"]:
                     findings.append({"job_id": job.id, "code": "output_drift", "action": "review_current_bytes",
                                      "detail": item["path"]})
-    return {"project_id": project_id, "spent_usd": project_spent_usd(project_id), "findings": findings}
+    return {"project_id": project_id, "spent_usd": project_spent_usd(project_id),
+            "cost_basis": "estimated", "findings": findings}
 
 
 def collect_ready_jobs(project_id: str) -> dict[str, Any]:
@@ -299,10 +327,14 @@ def collect_ready_jobs(project_id: str) -> dict[str, Any]:
     failed = []
     pending = []
     for job in list_jobs(project_id):
-        if job.state in {JobState.RUNNING}:
-            job = poll_job(project_id, job.id)
-        if job.state == JobState.SUCCEEDED:
-            job = collect_job(project_id, job.id)
+        try:
+            if job.state in {JobState.RUNNING}:
+                job = poll_job(project_id, job.id)
+            if job.state == JobState.SUCCEEDED:
+                job = collect_job(project_id, job.id)
+        except Exception as exc:  # noqa: BLE001 - one bad download must not abort the whole batch
+            failed.append({"job_id": job.id, "error": f"{type(exc).__name__}: {exc}", "stage": "collect"})
+            continue
         if job.state == JobState.COLLECTED:
             collected.append({"job_id": job.id, "outputs": job.outputs})
         elif job.state == JobState.FAILED:

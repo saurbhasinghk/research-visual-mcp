@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.4.0] - 2026-12-17
+
+### Fixed
+- `submit_job` now enforces `min(project.budget_usd, RV_MAX_PROJECT_USD)` as well as the project budget.
+- `cancel_job` only marks `CANCELLED` after provider confirmation; failed/unsupported cancellation keeps the task visible and is reported by `rv_job_audit`.
+- `rv_collect_ready_jobs` isolates per-job collection failures instead of aborting the batch.
+- Empty `RV_ROOT` now falls back to `~/.research-visual-mcp` instead of the current working directory.
+- Video freeze QC is context-aware: static/title/diagram scenes may freeze; dynamic `AI_BROLL` clips fail on unexpected freeze.
+
+### Added
+- `cost_basis=estimated` metadata/audit field to distinguish estimated spend from actual provider billing.
+
+### Tests
+- 32 tests passing locally and in GitHub Actions CI.
+
 ## [0.3.2] - 2026-12-17
 
 ### Added

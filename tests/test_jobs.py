@@ -3,9 +3,18 @@ from __future__ import annotations
 import pytest
 
 from research_visual_mcp.config import get_settings
-from research_visual_mcp.jobs import collect_job, confirm_job, preview_job, preview_jobs_batch, submit_job
-from research_visual_mcp.models import JobModality, Project, Workflow
-from research_visual_mcp.store import new_id, save_project
+from research_visual_mcp.jobs import (
+    audit_jobs,
+    cancel_job,
+    collect_job,
+    collect_ready_jobs,
+    confirm_job,
+    preview_job,
+    preview_jobs_batch,
+    submit_job,
+)
+from research_visual_mcp.models import JobModality, JobState, Project, Workflow
+from research_visual_mcp.store import load_job, new_id, save_job, save_project
 
 
 def _project():
@@ -71,7 +80,84 @@ def test_paid_provider_zero_cost_warns_and_can_be_required(monkeypatch):
     payload = {"prompt": "decorative", "size": "1024*1024"}
     job = preview_job(p.id, JobModality.IMAGE, "agentscope", payload, ["assets/paid.png"])
     assert any("estimated_cost_usd is 0" in w for w in job.metadata.get("warnings", []))
+    assert job.metadata["cost_basis"] == "estimated"
     monkeypatch.setenv("RV_REQUIRE_COST_ESTIMATE", "1")
     get_settings.cache_clear()
     with pytest.raises(ValueError, match="RV_REQUIRE_COST_ESTIMATE"):
         preview_job(p.id, JobModality.IMAGE, "agentscope", payload, ["assets/paid2.png"])
+
+def test_submit_enforces_global_project_budget(monkeypatch):
+    p = _project()
+    p.budget_usd = 100.0
+    save_project(p)
+    monkeypatch.setenv("RV_MAX_PROJECT_USD", "25")
+    monkeypatch.setenv("RV_MAX_JOB_USD", "20")
+    get_settings.cache_clear()
+    jobs = []
+    for i in range(3):
+        job = preview_job(p.id, JobModality.IMAGE, "fixture", {"prompt": f"p{i}", "size": [256, 256]},
+                          [f"assets/budget_{i}.png"], estimated_cost_usd=10.0)
+        confirm_job(p.id, job.id, f"CONFIRM {job.id} {job.confirmation_code}")
+        jobs.append(job)
+    submit_job(p.id, jobs[0].id)
+    submit_job(p.id, jobs[1].id)
+    with pytest.raises(ValueError, match="project budget"):
+        submit_job(p.id, jobs[2].id)
+
+
+def test_cancel_failure_keeps_provider_task_visible(monkeypatch):
+    p = _project()
+    job = preview_job(p.id, JobModality.IMAGE, "fixture", {"prompt": "x", "size": [256, 256]}, ["assets/c.png"])
+    confirm_job(p.id, job.id, f"CONFIRM {job.id} {job.confirmation_code}")
+    submit_job(p.id, job.id)
+
+    class _Adapter:
+        def __init__(self, result):
+            self.result = result
+
+        def cancel(self, handle):
+            if isinstance(self.result, Exception):
+                raise self.result
+            return self.result
+
+    monkeypatch.setattr("research_visual_mcp.jobs.get_adapter", lambda provider, modality: _Adapter(False))
+    kept = cancel_job(p.id, job.id)
+    assert kept.state == JobState.RUNNING
+    assert kept.metadata["cancel_supported"] is False
+    assert any(f["code"] == "cancel_unsupported" for f in audit_jobs(p.id)["findings"])
+
+    monkeypatch.setattr("research_visual_mcp.jobs.get_adapter", lambda provider, modality: _Adapter(RuntimeError("boom")))
+    failed = cancel_job(p.id, job.id)
+    assert failed.state == JobState.RUNNING
+    assert "boom" in failed.metadata["cancel_error"]
+    assert any(f["code"] == "cancel_failed" for f in audit_jobs(p.id)["findings"])
+
+    monkeypatch.setattr("research_visual_mcp.jobs.get_adapter", lambda provider, modality: _Adapter(True))
+    cancelled = cancel_job(p.id, job.id)
+    assert cancelled.state == JobState.CANCELLED
+
+
+def test_collect_ready_jobs_continues_after_one_failure(monkeypatch):
+    p = _project()
+    jobs = []
+    for i in range(2):
+        job = preview_job(p.id, JobModality.IMAGE, "fixture", {"prompt": f"p{i}", "size": [256, 256]},
+                          [f"assets/ready_{i}.png"])
+        confirm_job(p.id, job.id, f"CONFIRM {job.id} {job.confirmation_code}")
+        submit_job(p.id, job.id)
+        current = load_job(p.id, job.id)
+        current.state = JobState.SUCCEEDED
+        save_job(current)
+        jobs.append(current)
+
+    real_collect = collect_job
+
+    def _collect(project_id, job_id):
+        if job_id == jobs[0].id:
+            raise RuntimeError("download failed")
+        return real_collect(project_id, job_id)
+
+    monkeypatch.setattr("research_visual_mcp.jobs.collect_job", _collect)
+    result = collect_ready_jobs(p.id)
+    assert {j["job_id"] for j in result["failed"]} == {jobs[0].id}
+    assert {j["job_id"] for j in result["collected"]} == {jobs[1].id}

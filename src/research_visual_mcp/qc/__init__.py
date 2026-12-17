@@ -1,10 +1,11 @@
 """Project-level QC aggregation."""
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import Any
 
-from ..models import QCReport
+from ..models import QCReport, VisualType
 from ..store import atomic_write_json, load_evidence, load_storyboard, project_dir
 from ..storyboard import validate_storyboard
 from .images import check_image, contact_sheet
@@ -34,7 +35,13 @@ def qc_project(project_id: str, stage: str = "all") -> QCReport:
         checks.append({"name": "contact_sheet", "pass": sheet.exists(), "detail": str(sheet)})
     render_dir = project_dir(project_id) / "renders"
     for p in sorted(render_dir.glob("*.mp4")):
-        r = check_video(p)
+        allow_freeze = True
+        match = re.search(r"scene_(\d+)\.mp4$", p.name)
+        if board and match:
+            index = int(match.group(1)) - 1
+            if 0 <= index < len(board.scenes):
+                allow_freeze = board.scenes[index].visual_type != VisualType.AI_BROLL
+        r = check_video(p, allow_freeze=allow_freeze)
         checks.append({"name": f"video:{p.name}", "pass": r["passed"], "detail": r})
     exports = project_dir(project_id) / "exports"
     for p in sorted(exports.glob("*.mp4")):

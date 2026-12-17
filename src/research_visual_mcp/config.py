@@ -42,7 +42,8 @@ class Settings:
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:
     load_dotenv()
-    root = Path(os.getenv("RV_ROOT", str(Path.home() / ".research-visual-mcp"))).expanduser().resolve()
+    root_value = os.getenv("RV_ROOT", "").strip()
+    root = Path(root_value or str(Path.home() / ".research-visual-mcp")).expanduser().resolve()
     settings = Settings(
         root=root,
         bohr_bin=os.getenv("BOHR_BIN", "bohr"),
