@@ -24,7 +24,7 @@ def test_mcp_stdio_tool_chain(tmp_path):
         async with stdio_client(params) as (read, write), ClientSession(read, write) as session:
             await session.initialize()
             tools = await session.list_tools()
-            assert len(tools.tools) >= 24
+            assert len(tools.tools) >= 25
             doctor = _result(await session.call_tool("rv_doctor", {}))
             assert doctor["ok"], doctor
             demo = _result(await session.call_tool("rv_create_demo", {"workflow": "graphical_abstract"}))
@@ -71,4 +71,13 @@ def test_mcp_stdio_tool_chain(tmp_path):
             assert collected["state"] == "collected"
             ready = _result(await session.call_tool("rv_collect_ready_jobs", {"project_id": pid}))
             assert any(j["job_id"] == job_id for j in ready["collected"])
+            batch = _result(await session.call_tool("rv_preview_batch", {
+                "project_id": pid, "specs": [
+                    {"modality": "image", "provider": "fixture",
+                     "payload": {"prompt": "decorative batch", "size": [256, 256]},
+                     "outputs": ["assets/batch_a.png"]},
+                    {"modality": "image", "provider": "fixture", "payload": {"prompt": "x"}, "outputs": []},
+                ]}))
+            assert batch["total"] == 2 and batch["previewed"] == 1 and batch["failed"] == 1
+            assert batch["items"][0]["confirmation"].startswith("CONFIRM ")
     anyio.run(_run)

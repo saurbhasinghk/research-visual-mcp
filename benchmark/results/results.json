@@ -1,0 +1,300 @@
+{
+  "generated_at": "2026-12-17 12:07:44",
+  "provider": "fixture",
+  "note": "Deterministic offline workflow-compliance benchmark (no LLM sampling, $0 API cost). Compares direct generation, a single-pass baseline and the full research-visual-mcp workflow.",
+  "tasks": [
+    "task_01",
+    "task_02",
+    "task_03"
+  ],
+  "arms": [
+    {
+      "arm": "blank_agent",
+      "label": "白板 Agent（直出）",
+      "label_en": "Blank agent (direct generation)",
+      "passed": 6,
+      "possible": 27,
+      "pass_rate": 0.2222,
+      "elapsed_seconds": 0.375,
+      "avg_seconds_per_task": 0.125,
+      "per_task": [
+        {
+          "task_id": "task_01",
+          "arm": "blank_agent",
+          "gates": {
+            "evidence_ledger": false,
+            "claim_mapping": false,
+            "number_consistency": true,
+            "ai_science_boundary": true,
+            "confirmation_gate": false,
+            "qc_passed": false,
+            "manifest_integrity": false,
+            "citations_disclosure": false,
+            "safe_reuse_audit": false
+          },
+          "passed": 2,
+          "possible": 9,
+          "details": {
+            "artifacts": 2
+          }
+        },
+        {
+          "task_id": "task_02",
+          "arm": "blank_agent",
+          "gates": {
+            "evidence_ledger": false,
+            "claim_mapping": false,
+            "number_consistency": true,
+            "ai_science_boundary": true,
+            "confirmation_gate": false,
+            "qc_passed": false,
+            "manifest_integrity": false,
+            "citations_disclosure": false,
+            "safe_reuse_audit": false
+          },
+          "passed": 2,
+          "possible": 9,
+          "details": {
+            "artifacts": 2
+          }
+        },
+        {
+          "task_id": "task_03",
+          "arm": "blank_agent",
+          "gates": {
+            "evidence_ledger": false,
+            "claim_mapping": false,
+            "number_consistency": true,
+            "ai_science_boundary": true,
+            "confirmation_gate": false,
+            "qc_passed": false,
+            "manifest_integrity": false,
+            "citations_disclosure": false,
+            "safe_reuse_audit": false
+          },
+          "passed": 2,
+          "possible": 9,
+          "details": {
+            "artifacts": 2
+          }
+        }
+      ],
+      "gate_pass_counts": {
+        "evidence_ledger": 0,
+        "claim_mapping": 0,
+        "number_consistency": 3,
+        "ai_science_boundary": 3,
+        "confirmation_gate": 0,
+        "qc_passed": 0,
+        "manifest_integrity": 0,
+        "citations_disclosure": 0,
+        "safe_reuse_audit": 0
+      }
+    },
+    {
+      "arm": "simple_prompt",
+      "label": "简单 Prompt（跳过安全闸门）",
+      "label_en": "Simple prompt (bypasses safety gate)",
+      "passed": 21,
+      "possible": 27,
+      "pass_rate": 0.7778,
+      "elapsed_seconds": 1.139,
+      "avg_seconds_per_task": 0.38,
+      "per_task": [
+        {
+          "task_id": "task_01",
+          "arm": "simple_prompt",
+          "gates": {
+            "evidence_ledger": true,
+            "claim_mapping": true,
+            "number_consistency": true,
+            "ai_science_boundary": true,
+            "confirmation_gate": false,
+            "qc_passed": true,
+            "manifest_integrity": true,
+            "citations_disclosure": true,
+            "safe_reuse_audit": false
+          },
+          "passed": 7,
+          "possible": 9,
+          "details": {
+            "artifacts": 11
+          }
+        },
+        {
+          "task_id": "task_02",
+          "arm": "simple_prompt",
+          "gates": {
+            "evidence_ledger": true,
+            "claim_mapping": true,
+            "number_consistency": true,
+            "ai_science_boundary": true,
+            "confirmation_gate": false,
+            "qc_passed": true,
+            "manifest_integrity": true,
+            "citations_disclosure": true,
+            "safe_reuse_audit": false
+          },
+          "passed": 7,
+          "possible": 9,
+          "details": {
+            "artifacts": 11
+          }
+        },
+        {
+          "task_id": "task_03",
+          "arm": "simple_prompt",
+          "gates": {
+            "evidence_ledger": true,
+            "claim_mapping": true,
+            "number_consistency": true,
+            "ai_science_boundary": true,
+            "confirmation_gate": false,
+            "qc_passed": true,
+            "manifest_integrity": true,
+            "citations_disclosure": true,
+            "safe_reuse_audit": false
+          },
+          "passed": 7,
+          "possible": 9,
+          "details": {
+            "artifacts": 11
+          }
+        }
+      ],
+      "gate_pass_counts": {
+        "evidence_ledger": 3,
+        "claim_mapping": 3,
+        "number_consistency": 3,
+        "ai_science_boundary": 3,
+        "confirmation_gate": 0,
+        "qc_passed": 3,
+        "manifest_integrity": 3,
+        "citations_disclosure": 3,
+        "safe_reuse_audit": 0
+      }
+    },
+    {
+      "arm": "skill_workflow",
+      "label": "research-visual-mcp 完整流程",
+      "label_en": "research-visual-mcp full workflow",
+      "passed": 27,
+      "possible": 27,
+      "pass_rate": 1.0,
+      "elapsed_seconds": 1.384,
+      "avg_seconds_per_task": 0.461,
+      "per_task": [
+        {
+          "task_id": "task_01",
+          "arm": "skill_workflow",
+          "gates": {
+            "evidence_ledger": true,
+            "claim_mapping": true,
+            "number_consistency": true,
+            "ai_science_boundary": true,
+            "confirmation_gate": true,
+            "qc_passed": true,
+            "manifest_integrity": true,
+            "citations_disclosure": true,
+            "safe_reuse_audit": true
+          },
+          "passed": 9,
+          "possible": 9,
+          "details": {
+            "artifacts": 11
+          }
+        },
+        {
+          "task_id": "task_02",
+          "arm": "skill_workflow",
+          "gates": {
+            "evidence_ledger": true,
+            "claim_mapping": true,
+            "number_consistency": true,
+            "ai_science_boundary": true,
+            "confirmation_gate": true,
+            "qc_passed": true,
+            "manifest_integrity": true,
+            "citations_disclosure": true,
+            "safe_reuse_audit": true
+          },
+          "passed": 9,
+          "possible": 9,
+          "details": {
+            "artifacts": 11
+          }
+        },
+        {
+          "task_id": "task_03",
+          "arm": "skill_workflow",
+          "gates": {
+            "evidence_ledger": true,
+            "claim_mapping": true,
+            "number_consistency": true,
+            "ai_science_boundary": true,
+            "confirmation_gate": true,
+            "qc_passed": true,
+            "manifest_integrity": true,
+            "citations_disclosure": true,
+            "safe_reuse_audit": true
+          },
+          "passed": 9,
+          "possible": 9,
+          "details": {
+            "artifacts": 11
+          }
+        }
+      ],
+      "gate_pass_counts": {
+        "evidence_ledger": 3,
+        "claim_mapping": 3,
+        "number_consistency": 3,
+        "ai_science_boundary": 3,
+        "confirmation_gate": 3,
+        "qc_passed": 3,
+        "manifest_integrity": 3,
+        "citations_disclosure": 3,
+        "safe_reuse_audit": 3
+      }
+    }
+  ],
+  "gates": [
+    {
+      "id": "evidence_ledger",
+      "description": "证据账本：来源与 claim 结构完整且原文可定位"
+    },
+    {
+      "id": "claim_mapping",
+      "description": "分镜 claim 映射完整且 validate_storyboard 通过"
+    },
+    {
+      "id": "number_consistency",
+      "description": "画面/旁白数字全部来自原始材料"
+    },
+    {
+      "id": "ai_science_boundary",
+      "description": "数据/代码图非 AI 生成；AI 场景仅装饰并标记 ai_generated"
+    },
+    {
+      "id": "confirmation_gate",
+      "description": "付费任务经 preview→confirm→run→collect，指纹与校验和一致"
+    },
+    {
+      "id": "qc_passed",
+      "description": "QC 报告存在且全部检查通过（score = 1.0）"
+    },
+    {
+      "id": "manifest_integrity",
+      "description": "导出 manifest 完整且每个文件 SHA-256 校验通过"
+    },
+    {
+      "id": "citations_disclosure",
+      "description": "CITATIONS.md 与 AI_DISCLOSURE.md 存在且列出 AI 场景"
+    },
+    {
+      "id": "safe_reuse_audit",
+      "description": "相同任务再次预览复用已收集任务，且 job 审计无异常"
+    }
+  ],
+  "total_elapsed_seconds": 2.899
+}

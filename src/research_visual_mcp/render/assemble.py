@@ -22,7 +22,17 @@ def render_scene_image(project: Project, scene: Scene, dest: Path) -> Path:
     dest.parent.mkdir(parents=True, exist_ok=True)
     image_path = scene.metadata.get("image_path")
     if image_path and Path(image_path).exists():
-        shutil.copy2(image_path, dest)
+        src = Path(image_path)
+        if src.suffix.lower() == dest.suffix.lower():
+            shutil.copy2(src, dest)
+        else:
+            # Convert raster provider assets (e.g. PNG) when an export requests PDF.
+            from PIL import Image
+            with Image.open(src) as img:
+                if dest.suffix.lower() == ".pdf":
+                    img.convert("RGB").save(dest, "PDF", resolution=150.0)
+                else:
+                    img.save(dest)
         return dest
     if scene.visual_type == VisualType.SOURCE_FIGURE and scene.source_figure_ids:
         fig = next((f for f in project.evidence.figures if f.id == scene.source_figure_ids[0] and f.path), None)

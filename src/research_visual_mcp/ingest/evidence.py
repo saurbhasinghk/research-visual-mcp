@@ -60,7 +60,8 @@ def _paragraphs(text: str) -> list[str]:
 
 
 def _sentences(text: str) -> list[str]:
-    parts = re.split(r"(?<=[.!?。！？])\s*", text)
+    """Split sentences without breaking decimal numbers such as 0.003 or 12.5."""
+    parts = re.split(r"(?<=[。！？])|(?<=[.!?])(?=\s|$)", text)
     return [p.strip() for p in parts if p.strip()]
 
 

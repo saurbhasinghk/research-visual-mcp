@@ -98,6 +98,47 @@ def preview_job(
     return job
 
 
+
+def preview_jobs_batch(project_id: str, specs: list[dict[str, Any]], reuse_existing: bool = True) -> dict[str, Any]:
+    """Preview several media jobs without calling any provider.
+
+    Each item may contain modality, provider, payload, outputs, estimated_cost_usd and metadata.
+    Failures are reported per item and never stop the rest of the batch; no paid job is submitted.
+    """
+    if not specs:
+        raise ValueError("at least one job spec is required")
+    items: list[dict[str, Any]] = []
+    for index, spec in enumerate(specs, 1):
+        try:
+            if not isinstance(spec, dict):
+                raise TypeError("job spec must be an object")
+            job = preview_job(
+                project_id,
+                JobModality(spec.get("modality", "image")),
+                str(spec.get("provider", "agentscope")),
+                dict(spec.get("payload") or {}),
+                list(spec.get("outputs") or []),
+                estimated_cost_usd=float(spec.get("estimated_cost_usd", 0.0)),
+                metadata=spec.get("metadata"),
+                reuse_existing=reuse_existing,
+            )
+            reused = job.state == JobState.COLLECTED
+            items.append({
+                "index": index, "ok": True, "reused": reused,
+                "job": job.model_dump(mode="json"),
+                "confirmation": None if reused else f"CONFIRM {job.id} {job.confirmation_code}",
+            })
+        except Exception as exc:  # noqa: BLE001 - batch preview reports per-item failures
+            items.append({"index": index, "ok": False, "error": f"{type(exc).__name__}: {exc}"})
+    return {
+        "project_id": project_id, "total": len(specs),
+        "previewed": sum(1 for item in items if item.get("ok") and not item.get("reused")),
+        "reused": sum(1 for item in items if item.get("reused")),
+        "failed": sum(1 for item in items if not item.get("ok")),
+        "items": items,
+    }
+
+
 def confirm_job(project_id: str, job_id: str, confirmation: str) -> Job:
     job = load_job(project_id, job_id)
     if job.state != JobState.PREVIEWED:

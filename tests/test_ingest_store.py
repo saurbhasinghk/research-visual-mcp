@@ -19,3 +19,9 @@ def test_project_and_text_evidence_roundtrip():
     assert ledger.claims
     assert all(c.source_ids == [ledger.sources[0].id] for c in ledger.claims)
     assert load_evidence(project.id).claims
+
+
+def test_sentence_split_preserves_decimals_and_p_values():
+    from research_visual_mcp.ingest.evidence import _sentences
+    parts = _sentences("The difference was significant (p = 0.003). We tested 120 samples. Mean was 12.5.")
+    assert parts == ["The difference was significant (p = 0.003).", "We tested 120 samples.", "Mean was 12.5."]

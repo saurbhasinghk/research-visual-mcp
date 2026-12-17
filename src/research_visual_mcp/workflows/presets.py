@@ -1,8 +1,25 @@
 """Four research-visual workflow presets."""
 from __future__ import annotations
 
+import re
+
 from ..models import Claim, Project, Scene, Storyboard, VisualType
 from ..store import new_id
+
+
+def _clip(text: str, limit: int) -> str:
+    """Clip display text at a sentence or word boundary, never inside a number."""
+    clean = re.sub(r"\s+", " ", text).strip()
+    if len(clean) <= limit:
+        return clean
+    window = clean[:limit]
+    cut = max(window.rfind(p) for p in (". ", "。", "! ", "！", "? ", "？"))
+    if cut >= limit // 2:
+        return window[:cut + 1].rstrip("。.!！?？ ")
+    space = window.rfind(" ")
+    if space > 0:
+        window = window[:space]
+    return window.rstrip(" ,;:，；：") + "…"
 
 
 def _title(project: Project) -> str:
@@ -36,8 +53,8 @@ def _claim_scene(project: Project, claim: Claim, duration: float, *, social: boo
         + claim.text
     )
     return Scene(
-        id=new_id("shot"), title=claim.text[:60], duration=round(duration, 1),
-        narration=claim.text, on_screen_text=claim.text[:120], claim_ids=[claim.id],
+        id=new_id("shot"), title=_clip(claim.text, 60), duration=round(duration, 1),
+        narration=claim.text, on_screen_text=_clip(claim.text, 120), claim_ids=[claim.id],
         visual_type=visual_type, visual_prompt=prompt, source_figure_ids=[fig_id] if fig_id else [],
         citation=_citation(project, claim), ai_generated=False,
     )
@@ -76,7 +93,7 @@ def _talk_visuals(project: Project, claims: list[Claim], instruction: str) -> li
                     citation=_title(project), metadata={"instruction": instruction})]
     for i, claim in enumerate(claims, 1):
         scenes.append(Scene(id=new_id("shot"), title=f"Section {i}", duration=8.0, narration="",
-                            on_screen_text=claim.text[:160], claim_ids=[claim.id],
+                            on_screen_text=_clip(claim.text, 160), claim_ids=[claim.id],
                             visual_type=VisualType.SOURCE_FIGURE if _figure(project, claim) else VisualType.CODE_DIAGRAM,
                             visual_prompt="" if _figure(project, claim) else "Deterministic conceptual diagram: " + claim.text,
                             source_figure_ids=[_figure(project, claim)] if _figure(project, claim) else [],

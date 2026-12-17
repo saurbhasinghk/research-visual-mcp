@@ -21,6 +21,7 @@ from .jobs import (
     confirm_job,
     poll_job,
     preview_job,
+    preview_jobs_batch,
     submit_job,
 )
 from .models import JobModality
@@ -258,6 +259,20 @@ def rv_preview_job(
                 "note": "Identical collected job found with intact outputs; no new paid job is needed."}
     return {"job": _dump(job), "reused": False, "confirmation": f"CONFIRM {job.id} {job.confirmation_code}",
             "note": "No provider call has been made. Review the full preview before confirming."}
+
+
+@mcp.tool()
+def rv_preview_batch(
+    project_id: str,
+    specs: list[dict[str, Any]],
+    reuse_existing: bool = True,
+) -> dict:
+    """Preview multiple media jobs in one call without invoking any provider.
+
+    Each spec: {modality, provider, payload, outputs, estimated_cost_usd?, metadata?}.
+    Returns per-item confirmation strings (or reuse/error status); failed items do not abort the batch.
+    """
+    return preview_jobs_batch(project_id, specs, reuse_existing=reuse_existing)
 
 
 @mcp.tool()

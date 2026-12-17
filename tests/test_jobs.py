@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from research_visual_mcp.jobs import collect_job, confirm_job, preview_job, submit_job
+from research_visual_mcp.jobs import collect_job, confirm_job, preview_job, preview_jobs_batch, submit_job
 from research_visual_mcp.models import JobModality, Project, Workflow
 from research_visual_mcp.store import new_id, save_project
 
@@ -46,3 +46,21 @@ def test_preview_reuses_identical_collected_job():
     fresh = preview_job(p.id, JobModality.IMAGE, "fixture", payload, ["assets/a.png"], reuse_existing=False)
     assert fresh.id != job.id
     assert fresh.state.value == "previewed"
+
+
+def test_preview_batch_reports_errors_and_reuses():
+    p = _project()
+    payload = {"prompt": "decorative", "size": [512, 512]}
+    first = preview_jobs_batch(p.id, [
+        {"modality": "image", "provider": "fixture", "payload": payload, "outputs": ["assets/b1.png"]},
+        {"modality": "image", "provider": "fixture", "payload": {"prompt": "x"}, "outputs": ["../escape.png"]},
+    ])
+    assert first["previewed"] == 1 and first["failed"] == 1 and first["reused"] == 0
+    item = first["items"][0]
+    confirm_job(p.id, item["job"]["id"], item["confirmation"])
+    submit_job(p.id, item["job"]["id"])
+    collect_job(p.id, item["job"]["id"])
+    second = preview_jobs_batch(p.id, [
+        {"modality": "image", "provider": "fixture", "payload": payload, "outputs": ["assets/b1.png"]},
+    ])
+    assert second["reused"] == 1 and second["previewed"] == 0 and second["items"][0]["confirmation"] is None
