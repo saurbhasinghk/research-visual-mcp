@@ -4,7 +4,7 @@
 >
 > 作者：牛旭东 ｜ 版本：0.2.0 ｜ 领域：AI4S 科研视觉 / MCP 工作流 ｜ 作品链接：`https://github.com/saurbhasinghk/research-visual-mcp`
 
-**结论先行**：普通生图 / 生视频工具能“画得像”，但很难保证“科研不出错、可追溯、可复现”。research-visual-mcp 用 **25 个 MCP 工具**把流程锁成：证据账本 → 分镜校验 → 代码图 / 装饰 B-roll → 付费确认 → QC → 带引用、校验和与 AI 披露的导出。已完成 **4 类科研视觉工作流**、**19 项自动化测试**、MCP stdio / HTTP 冒烟、离线三组红线基准，以及 **6 个真实 AgentScope demo**（qwen-image-3.0 × 3 + wan3.0-video-prime × 3，6/6 QC 通过，全程不调用上传接口）。
+**结论先行**：普通生图 / 生视频工具能“画得像”，但很难保证“科研不出错、可追溯、可复现”。research-visual-mcp 用 **25 个 MCP 工具**把流程锁成：证据账本 → 分镜校验 → 代码图 / 装饰 B-roll → 付费确认 → QC → 带引用、校验和与 AI 披露的导出。已完成 **4 类科研视觉工作流**、**20 项自动化测试**、MCP stdio / HTTP 冒烟、离线三组红线基准，以及 **6 个真实 AgentScope demo**（qwen-image-3.0 × 3 + wan3.0-video-prime × 3，6/6 QC 通过，全程不调用上传接口）。
 
 ## 一、业务价值：解决什么问题？
 
@@ -29,7 +29,7 @@
 ## 三、实际效果
 
 - **真实产物**：6 个 AgentScope demo（3 图 + 3 段 5s / 480P 视频，其中 1 段用 qwen-image 返回 URL 作参考图的 I2V，无上传），全部 QC 通过；另有 4 个合成示例覆盖四类工作流，见 `examples/live_agentscope/`。
-- **工程验证**：19 项测试通过；MCP stdio 与 Streamable HTTP 均完成工具列表与调用链冒烟。
+- **工程验证**：20 项测试通过；MCP stdio 与 Streamable HTTP 均完成工具列表与调用链冒烟。
 - **三组红线对照（离线确定性，fixture provider，非 LLM 采样）**：3 个合成科研视觉任务 × 9 项硬性红线——白板直出 6/27（22.2%）、简单 Prompt 跳过安全闸门 21/27（77.8%）、本仓库完整流程 27/27（100%）。基准可复现（`python benchmark/run_benchmark.py`，零 API 费用），明细见 `benchmark/results/SUMMARY.md`；它量化工程约束与科研红线，真实 LLM Agent 的任务质量对照仍未完成，不将其冒充为后者。
 - **已知问题**：当前网关 `wan3.0-video` 返回 `ASP.BIZ.MODEL_PRICE_NOT_FOUND`，真实 demo 使用 `wan3.0-video-prime`。
 
@@ -179,7 +179,7 @@ uv run python benchmark/run_benchmark.py   # 三组离线红线基准
 ```
 
 已通过：
-- 19 个单元 / 集成测试；
+- 20 个单元 / 集成测试；
 - 四种工作流的证据校验、渲染、导出与 QC；
 - MCP stdio / Streamable HTTP 工具链；
 - 三组离线红线下限基准（白板 22.2% / 简单 Prompt 77.8% / 完整流程 100%）。

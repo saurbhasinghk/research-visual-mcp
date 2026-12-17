@@ -44,3 +44,22 @@ def test_short_video_assembly(tmp_path):
     assert out.exists() and out.stat().st_size > 1000
     assert result["duration"] == 2.0
     assert out.with_suffix(".srt").exists()
+
+
+def test_provider_image_scene_exports_valid_pdf(tmp_path):
+    from PIL import Image
+
+    p = _text_project(Workflow.GRAPHICAL_ABSTRACT)
+    src = tmp_path / "bg.png"
+    Image.new("RGB", (320, 180), "#F4F7FB").save(src)
+    scene = Scene(id="s1", title="BG", duration=5.0, visual_type=VisualType.AI_BROLL,
+                  visual_prompt="Decorative conceptual background only", ai_generated=True,
+                  citation="Paper", metadata={"image_path": str(src)})
+    save_storyboard(p.id, Storyboard(scenes=[scene], total_duration=0, aspect_ratio="16:9",
+                                     preset="graphical_abstract"))
+    out = tmp_path / "ga_img"
+    manifest = export_project(p.id, out)
+    names = {f["path"] for f in manifest["files"]}
+    assert "visual_001.png" in names and "visual_001.pdf" in names
+    assert (out / "visual_001.png").read_bytes()[:8] == b"\x89PNG\r\n\x1a\n"
+    assert (out / "visual_001.pdf").read_bytes()[:4] == b"%PDF"
