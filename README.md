@@ -2,9 +2,9 @@
 
 > **一句话**：把论文、摘要和实验材料变成可审核的科研视觉内容——论文解释视频、graphical abstract / 期刊封面、会议报告视觉、招新 / 科普短视频。
 >
-> 作者：牛旭东 ｜ 版本：0.3.1 ｜ 领域：AI4S 科研视觉 / MCP 工作流 ｜ 作品链接：`https://github.com/saurbhasinghk/research-visual-mcp`
+> 作者：牛旭东 ｜ 版本：0.3.2 ｜ 领域：AI4S 科研视觉 / MCP 工作流 ｜ 作品链接：`https://github.com/saurbhasinghk/research-visual-mcp`
 
-**结论先行**：普通生图 / 生视频工具能“画得像”，但很难保证“科研不出错、可追溯、可复现”。research-visual-mcp 用 **25 个 MCP 工具**把流程锁成：证据账本 → 分镜校验 → 代码图 / 装饰 B-roll → 付费确认 → QC → 带引用、校验和与 AI 披露的导出。已完成 **4 类科研视觉工作流**、**26 项自动化测试**、MCP stdio / HTTP 冒烟、离线三组红线基准与**真实 LLM 三臂对照**，以及 **6 个真实 AgentScope demo**（qwen-image-3.0 × 3 + wan3.0-video-prime × 3，6/6 QC 通过，全程不调用上传接口）。
+**结论先行**：普通生图 / 生视频工具能“画得像”，但很难保证“科研不出错、可追溯、可复现”。research-visual-mcp 用 **25 个 MCP 工具**把流程锁成：证据账本 → 分镜校验 → 代码图 / 装饰 B-roll → 付费确认 → QC → 带引用、校验和与 AI 披露的导出。已完成 **4 类科研视觉工作流**、**27 项自动化测试**、MCP stdio / HTTP 冒烟、离线三组红线基准与**真实 LLM 三臂对照**，以及 **6 个真实 AgentScope demo**（qwen-image-3.0 × 3 + wan3.0-video-prime × 3，6/6 QC 通过，全程不调用上传接口）。
 
 ![真实 AgentScope demo 预览：qwen-image-3.0 × 3 + wan3.0-video-prime × 3，未调用上传接口](docs/preview.png)
 
@@ -31,9 +31,16 @@
 ## 三、实际效果
 
 - **真实产物**：6 个 AgentScope demo（3 图 + 3 段 5s / 480P 视频，其中 1 段用 qwen-image 返回 URL 作参考图的 I2V，无上传），全部 QC 通过；另有 4 个合成示例覆盖四类工作流，见 `examples/live_agentscope/`。
-- **工程验证**：26 项测试通过；MCP stdio 与 Streamable HTTP 均纳入自动化测试（工具列表、doctor 与调用链）。
-- **离线三组红线基准（fixture provider，非 LLM 采样）**：3 个任务 × 9 项红线——白板直出 6/27（22.2%）、简单 Prompt 21/27（77.8%）、完整流程 27/27（100%）；零 API 费用，复现 `python benchmark/run_benchmark.py`，明细 `benchmark/results/SUMMARY.md`。
-- **真实 LLM 三臂对照（qwen4-max，temperature 0，3 个合成摘要 × 11 项红线）**：白板裸请求 12/33（36.4%，2207 token）、简单 Prompt 24/33（72.7%，1378 token）、research-visual-mcp 工作流 33/33（100%，3853 token；3/3 首轮通过，脚本支持最多 2 轮校验修复）。仅调用 `/chat/completions` 纯文本接口、**未用上传接口**；复现 `python benchmark/run_llm_three_arm.py`，明细 `benchmark/results/llm_three_arm/SUMMARY.md`。该审计为自动代理指标，覆盖单模型/小样本，不等同于人工成片质量评估。
+- **工程验证**：27 项测试通过；MCP stdio 与 Streamable HTTP 均纳入自动化测试（工具列表、doctor 与调用链）。
+- **三组增益对照（自动审计代理指标，不等同于人工成片质量评估）**：
+
+| 对照臂 | 离线红线（3 任务 × 9 项，fixture） | 真实 LLM 红线（qwen4-max，3 摘要 × 11 项） | 备注 |
+|---|---:|---:|---|
+| 白板直出 / 裸请求 | 6/27（22.2%） | 12/33（36.4%） | 无证据账本 / 确认闸门 / QC |
+| 简单 Prompt | 21/27（77.8%） | 24/33（72.7%） | 跳过 claim 映射与安全闸门 |
+| research-visual-mcp 完整流程 | 27/27（100%） | 33/33（100%） | 证据锁定→校验→确认→QC→导出 |
+
+  真实 LLM 仅调用 `/chat/completions` 纯文本接口（合成摘要，**未用上传接口**），temperature 0，3/3 首轮通过；复现 `python benchmark/run_llm_three_arm.py`，明细 `benchmark/results/llm_three_arm/SUMMARY.md`；离线基准复现 `python benchmark/run_benchmark.py`，明细 `benchmark/results/SUMMARY.md`。局限：单模型、小样本、自动审计，未含人工成片质量评估。
 - **已知问题**：当前网关 `wan3.0-video` 返回 `ASP.BIZ.MODEL_PRICE_NOT_FOUND`，真实 demo 使用 `wan3.0-video-prime`。
 
 ## 四、引用与致敬
@@ -157,7 +164,7 @@ rv_export_project(project_id)
 | 配音 | Edge TTS（可选） | 无需 Key；需安装 `research-visual-mcp[tts]` |
 | 文献 / PDF | Bohrium CLI 2.12.0（可选） | `BOHR_BIN`；付费命令必须显式 `allow_paid=true` |
 
-所有付费任务都受 `RV_MAX_JOB_USD` 与项目 `budget_usd` 限制；提交后中断应使用 `rv_job_collect` 恢复，不重复提交。
+所有付费任务都受 `RV_MAX_JOB_USD` 与项目 `budget_usd` 限制；付费 provider 若 `estimated_cost_usd=0` 会写入 `metadata.warnings`，设置 `RV_REQUIRE_COST_ESTIMATE=1` 可强制要求估价。提交后中断应使用 `rv_job_collect` 恢复，不重复提交。远程 HTTP 访问必须使用 HTTPS 反向代理。
 
 ## 示例
 
@@ -187,7 +194,7 @@ uv run python benchmark/run_llm_three_arm.py
 ```
 
 已通过：
-- 26 个单元 / 集成测试；
+- 27 个单元 / 集成测试；
 - 四种工作流的证据校验、渲染、导出与 QC；
 - MCP stdio / Streamable HTTP 自动化冒烟测试；
 - 离线三组红线基准（白板 22.2% / 简单 Prompt 77.8% / 完整流程 100%）；

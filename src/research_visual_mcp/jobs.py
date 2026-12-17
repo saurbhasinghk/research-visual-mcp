@@ -68,18 +68,31 @@ def preview_job(
     settings = get_settings()
     outputs = _validate_outputs(outputs)
     cost = max(0.0, float(estimated_cost_usd))
+    adapter = get_adapter(provider, modality)
+    cost = max(cost, float(adapter.estimate_cost(modality, payload)))
     if cost > settings.max_job_usd:
         raise ValueError(f"estimated cost ${cost:.2f} exceeds per-job limit ${settings.max_job_usd:.2f}")
     if project_spent_usd(project_id) + cost > min(project.budget_usd, settings.max_project_usd):
         raise ValueError("project budget would be exceeded")
-    adapter = get_adapter(provider, modality)
-    cost = max(cost, float(adapter.estimate_cost(modality, payload)))
+    warnings: list[str] = []
+    if provider not in {"fixture", "local"} and cost <= 0:
+        if settings.require_cost_estimate:
+            raise ValueError(
+                f"estimated_cost_usd is required for paid provider '{provider}' when RV_REQUIRE_COST_ESTIMATE=1"
+            )
+        warnings.append(
+            f"estimated_cost_usd is 0 for paid provider '{provider}'; the budget gate cannot cap this job"
+        )
     fingerprint = canonical_fingerprint({"modality": modality.value, "provider": provider, "payload": payload, "outputs": outputs})
     if reuse_existing:
         existing = _reusable_job(project_id, fingerprint)
         if existing is not None:
             append_log("job_preview_reused", project_id=project_id, job_id=existing.id)
             return existing
+    meta = dict(metadata or {})
+    if warnings:
+        existing_warnings = list(meta.get("warnings", []))
+        meta["warnings"] = existing_warnings + [w for w in warnings if w not in existing_warnings]
     job = Job(
         id=new_id("job"),
         project_id=project_id,
@@ -90,7 +103,7 @@ def preview_job(
         fingerprint=fingerprint,
         confirmation_code=secrets.token_hex(3).upper(),
         estimated_cost_usd=cost,
-        metadata=metadata or {},
+        metadata=meta,
     )
     save_job(job)
     append_log("job_previewed", project_id=project_id, job_id=job.id, modality=modality.value,

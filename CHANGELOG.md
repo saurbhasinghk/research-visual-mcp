@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.3.2] - 2026-12-17
+
+### Added
+- Paid-provider cost guard: preview warns (`metadata.warnings`) when a non-local provider has `estimated_cost_usd=0`; `RV_REQUIRE_COST_ESTIMATE=1` rejects zero-cost paid previews. Budget limits are now checked after adapter cost estimation.
+- README three-arm comparison reframed as a compact table with explicit scope/limitations; HTTPS reverse-proxy note for remote HTTP.
+
+### Tests
+- Added paid-provider zero-cost warning/requirement test (27 tests total).
+
 ## [0.3.1] - 2026-12-17
 
 ### Added

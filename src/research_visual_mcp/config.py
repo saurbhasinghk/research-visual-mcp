@@ -18,6 +18,7 @@ class Settings:
     http_token: str
     max_job_usd: float
     max_project_usd: float
+    require_cost_estimate: bool = False
     default_providers: dict[str, str] = field(default_factory=lambda: {
         "image": "agentscope",
         "video": "agentscope",
@@ -50,6 +51,7 @@ def get_settings() -> Settings:
         http_token=os.getenv("RV_HTTP_TOKEN", ""),
         max_job_usd=float(os.getenv("RV_MAX_JOB_USD", "5.0")),
         max_project_usd=float(os.getenv("RV_MAX_PROJECT_USD", "25.0")),
+        require_cost_estimate=os.getenv("RV_REQUIRE_COST_ESTIMATE", "0").strip().lower() in {"1", "true", "yes", "on"},
     )
     settings.ensure_dirs()
     return settings

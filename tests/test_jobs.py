@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import pytest
 
+from research_visual_mcp.config import get_settings
 from research_visual_mcp.jobs import collect_job, confirm_job, preview_job, preview_jobs_batch, submit_job
 from research_visual_mcp.models import JobModality, Project, Workflow
 from research_visual_mcp.store import new_id, save_project
@@ -64,3 +65,13 @@ def test_preview_batch_reports_errors_and_reuses():
         {"modality": "image", "provider": "fixture", "payload": payload, "outputs": ["assets/b1.png"]},
     ])
     assert second["reused"] == 1 and second["previewed"] == 0 and second["items"][0]["confirmation"] is None
+
+def test_paid_provider_zero_cost_warns_and_can_be_required(monkeypatch):
+    p = _project()
+    payload = {"prompt": "decorative", "size": "1024*1024"}
+    job = preview_job(p.id, JobModality.IMAGE, "agentscope", payload, ["assets/paid.png"])
+    assert any("estimated_cost_usd is 0" in w for w in job.metadata.get("warnings", []))
+    monkeypatch.setenv("RV_REQUIRE_COST_ESTIMATE", "1")
+    get_settings.cache_clear()
+    with pytest.raises(ValueError, match="RV_REQUIRE_COST_ESTIMATE"):
+        preview_job(p.id, JobModality.IMAGE, "agentscope", payload, ["assets/paid2.png"])
