@@ -4,6 +4,7 @@
 
 ### Added
 - `paper_ready` source type for `rv_ingest_sources`: import a `paper-ready` `results.json` directly into the evidence ledger (bilingual results text as claims, caveats, and the exported PNG figure copied into project sources).
+- One-command bridge demo `examples/paper_ready_bridge/run_bridge_demo.py` (paper-ready results.json -> evidence -> graphical abstract export).
 - Automated Streamable HTTP smoke test in CI (`tests/test_mcp_http_smoke.py`).
 - README preview contact sheet (`docs/preview.png`), feedback issue template and CI Python 3.11/3.12 matrix.
 - Real-LLM three-arm benchmark script and recorded results (`benchmark/run_llm_three_arm.py`, `benchmark/results/llm_three_arm/`).

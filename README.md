@@ -166,6 +166,7 @@ rv_export_project(project_id)
 - `examples/talk_visuals/`：5 页会议报告视觉
 - `examples/social_science/`：9:16 科普短视频
 - `examples/live_agentscope/`：真实 AgentScope 网关 demo（`qwen-image-3.0` + `wan3.0-video-prime`，不上传本地文件）
+- `examples/paper_ready_bridge/`：从 paper-ready 的 `results.json` 一键导入证据并导出 graphical abstract
   - `qwen_concept_cover.png`、`qwen_lab_cover.png`、`qwen_social_bg.png`
   - `wan3_neural_t2v.mp4`、`wan3_lab_i2v.mp4`（用 qwen-image 返回 URL 作参考图）、`wan3_social_t2v.mp4`
   - 同目录 `DEMO_NOTES.md`、`qc_report.json`、`manifest.json`
