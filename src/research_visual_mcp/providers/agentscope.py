@@ -138,7 +138,7 @@ class AgentScopeAdapter(ProviderAdapter):
                 urls.append(str(item["url"]))
         if not urls:
             raise RuntimeError(f"AgentScope returned no image URL: {str(resp)[:400]}")
-        return _save_handle(project_dir, job.id, {"kind": "image", "urls": urls})
+        return _save_handle(project_dir, job.id, {"kind": "image", "urls": urls, "usage": resp.get("usage")})
 
     def _submit_video(self, job: Job, project_dir: Path) -> str:
         p = job.payload
@@ -183,22 +183,26 @@ class AgentScopeAdapter(ProviderAdapter):
         task_id = resp.get("output", {}).get("task_id") or resp.get("task_id")
         if not task_id:
             raise RuntimeError(f"AgentScope returned no task_id: {str(resp)[:400]}")
-        return _save_handle(project_dir, job.id, {"kind": "video", "task_id": task_id, "base": _base()})
+        return _save_handle(project_dir, job.id, {"kind": "video", "task_id": task_id, "base": _base(),
+                                                   "usage": resp.get("usage")})
 
     def poll(self, handle: str) -> ProviderStatus:
         obj = _load_handle(handle)
         if obj.get("kind") == "image":
-            return ProviderStatus(state="succeeded", detail="image ready", outputs=obj.get("urls", []))
+            return ProviderStatus(state="succeeded", detail="image ready", outputs=obj.get("urls", []),
+                                  usage=obj.get("usage"))
         url = f"{obj['base']}/tasks/{obj['task_id']}"
         resp = _request("GET", url, timeout=60)
         status = str(resp.get("output", {}).get("task_status") or resp.get("task_status") or resp.get("status") or "").upper()
         if status == "SUCCEEDED":
             out = resp.get("output", {})
             video_url = out.get("video_url") or (out.get("results", [{}])[0].get("url") if out.get("results") else None)
-            return ProviderStatus(state="succeeded", detail="video ready", outputs=[video_url] if video_url else [])
+            return ProviderStatus(state="succeeded", detail="video ready", outputs=[video_url] if video_url else [],
+                                  usage=resp.get("usage"))
         if status in {"FAILED", "CANCELED", "CANCELLED", "EXPIRED"}:
-            return ProviderStatus(state="failed", detail=f"task status {status}", retryable=status != "EXPIRED")
-        return ProviderStatus(state="running", detail=status or "pending")
+            return ProviderStatus(state="failed", detail=f"task status {status}", retryable=status != "EXPIRED",
+                                  usage=resp.get("usage"))
+        return ProviderStatus(state="running", detail=status or "pending", usage=resp.get("usage"))
 
     def download(self, handle: str, output_dir: Path) -> list[Path]:
         obj = _load_handle(handle)

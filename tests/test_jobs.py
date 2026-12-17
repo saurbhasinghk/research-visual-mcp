@@ -9,11 +9,13 @@ from research_visual_mcp.jobs import (
     collect_job,
     collect_ready_jobs,
     confirm_job,
+    poll_job,
     preview_job,
     preview_jobs_batch,
     submit_job,
 )
 from research_visual_mcp.models import JobModality, JobState, Project, Workflow
+from research_visual_mcp.providers.base import ProviderStatus
 from research_visual_mcp.store import load_job, new_id, save_job, save_project
 
 
@@ -161,3 +163,19 @@ def test_collect_ready_jobs_continues_after_one_failure(monkeypatch):
     result = collect_ready_jobs(p.id)
     assert {j["job_id"] for j in result["failed"]} == {jobs[0].id}
     assert {j["job_id"] for j in result["collected"]} == {jobs[1].id}
+
+def test_poll_job_stores_provider_usage_and_actual_cost_stays_none(monkeypatch):
+    p = _project()
+    job = preview_job(p.id, JobModality.VIDEO, "fixture", {"prompt": "x", "duration": 1}, ["assets/v.mp4"])
+    confirm_job(p.id, job.id, f"CONFIRM {job.id} {job.confirmation_code}")
+    submit_job(p.id, job.id)
+    usage = {"duration": 1.0, "video_count": 1}
+
+    class _Adapter:
+        def poll(self, handle):
+            return ProviderStatus(state="succeeded", detail="done", outputs=[], usage=usage)
+
+    monkeypatch.setattr("research_visual_mcp.jobs.get_adapter", lambda provider, modality: _Adapter())
+    polled = poll_job(p.id, job.id)
+    assert polled.metadata["provider_usage"] == usage
+    assert polled.actual_cost_usd is None

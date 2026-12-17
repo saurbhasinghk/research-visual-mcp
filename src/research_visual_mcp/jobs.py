@@ -234,6 +234,8 @@ def poll_job(project_id: str, job_id: str) -> Job:
         job.error = status.detail or status.state
     job.metadata["provider_status"] = {"state": status.state, "detail": status.detail,
                                        "outputs": status.outputs, "retryable": status.retryable}
+    if status.usage is not None:
+        job.metadata["provider_usage"] = status.usage
     save_job(job)
     return job
 

@@ -168,6 +168,7 @@ def rv_list_jobs(project_id: str) -> dict:
     return {"project_id": project_id, "jobs": [
         {"id": j.id, "modality": j.modality.value, "provider": j.provider, "state": j.state.value,
          "attempt": j.attempt, "estimated_cost_usd": j.estimated_cost_usd, "spent_usd": j.spent_usd,
+         "actual_cost_usd": j.actual_cost_usd,
          "outputs": j.outputs, "error": j.error, "demo_id": j.metadata.get("demo_id")}
         for j in list_jobs(project_id)
     ]}

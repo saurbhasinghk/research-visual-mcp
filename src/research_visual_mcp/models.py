@@ -163,6 +163,7 @@ class Job(BaseModel):
     attempt: int = 0
     estimated_cost_usd: float = 0.0
     spent_usd: float = 0.0
+    actual_cost_usd: float | None = None
     error: str | None = None
     created_at: str = Field(default_factory=utc_now)
     updated_at: str = Field(default_factory=utc_now)

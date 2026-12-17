@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.4.1] - 2026-12-17
+
+### Added
+- Capture AgentScope `usage` metadata from image handles and video task polling into `job.metadata.provider_usage`.
+- Explicit `Job.actual_cost_usd: null` field and `rv_list_jobs` output to distinguish unavailable actual billing from estimates.
+
+### Investigated / blocked
+- Verified AgentScope chat completions return token usage only; video task status returns duration/resolution/count usage only; no cost/billing/price fields in responses or headers. `/models` has no pricing, `/openapi.json` and `/docs` return 404, and local gateway docs provide no billing endpoint.
+- Therefore actual monetary cost recording (`actual_cost_usd`) remains unimplemented; `spent_usd` stays estimated. Reproduction steps and blocker are documented in README “成本与 usage 边界”.
+
+### Tests
+- 35 tests passing locally and in GitHub Actions CI.
+
 ## [0.4.0] - 2026-12-17
 
 ### Fixed

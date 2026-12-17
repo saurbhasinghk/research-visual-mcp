@@ -15,6 +15,7 @@ class ProviderStatus:
     detail: str = ""
     outputs: list[str] = field(default_factory=list)
     retryable: bool = False
+    usage: dict[str, Any] | None = None
 
 
 class ProviderAdapter(ABC):

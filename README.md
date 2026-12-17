@@ -2,9 +2,9 @@
 
 > **一句话**：把论文、摘要和实验材料变成可审核的科研视觉内容——论文解释视频、graphical abstract / 期刊封面、会议报告视觉、招新 / 科普短视频。
 >
-> 作者：牛旭东 ｜ 版本：0.4.0 ｜ 领域：AI4S 科研视觉 / MCP 工作流 ｜ 作品链接：`https://github.com/saurbhasinghk/research-visual-mcp`
+> 作者：牛旭东 ｜ 版本：0.4.1 ｜ 领域：AI4S 科研视觉 / MCP 工作流 ｜ 作品链接：`https://github.com/saurbhasinghk/research-visual-mcp`
 
-**结论先行**：普通生图 / 生视频工具能“画得像”，但很难保证“科研不出错、可追溯、可复现”。research-visual-mcp 用 **25 个 MCP 工具**把流程锁成：证据账本 → 分镜校验 → 代码图 / 装饰 B-roll → 付费确认 → QC → 带引用、校验和与 AI 披露的导出。已完成 **4 类科研视觉工作流**、**32 项自动化测试**、MCP stdio / HTTP 冒烟、离线三组红线基准与**真实 LLM 三臂对照**，以及 **6 个真实 AgentScope demo**（qwen-image-3.0 × 3 + wan3.0-video-prime × 3，6/6 QC 通过，全程不调用上传接口）。
+**结论先行**：普通生图 / 生视频工具能“画得像”，但很难保证“科研不出错、可追溯、可复现”。research-visual-mcp 用 **25 个 MCP 工具**把流程锁成：证据账本 → 分镜校验 → 代码图 / 装饰 B-roll → 付费确认 → QC → 带引用、校验和与 AI 披露的导出。已完成 **4 类科研视觉工作流**、**35 项自动化测试**、MCP stdio / HTTP 冒烟、离线三组红线基准与**真实 LLM 三臂对照**，以及 **6 个真实 AgentScope demo**（qwen-image-3.0 × 3 + wan3.0-video-prime × 3，6/6 QC 通过，全程不调用上传接口）。
 
 ![真实 AgentScope demo 预览：qwen-image-3.0 × 3 + wan3.0-video-prime × 3，未调用上传接口](docs/preview.png)
 
@@ -31,7 +31,7 @@
 ## 三、实际效果
 
 - **真实产物**：6 个 AgentScope demo（3 图 + 3 段 5s / 480P 视频，其中 1 段用 qwen-image 返回 URL 作参考图的 I2V，无上传），全部 QC 通过；另有 4 个合成示例覆盖四类工作流，见 `examples/live_agentscope/`。
-- **工程验证**：32 项测试通过；MCP stdio 与 Streamable HTTP 均纳入自动化测试（工具列表、doctor 与调用链）。
+- **工程验证**：35 项测试通过；MCP stdio 与 Streamable HTTP 均纳入自动化测试（工具列表、doctor 与调用链）。
 - **三组增益对照（自动审计代理指标，不等同于人工成片质量评估）**：
 
 | 对照臂 | 离线红线（3 任务 × 9 项，fixture） | 真实 LLM 红线（qwen4-max，3 摘要 × 11 项） | 备注 |
@@ -196,11 +196,28 @@ uv run python benchmark/run_llm_three_arm.py
 ```
 
 已通过：
-- 32 个单元 / 集成测试；
+- 35 个单元 / 集成测试；
 - 四种工作流的证据校验、渲染、导出与 QC；
 - MCP stdio / Streamable HTTP 自动化冒烟测试；
 - 离线三组红线基准（白板 22.2% / 简单 Prompt 77.8% / 完整流程 100%）；
 - 真实 LLM 三臂对照（qwen4-max：白板 36.4% / 简单 Prompt 72.7% / 完整流程 100%）。
+
+## 成本与 usage 边界（2026-12-17 核实）
+
+AgentScope 网关**有 usage、无实际扣费金额**，因此 `actual_cost_usd` 保持 `null`，`spent_usd` 仍明确是预估：
+
+| 接口 | 实际观察到的 usage | 实际金额 |
+|---|---|---|
+| `POST /v1/chat/completions` | `promptTokens`、`completionTokens`、`totalTokens` | 无 |
+| `GET /v1/tasks/{video_task_id}` | `duration`、`SR`、`video_count`、`output_video_duration`、`input_video_duration`、`fps`、`ratio`、`served_model` | 无 |
+| 图片生成响应 | 当前适配器只保存 URLs / 可选 usage；未观察到 cost/billing 字段 | 无 |
+
+复核步骤（使用本地环境变量，勿打印 Key）：
+1. 用极小 prompt 调 `/chat/completions`，检查顶层 keys、`usage` 与响应头；只有 token usage，无 cost/billing/price。
+2. 对已完成视频任务调 `GET /tasks/{task_id}`；`usage` 只有时长/分辨率/数量等，无金额。
+3. 检查 `/models`（无价格字段）、`/openapi.json` 与 `/docs`（均 404）；本地 `media-api-hub` 文档也未提供账单/扣费接口。
+
+**未完成项**：`actual_cost_usd` 的真实记账。阻塞原因是当前网关没有返回实际金额，也没有可用的账单 API；需要供应商控制台/账单接口或价格表配合。价格表只能估算，不能冒充实际扣费。任务 metadata 会保存 `provider_usage` 与 `cost_basis=estimated`。
 
 ## 当前边界
 

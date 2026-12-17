@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import json
+
 import pytest
 
 from research_visual_mcp.models import Job, JobModality
@@ -24,3 +26,29 @@ def test_agentscope_rejects_invalid_image_contract_before_network(tmp_path):
     adapter = AgentScopeAdapter()
     with pytest.raises(ValueError):
         adapter._submit_image(_job(JobModality.IMAGE, {"prompt": "x", "size": "1x1"}), tmp_path)
+
+def test_agentscope_video_poll_captures_usage_without_cost(tmp_path, monkeypatch):
+    adapter = AgentScopeAdapter()
+    handle = tmp_path / "handle.json"
+    handle.write_text(json.dumps({"kind": "video", "task_id": "task_x", "base": "https://example.invalid/v1"}),
+                      encoding="utf-8")
+    usage = {"duration": 5.0, "SR": 480, "video_count": 1, "output_video_duration": 5.0,
+             "input_video_duration": 0.0, "fps": 30, "ratio": "16:9", "served_model": "wan3.0-video-prime"}
+    monkeypatch.setattr("research_visual_mcp.providers.agentscope._request",
+                        lambda *args, **kwargs: {"output": {"task_status": "SUCCEEDED",
+                                                             "video_url": "https://example.invalid/v.mp4"},
+                                                  "usage": usage})
+    status = adapter.poll(str(handle))
+    assert status.state == "succeeded"
+    assert status.usage == usage
+    assert "cost" not in status.usage and "actual_cost_usd" not in status.usage
+
+
+def test_agentscope_image_poll_captures_usage_from_handle(tmp_path):
+    adapter = AgentScopeAdapter()
+    handle = tmp_path / "handle.json"
+    usage = {"image_count": 1, "size": "1024*1024"}
+    handle.write_text(json.dumps({"kind": "image", "urls": ["https://example.invalid/i.png"], "usage": usage}),
+                      encoding="utf-8")
+    status = adapter.poll(str(handle))
+    assert status.state == "succeeded" and status.usage == usage
