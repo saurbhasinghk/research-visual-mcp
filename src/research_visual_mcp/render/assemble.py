@@ -106,3 +106,22 @@ def assemble(project_id: str, output_path: str | Path, audio_path: str | Path | 
     ), encoding="utf-8")
     return {"video": str(output_path), "subtitles": str(srt), "citations": str(citations),
             "duration": board.total_duration, "scenes": len(board.scenes)}
+
+
+def render_scene_preview(project_id: str, scene_id: str, as_video: bool = False) -> dict[str, object]:
+    """Render one storyboard scene to a preview PNG or MP4 without exporting the full project."""
+    project = load_project(project_id)
+    board = load_storyboard(project_id)
+    if not board or not board.scenes:
+        raise ValueError("project has no storyboard")
+    scene = next((s for s in board.scenes if s.id == scene_id), None)
+    if scene is None:
+        raise FileNotFoundError(f"scene not found: {scene_id}")
+    if as_video and not shutil.which("ffmpeg"):
+        raise RuntimeError("ffmpeg is required for video preview")
+    dest = project_dir(project_id) / "renders" / "previews" / (f"{scene_id}.mp4" if as_video else f"{scene_id}.png")
+    if as_video:
+        render_scene_clip(project, scene, dest)
+    else:
+        render_scene_image(project, scene, dest)
+    return {"project_id": project_id, "scene_id": scene_id, "as_video": as_video, "path": str(dest)}

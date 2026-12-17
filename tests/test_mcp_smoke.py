@@ -24,11 +24,14 @@ def test_mcp_stdio_tool_chain(tmp_path):
         async with stdio_client(params) as (read, write), ClientSession(read, write) as session:
             await session.initialize()
             tools = await session.list_tools()
-            assert len(tools.tools) >= 22
+            assert len(tools.tools) >= 24
             doctor = _result(await session.call_tool("rv_doctor", {}))
             assert doctor["ok"], doctor
             demo = _result(await session.call_tool("rv_create_demo", {"workflow": "graphical_abstract"}))
             demo_pid = demo["project"]["id"]
+            preview_scene = _result(await session.call_tool("rv_render_scene", {
+                "project_id": demo_pid, "scene_id": demo["storyboard"]["scenes"][0]["id"]}))
+            assert preview_scene["path"].endswith(".png")
             demo_update = _result(await session.call_tool("rv_update_scene", {
                 "project_id": demo_pid, "scene_id": demo["storyboard"]["scenes"][0]["id"],
                 "patch": {"on_screen_text": "Updated graphical abstract"}}))
@@ -66,4 +69,6 @@ def test_mcp_stdio_tool_chain(tmp_path):
             assert not waited["timed_out"]
             collected = _result(await session.call_tool("rv_job_collect", {"project_id": pid, "job_id": job_id}))
             assert collected["state"] == "collected"
+            ready = _result(await session.call_tool("rv_collect_ready_jobs", {"project_id": pid}))
+            assert any(j["job_id"] == job_id for j in ready["collected"])
     anyio.run(_run)

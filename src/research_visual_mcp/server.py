@@ -13,9 +13,19 @@ from .config import get_settings
 from .editing import create_demo, update_claim, update_scene
 from .export import export_project
 from .ingest.evidence import ingest_sources, rebuild_evidence
-from .jobs import audit_jobs, cancel_job, collect_job, confirm_job, poll_job, preview_job, submit_job
+from .jobs import (
+    audit_jobs,
+    cancel_job,
+    collect_job,
+    collect_ready_jobs,
+    confirm_job,
+    poll_job,
+    preview_job,
+    submit_job,
+)
 from .models import JobModality
 from .qc import qc_project
+from .render.assemble import render_scene_preview
 from .render.diagrams import render_diagram
 from .store import (
     list_jobs,
@@ -219,6 +229,12 @@ def rv_render_diagram(project_id: str, payload: dict[str, Any], output: str = "a
 
 
 @mcp.tool()
+def rv_render_scene(project_id: str, scene_id: str, as_video: bool = False) -> dict:
+    """Render one storyboard scene to a preview PNG or MP4 without exporting the full project."""
+    return render_scene_preview(project_id, scene_id, as_video=as_video)
+
+
+@mcp.tool()
 def rv_preview_job(
     project_id: str,
     modality: str,
@@ -281,6 +297,12 @@ def rv_wait_job(project_id: str, job_id: str, timeout_seconds: int = 20,
 def rv_job_collect(project_id: str, job_id: str) -> dict:
     """Collect an already-paid completed provider task. Does not resubmit and does not need a new confirmation."""
     return _dump(collect_job(project_id, job_id))
+
+
+@mcp.tool()
+def rv_collect_ready_jobs(project_id: str) -> dict:
+    """Poll running jobs and collect every succeeded job in one call; never resubmits."""
+    return collect_ready_jobs(project_id)
 
 
 @mcp.tool()

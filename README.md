@@ -4,7 +4,7 @@
 >
 > 作者：牛旭东 ｜ 版本：0.1.0 ｜ 领域：AI4S 科研视觉 / MCP 工作流 ｜ 作品链接：`https://github.com/saurbhasinghk/research-visual-mcp`
 
-**结论先行**：普通生图 / 生视频工具能“画得像”，但很难保证“科研不出错、可追溯、可复现”。research-visual-mcp 用 **22 个 MCP 工具**把流程锁成：证据账本 → 分镜校验 → 代码图 / 装饰 B-roll → 付费确认 → QC → 带引用、校验和与 AI 披露的导出。已完成 **4 类科研视觉工作流**、**15 项自动化测试**、MCP stdio / HTTP 冒烟，以及 **6 个真实 AgentScope demo**（qwen-image-3.0 × 3 + wan3.0-video-prime × 3，6/6 QC 通过，全程不调用上传接口）。
+**结论先行**：普通生图 / 生视频工具能“画得像”，但很难保证“科研不出错、可追溯、可复现”。research-visual-mcp 用 **24 个 MCP 工具**把流程锁成：证据账本 → 分镜校验 → 代码图 / 装饰 B-roll → 付费确认 → QC → 带引用、校验和与 AI 披露的导出。已完成 **4 类科研视觉工作流**、**15 项自动化测试**、MCP stdio / HTTP 冒烟，以及 **6 个真实 AgentScope demo**（qwen-image-3.0 × 3 + wan3.0-video-prime × 3，6/6 QC 通过，全程不调用上传接口）。
 
 ## 一、业务价值：解决什么问题？
 
@@ -53,13 +53,14 @@
 
 ### 分镜与渲染
 - `rv_create_storyboard` / `rv_update_scene` / `rv_validate_storyboard`
+- `rv_render_scene`：单镜预览 PNG/MP4（不必等整片导出）
 - `rv_render_diagram`：`bar` / `line` / `scatter` / `flowchart` / `text_card`
 
 ### 付费生产安全闸门
 - `rv_preview_job`：只预览；相同指纹且产物完整的已收集任务自动复用（`reuse_existing=false` 可强制重做）
 - `rv_confirm_job`：一次性确认码绑定任务指纹
 - `rv_run_job`：提交已确认任务
-- `rv_job_status` / `rv_wait_job` / `rv_job_collect` / `rv_job_cancel` / `rv_job_audit`
+- `rv_job_status` / `rv_wait_job` / `rv_job_collect` / `rv_collect_ready_jobs` / `rv_job_cancel` / `rv_job_audit`
 
 ### QC 与导出
 - `rv_qc_project`：证据、图像、视频、音频检查

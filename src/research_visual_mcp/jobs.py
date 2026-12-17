@@ -236,3 +236,23 @@ def audit_jobs(project_id: str) -> dict[str, Any]:
                     findings.append({"job_id": job.id, "code": "output_drift", "action": "review_current_bytes",
                                      "detail": item["path"]})
     return {"project_id": project_id, "spent_usd": project_spent_usd(project_id), "findings": findings}
+
+
+def collect_ready_jobs(project_id: str) -> dict[str, Any]:
+    """Poll running jobs and collect every job that is already succeeded; never resubmits."""
+    from .store import list_jobs
+    collected = []
+    failed = []
+    pending = []
+    for job in list_jobs(project_id):
+        if job.state in {JobState.RUNNING}:
+            job = poll_job(project_id, job.id)
+        if job.state == JobState.SUCCEEDED:
+            job = collect_job(project_id, job.id)
+        if job.state == JobState.COLLECTED:
+            collected.append({"job_id": job.id, "outputs": job.outputs})
+        elif job.state == JobState.FAILED:
+            failed.append({"job_id": job.id, "error": job.error})
+        elif job.state == JobState.RUNNING:
+            pending.append({"job_id": job.id})
+    return {"project_id": project_id, "collected": collected, "failed": failed, "pending": pending}
