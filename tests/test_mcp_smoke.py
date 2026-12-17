@@ -24,14 +24,20 @@ def test_mcp_stdio_tool_chain(tmp_path):
         async with stdio_client(params) as (read, write), ClientSession(read, write) as session:
             await session.initialize()
             tools = await session.list_tools()
-            assert len(tools.tools) >= 15
+            assert len(tools.tools) >= 19
+            doctor = _result(await session.call_tool("rv_doctor", {}))
+            assert doctor["ok"], doctor
             project = _result(await session.call_tool("rv_init_project", {
                 "name": "MCP test", "workflow": "paper_explainer", "duration": 30}))
             pid = project["id"]
+            jobs = _result(await session.call_tool("rv_list_jobs", {"project_id": pid}))
+            assert jobs["jobs"] == []
             evidence = _result(await session.call_tool("rv_ingest_sources", {
                 "project_id": pid, "sources": [{"type": "text", "title": "T", "content":
-                "We tested 100 samples. Accuracy improved by 20% (p = 0.01)."}], "max_claims": 3}))
+                "We tested 100 samples. Accuracy improved by 20% (p = 0.01)."}], "max_claims": 1}))
             assert evidence["claims"] >= 1
+            rebuilt = _result(await session.call_tool("rv_build_evidence", {"project_id": pid, "max_claims": 5}))
+            assert rebuilt["claims"] >= 1
             board = _result(await session.call_tool("rv_create_storyboard", {"project_id": pid, "max_claims": 2}))
             assert board["validation"]["passed"]
             checked = _result(await session.call_tool("rv_validate_storyboard", {"project_id": pid}))

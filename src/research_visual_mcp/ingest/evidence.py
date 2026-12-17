@@ -201,3 +201,30 @@ def ingest_sources(project_id: str, sources: list[dict[str, Any]], *, allow_paid
 
     save_evidence(project_id, ledger)
     return ledger
+
+
+def rebuild_evidence(project_id: str, max_claims: int = 16) -> dict[str, Any]:
+    """Rebuild claims from stored source text files, preserving sources and figures.
+
+    Useful after changing max_claims or when source text was edited. Sources whose
+    stored text file is missing keep their existing claims and are reported.
+    """
+    project = load_project(project_id)
+    ledger = project.evidence.model_copy(deep=True)
+    source_dir = project_dir(project_id) / "sources"
+    new_claims = []
+    rebuilt = 0
+    missing = []
+    for src in ledger.sources:
+        text_path = source_dir / f"{src.id}.txt"
+        if not text_path.exists():
+            missing.append(src.id)
+            new_claims.extend([c for c in ledger.claims if c.source_ids == [src.id]])
+            continue
+        text = text_path.read_text(encoding="utf-8")
+        new_claims.extend(_build_claims(src, text, [text], max_claims=max_claims))
+        rebuilt += 1
+    ledger.claims = new_claims
+    save_evidence(project_id, ledger)
+    return {"project_id": project_id, "rebuilt_sources": rebuilt, "missing_text": missing,
+            "claims": len(new_claims), "evidence": ledger.model_dump(mode="json")}

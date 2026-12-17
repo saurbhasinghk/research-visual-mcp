@@ -47,7 +47,8 @@
 ### 项目与证据
 - `rv_init_project` / `rv_list_projects` / `rv_get_project`
 - `rv_ingest_sources`：支持 `file`、`text`、`doi`、`url`、`bohr_pdf`
-- `rv_build_evidence`
+- `rv_build_evidence` / `rv_list_jobs`
+- `rv_doctor`：检查 Python、ffmpeg、RV_ROOT、可选 API Key 与 Bohrium CLI
 
 ### 分镜与渲染
 - `rv_create_storyboard` / `rv_validate_storyboard`

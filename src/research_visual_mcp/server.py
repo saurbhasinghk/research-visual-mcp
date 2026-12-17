@@ -9,14 +9,16 @@ from typing import Any
 
 from mcp.server.fastmcp import FastMCP
 
+from . import __version__
 from .config import get_settings
 from .export import export_project
-from .ingest.evidence import ingest_sources
+from .ingest.evidence import ingest_sources, rebuild_evidence
 from .jobs import audit_jobs, cancel_job, collect_job, confirm_job, poll_job, preview_job, submit_job
 from .models import JobModality
 from .qc import qc_project
 from .render.diagrams import render_diagram
 from .store import (
+    list_jobs,
     list_projects,
     load_evidence,
     load_project,
@@ -109,11 +111,59 @@ def rv_ingest_sources(
 
 
 @mcp.tool()
-def rv_build_evidence(project_id: str) -> dict:
-    """Return the current evidence ledger. Ingest automatically builds the first ledger."""
-    ledger = load_evidence(project_id)
-    return {"project_id": project_id, "sources": len(ledger.sources), "claims": len(ledger.claims),
-            "figures": len(ledger.figures), "evidence": _dump(ledger)}
+def rv_build_evidence(project_id: str, max_claims: int = 16) -> dict:
+    """Rebuild the evidence ledger from stored source texts and return the summary."""
+    return rebuild_evidence(project_id, max_claims=max_claims)
+
+
+@mcp.tool()
+def rv_list_jobs(project_id: str) -> dict:
+    """List media jobs for a project with state, provider, outputs and errors."""
+    return {"project_id": project_id, "jobs": [
+        {"id": j.id, "modality": j.modality.value, "provider": j.provider, "state": j.state.value,
+         "attempt": j.attempt, "estimated_cost_usd": j.estimated_cost_usd, "spent_usd": j.spent_usd,
+         "outputs": j.outputs, "error": j.error, "demo_id": j.metadata.get("demo_id")}
+        for j in list_jobs(project_id)
+    ]}
+
+
+@mcp.tool()
+def rv_doctor() -> dict:
+    """Check local runtime: Python, ffmpeg/ffprobe, writable RV_ROOT, optional API keys and Bohrium CLI."""
+    import importlib.metadata
+    import os
+    import platform
+    import shutil
+    import sys
+
+    checks: list[dict[str, Any]] = []
+
+    def add(name: str, ok: bool, detail: str, required: bool = True) -> None:
+        checks.append({"name": name, "pass": bool(ok), "detail": detail, "required": required})
+
+    add("python", sys.version_info >= (3, 11), platform.python_version())
+    for binary in ("ffmpeg", "ffprobe"):
+        path = shutil.which(binary)
+        add(binary, bool(path), path or "not found on PATH")
+    settings = get_settings()
+    try:
+        settings.root.mkdir(parents=True, exist_ok=True)
+        probe = settings.root / ".write-test"
+        probe.write_text("ok", encoding="utf-8")
+        probe.unlink()
+        add("rv_root_writable", True, str(settings.root))
+    except Exception as exc:  # noqa: BLE001 - diagnostic reports the failure
+        add("rv_root_writable", False, str(exc))
+    for env_name in ("AGENTSCOPE_API_KEY", "SHYFAI_API_KEY"):
+        add(env_name, bool(os.getenv(env_name)), "set" if os.getenv(env_name) else "not set", required=False)
+    bohr_path = shutil.which(settings.bohr_bin) or shutil.which("bohr")
+    add("bohr_cli", bool(bohr_path), bohr_path or "not found (optional)", required=False)
+    try:
+        version = importlib.metadata.version("research-visual-mcp")
+    except Exception:  # noqa: BLE001 - running from source tree
+        version = __version__
+    add("package", True, version)
+    return {"ok": all(c["pass"] for c in checks if c["required"]), "version": version, "checks": checks}
 
 
 @mcp.tool()
@@ -216,6 +266,7 @@ def rv_export_project(project_id: str, output_dir: str | None = None) -> dict:
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="research-visual-mcp")
+    parser.add_argument("--version", action="version", version=f"research-visual-mcp {__version__}")
     parser.add_argument("--transport", choices=["stdio", "streamable-http"], default="stdio")
     parser.add_argument("--host", default=get_settings().http_host)
     parser.add_argument("--port", type=int, default=get_settings().http_port)
