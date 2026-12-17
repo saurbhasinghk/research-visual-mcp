@@ -115,6 +115,7 @@ def rv_ingest_sources(
       {"type":"text","title":"Lab notes","content":"..."}
       {"type":"doi","value":"10.1038/..."}
       {"type":"url","value":"https://..."}
+      {"type":"paper_ready","path":"/abs/paper-ready-out/results.json"}  # bring in paper-ready stats + figure
       {"type":"bohr_pdf","path":"/abs/paper.pdf"}  # requires allow_paid=true
     """
     ledger = ingest_sources(project_id, sources, allow_paid=allow_paid, max_claims=max_claims)

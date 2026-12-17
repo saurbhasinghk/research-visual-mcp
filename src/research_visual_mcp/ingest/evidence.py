@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import html
+import json
 import re
 import shutil
 from pathlib import Path
@@ -122,6 +123,7 @@ def ingest_sources(project_id: str, sources: list[dict[str, Any]], *, allow_paid
     for spec in sources:
         stype = spec.get("type", "file")
         doc: LocalDocument | None = None
+        bridge_figure: tuple[Path, str] | None = None
         if stype == "file":
             doc = ingest_path(spec["path"], figure_dir)
             source = Source(id=new_id("src"), type="file", path=str(Path(spec["path"]).resolve()),
@@ -177,6 +179,75 @@ def ingest_sources(project_id: str, sources: list[dict[str, Any]], *, allow_paid
             doc = LocalDocument(text=text, pages=pages, title=spec.get("title", Path(spec["path"]).stem))
             source = Source(id=new_id("src"), type="bohr_pdf", path=str(Path(spec["path"]).resolve()),
                             title=doc.title, metadata={"bohr_token": token}, rights_note=spec.get("rights_note"))
+        elif stype == "paper_ready":
+            results_path = Path(str(spec.get("path") or spec.get("value") or "")).expanduser()
+            if not results_path.is_file():
+                raise FileNotFoundError(f"paper_ready results.json not found: {results_path}")
+            try:
+                data = json.loads(results_path.read_text(encoding="utf-8"))
+            except json.JSONDecodeError as exc:
+                raise ValueError(f"paper_ready source is not valid JSON: {results_path}") from exc
+            if not isinstance(data, dict) or not (
+                (data.get("meta") or {}).get("tool") == "paper-ready"
+                or "primary_test" in data or "design" in data
+            ):
+                raise ValueError("paper_ready source must be a results.json produced by paper-ready")
+            meta = data.get("meta") or {}
+            title = str(spec.get("title") or meta.get("title") or f"paper-ready analysis: {results_path.stem}")
+            rt = data.get("report_text") or {}
+            parts = [title]
+            zh = str(rt.get("results_zh") or "").strip()
+            en = str(rt.get("results_en") or "").strip()
+            if zh:
+                parts.append(zh)
+            if en:
+                parts.append(en)
+            if not zh and not en:
+                pt = data.get("primary_test") or {}
+                es = data.get("effect_size") or {}
+                design = data.get("design") or {}
+                bits: list[str] = []
+                if pt.get("name"):
+                    bits.append(f"Primary test: {pt['name']}")
+                if pt.get("statistic") is not None:
+                    bits.append(f"statistic = {pt['statistic']}")
+                if pt.get("p_value") is not None:
+                    bits.append(f"p = {pt['p_value']}")
+                if es.get("name"):
+                    bits.append(f"{es['name']} = {es.get('value')}")
+                if es.get("ci_low") is not None and es.get("ci_high") is not None:
+                    bits.append(f"95% CI [{es.get('ci_low')}, {es.get('ci_high')}]")
+                if design.get("n_total") is not None:
+                    bits.append(f"n = {design['n_total']}")
+                if bits:
+                    parts.append("; ".join(bits) + ".")
+            caveats = [str(c) for c in (data.get("caveats") or []) if c]
+            if caveats:
+                parts.append("Caveats: " + " ".join(caveats[:3]))
+            figure = data.get("figure") or {}
+            caption = str(figure.get("caption") or "").strip()
+            if caption:
+                parts.append(caption)
+            text = "\n\n".join(parts)
+            pages = [text]
+            source = Source(
+                id=new_id("src"), type="paper_ready", path=str(results_path.resolve()), title=title,
+                license=spec.get("license"),
+                rights_note=spec.get("rights_note") or "Derived from user-owned paper-ready output",
+                metadata={
+                    "paper_ready_version": meta.get("version"),
+                    "design": (data.get("design") or {}).get("type"),
+                    "traceability_rate": (data.get("traceability") or {}).get("rate"),
+                    "caveats": caveats[:3],
+                },
+            )
+            png = str((figure.get("files") or {}).get("png") or "").strip()
+            if png:
+                candidates = [Path(png), results_path.parent / png, results_path.parent / Path(png).name]
+                for candidate in candidates:
+                    if candidate.is_file():
+                        bridge_figure = (candidate.resolve(), caption)
+                        break
         else:
             raise ValueError(f"unknown source type: {stype}")
 
@@ -198,6 +269,15 @@ def ingest_sources(project_id: str, sources: list[dict[str, Any]], *, allow_paid
                                                   page=page_no, caption=f"Figure extracted from {source.title}"
                                                   + (f", page {page_no}" if page_no else ""),
                                                   rights=source.rights_note))
+        if bridge_figure:
+            fig_path, fig_caption = bridge_figure
+            dest = figure_dir / f"{source.id}_paper_ready{fig_path.suffix or '.png'}"
+            shutil.copy2(fig_path, dest)
+            ledger.figures.append(FigureAsset(
+                id=new_id("fig"), source_id=source.id, path=str(dest), page=None,
+                caption=fig_caption or f"paper-ready figure for {source.title}",
+                rights=source.rights_note,
+            ))
 
     save_evidence(project_id, ledger)
     return ledger

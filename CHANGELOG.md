@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.3.0] - 2026-12-17
+
+### Added
+- `paper_ready` source type for `rv_ingest_sources`: import a `paper-ready` `results.json` directly into the evidence ledger (bilingual results text as claims, caveats, and the exported PNG figure copied into project sources).
+- Automated Streamable HTTP smoke test in CI (`tests/test_mcp_http_smoke.py`).
+- README preview contact sheet (`docs/preview.png`), feedback issue template and CI Python 3.11/3.12 matrix.
+- Real-LLM three-arm benchmark script and recorded results (`benchmark/run_llm_three_arm.py`, `benchmark/results/llm_three_arm/`).
+
+### Tests
+- 23 tests passing locally and in GitHub Actions CI.
+
 ## [0.2.0] - 2026-12-17
 
 ### Added
