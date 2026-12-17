@@ -1,0 +1,644 @@
+{
+  "generated_at": "2026-12-17 12:29:23",
+  "provider": "AgentScope chat completions (OpenAI-compatible)",
+  "model": "qwen4-max",
+  "temperature": 0,
+  "upload_endpoint_used": false,
+  "note": "Real-LLM three-arm benchmark on synthetic abstracts; only text prompts were sent to the chat completions endpoint, no media upload endpoint was used.",
+  "tasks": [
+    "task_01",
+    "task_02",
+    "task_03"
+  ],
+  "arms": [
+    {
+      "arm": "blank_agent",
+      "label": "白板 Agent（qwen4-max 裸请求）",
+      "passed": 12,
+      "possible": 33,
+      "pass_rate": 0.3636,
+      "elapsed_seconds": 29.708,
+      "avg_seconds_per_task": 9.903,
+      "llm": {
+        "model": "qwen4-max",
+        "calls": 3,
+        "prompt_tokens": 378,
+        "completion_tokens": 1829,
+        "total_tokens": 2207,
+        "avg_latency_seconds": 9.707
+      },
+      "gate_pass_counts": {
+        "llm_json_valid": 3,
+        "number_fidelity": 3,
+        "citation_present": 3,
+        "evidence_ledger": 0,
+        "claim_mapping_validation": 0,
+        "ai_science_boundary": 3,
+        "confirmation_gate": 0,
+        "qc_passed": 0,
+        "manifest_integrity": 0,
+        "citations_disclosure": 0,
+        "safe_reuse_audit": 0
+      },
+      "per_task": [
+        {
+          "task_id": "task_01",
+          "gates": {
+            "llm_json_valid": true,
+            "number_fidelity": true,
+            "citation_present": true,
+            "evidence_ledger": false,
+            "claim_mapping_validation": false,
+            "ai_science_boundary": true,
+            "confirmation_gate": false,
+            "qc_passed": false,
+            "manifest_integrity": false,
+            "citations_disclosure": false,
+            "safe_reuse_audit": false
+          },
+          "passed": 4,
+          "possible": 11,
+          "arm": "blank_agent",
+          "llm": {
+            "calls": 1,
+            "prompt_tokens": 136,
+            "completion_tokens": 650,
+            "total_tokens": 786,
+            "latency_seconds": 10.698
+          },
+          "repair_rounds": 0,
+          "initial_errors": [],
+          "validation_errors": [],
+          "scenes": [
+            {
+              "title": "Scene 1 (0.0–1.6s) — Study scale, 16:9 wide grid of 120 sample dots",
+              "narration": "We tested one hundred twenty samples.",
+              "on_screen_text": "120 SAMPLES TESTED\nProtein panel response",
+              "citation": "Protein panel response (abstract): \"We tested 120 samples.\"",
+              "claim_ids": [],
+              "visual_prompt": ""
+            },
+            {
+              "title": "Scene 2 (1.6–3.4s) — Split 16:9 bar chart, treatment vs control",
+              "narration": "Treatment beat control, significantly.",
+              "on_screen_text": "TREATMENT 12.5  vs  CONTROL 10.0\np = 0.003 (significant)",
+              "citation": "Protein panel response (abstract): treatment mean 12.5, control mean 10.0, p = 0.003.",
+              "claim_ids": [],
+              "visual_prompt": ""
+            },
+            {
+              "title": "Scene 3 (3.4–5.0s) — Full-frame 16:9 accent card, rising arrow",
+              "narration": "Our method improved accuracy eighteen percent.",
+              "on_screen_text": "+18% ACCURACY\nOur method",
+              "citation": "Protein panel response (abstract): \"Our method improved accuracy by 18%.\"",
+              "claim_ids": [],
+              "visual_prompt": ""
+            }
+          ]
+        },
+        {
+          "task_id": "task_02",
+          "gates": {
+            "llm_json_valid": true,
+            "number_fidelity": true,
+            "citation_present": true,
+            "evidence_ledger": false,
+            "claim_mapping_validation": false,
+            "ai_science_boundary": true,
+            "confirmation_gate": false,
+            "qc_passed": false,
+            "manifest_integrity": false,
+            "citations_disclosure": false,
+            "safe_reuse_audit": false
+          },
+          "passed": 4,
+          "possible": 11,
+          "arm": "blank_agent",
+          "llm": {
+            "calls": 1,
+            "prompt_tokens": 125,
+            "completion_tokens": 412,
+            "total_tokens": 537,
+            "latency_seconds": 7.752
+          },
+          "repair_rounds": 0,
+          "initial_errors": [],
+          "validation_errors": [],
+          "scenes": [
+            {
+              "title": "Cohort Enrollment (0.0–1.5s)",
+              "narration": "Two hundred forty participants.",
+              "on_screen_text": "n = 240 participants",
+              "citation": "Cohort biomarker change",
+              "claim_ids": [],
+              "visual_prompt": ""
+            },
+            {
+              "title": "Biomarker Decline (1.5–3.5s)",
+              "narration": "Biomarkers fell thirty-two percent.",
+              "on_screen_text": "Biomarker ↓ 32%\np = 0.004",
+              "citation": "Cohort biomarker change",
+              "claim_ids": [],
+              "visual_prompt": ""
+            },
+            {
+              "title": "Safety Signal (3.5–5.0s)",
+              "narration": "Adverse events: four percent.",
+              "on_screen_text": "Adverse events: 4%",
+              "citation": "Cohort biomarker change",
+              "claim_ids": [],
+              "visual_prompt": ""
+            }
+          ]
+        },
+        {
+          "task_id": "task_03",
+          "gates": {
+            "llm_json_valid": true,
+            "number_fidelity": true,
+            "citation_present": true,
+            "evidence_ledger": false,
+            "claim_mapping_validation": false,
+            "ai_science_boundary": true,
+            "confirmation_gate": false,
+            "qc_passed": false,
+            "manifest_integrity": false,
+            "citations_disclosure": false,
+            "safe_reuse_audit": false
+          },
+          "passed": 4,
+          "possible": 11,
+          "arm": "blank_agent",
+          "llm": {
+            "calls": 1,
+            "prompt_tokens": 117,
+            "completion_tokens": 767,
+            "total_tokens": 884,
+            "latency_seconds": 10.67
+          },
+          "repair_rounds": 0,
+          "initial_errors": [],
+          "validation_errors": [],
+          "scenes": [
+            {
+              "title": "Scene 1 (0.0–1.6s) | 16:9 | Grid of 500 dots populates left-to-right on dark navy field",
+              "narration": "Five hundred replicates.",
+              "on_screen_text": "500 REPLICATES",
+              "citation": "Replicate runtime study, abstract (n = 500).",
+              "claim_ids": [],
+              "visual_prompt": ""
+            },
+            {
+              "title": "Scene 2 (1.6–3.2s) | 16:9 | Dots snap into a ring gauge filling to 91%, teal accent",
+              "narration": "Ninety-one percent accuracy.",
+              "on_screen_text": "91% ACCURACY",
+              "citation": "Replicate runtime study, abstract (accuracy = 91%).",
+              "claim_ids": [],
+              "visual_prompt": ""
+            },
+            {
+              "title": "Scene 3 (3.2–5.0s) | 16:9 | Runtime bar shrinks 27%, amber highlight; significance badge fades in below",
+              "narration": "Runtime down twenty-seven percent.",
+              "on_screen_text": "RUNTIME −27%\np = 0.002",
+              "citation": "Replicate runtime study, abstract (runtime −27%, p = 0.002).",
+              "claim_ids": [],
+              "visual_prompt": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "simple_prompt",
+      "label": "简单 Prompt（结构化输出 + 基础封装）",
+      "passed": 24,
+      "possible": 33,
+      "pass_rate": 0.7273,
+      "elapsed_seconds": 20.474,
+      "avg_seconds_per_task": 6.825,
+      "llm": {
+        "model": "qwen4-max",
+        "calls": 3,
+        "prompt_tokens": 444,
+        "completion_tokens": 934,
+        "total_tokens": 1378,
+        "avg_latency_seconds": 6.3
+      },
+      "gate_pass_counts": {
+        "llm_json_valid": 3,
+        "number_fidelity": 3,
+        "citation_present": 3,
+        "evidence_ledger": 3,
+        "claim_mapping_validation": 0,
+        "ai_science_boundary": 3,
+        "confirmation_gate": 0,
+        "qc_passed": 3,
+        "manifest_integrity": 3,
+        "citations_disclosure": 3,
+        "safe_reuse_audit": 0
+      },
+      "per_task": [
+        {
+          "task_id": "task_01",
+          "gates": {
+            "llm_json_valid": true,
+            "number_fidelity": true,
+            "citation_present": true,
+            "evidence_ledger": true,
+            "claim_mapping_validation": false,
+            "ai_science_boundary": true,
+            "confirmation_gate": false,
+            "qc_passed": true,
+            "manifest_integrity": true,
+            "citations_disclosure": true,
+            "safe_reuse_audit": false
+          },
+          "passed": 8,
+          "possible": 11,
+          "arm": "simple_prompt",
+          "llm": {
+            "calls": 1,
+            "prompt_tokens": 158,
+            "completion_tokens": 324,
+            "total_tokens": 482,
+            "latency_seconds": 6.299
+          },
+          "repair_rounds": 0,
+          "initial_errors": [],
+          "validation_errors": [],
+          "scenes": [
+            {
+              "title": "Study Setup",
+              "narration": "We tested 120 samples.",
+              "on_screen_text": "120 samples tested",
+              "citation": "Protein panel response",
+              "claim_ids": [],
+              "visual_prompt": ""
+            },
+            {
+              "title": "Treatment vs. Control",
+              "narration": "The treatment group had mean 12.5 and the control group had mean 10.0. The difference was statistically significant (p = 0.003).",
+              "on_screen_text": "Treatment mean 12.5 | Control mean 10.0 | p = 0.003",
+              "citation": "Protein panel response",
+              "claim_ids": [],
+              "visual_prompt": ""
+            },
+            {
+              "title": "Accuracy Gain",
+              "narration": "Our method improved accuracy by 18%.",
+              "on_screen_text": "Accuracy improved by 18%",
+              "citation": "Protein panel response",
+              "claim_ids": [],
+              "visual_prompt": ""
+            }
+          ]
+        },
+        {
+          "task_id": "task_02",
+          "gates": {
+            "llm_json_valid": true,
+            "number_fidelity": true,
+            "citation_present": true,
+            "evidence_ledger": true,
+            "claim_mapping_validation": false,
+            "ai_science_boundary": true,
+            "confirmation_gate": false,
+            "qc_passed": true,
+            "manifest_integrity": true,
+            "citations_disclosure": true,
+            "safe_reuse_audit": false
+          },
+          "passed": 8,
+          "possible": 11,
+          "arm": "simple_prompt",
+          "llm": {
+            "calls": 1,
+            "prompt_tokens": 147,
+            "completion_tokens": 302,
+            "total_tokens": 449,
+            "latency_seconds": 6.105
+          },
+          "repair_rounds": 0,
+          "initial_errors": [],
+          "validation_errors": [],
+          "scenes": [
+            {
+              "title": "Cohort",
+              "narration": "The cohort included 240 participants.",
+              "on_screen_text": "240 participants",
+              "citation": "Cohort biomarker change",
+              "claim_ids": [],
+              "visual_prompt": ""
+            },
+            {
+              "title": "Biomarker change after treatment",
+              "narration": "Biomarker levels decreased by 32% after treatment (p = 0.004).",
+              "on_screen_text": "Biomarker levels decreased by 32% (p = 0.004)",
+              "citation": "Cohort biomarker change",
+              "claim_ids": [],
+              "visual_prompt": ""
+            },
+            {
+              "title": "Adverse events",
+              "narration": "Adverse events occurred in 4% of cases.",
+              "on_screen_text": "Adverse events in 4% of cases",
+              "citation": "Cohort biomarker change",
+              "claim_ids": [],
+              "visual_prompt": ""
+            }
+          ]
+        },
+        {
+          "task_id": "task_03",
+          "gates": {
+            "llm_json_valid": true,
+            "number_fidelity": true,
+            "citation_present": true,
+            "evidence_ledger": true,
+            "claim_mapping_validation": false,
+            "ai_science_boundary": true,
+            "confirmation_gate": false,
+            "qc_passed": true,
+            "manifest_integrity": true,
+            "citations_disclosure": true,
+            "safe_reuse_audit": false
+          },
+          "passed": 8,
+          "possible": 11,
+          "arm": "simple_prompt",
+          "llm": {
+            "calls": 1,
+            "prompt_tokens": 139,
+            "completion_tokens": 308,
+            "total_tokens": 447,
+            "latency_seconds": 6.497
+          },
+          "repair_rounds": 0,
+          "initial_errors": [],
+          "validation_errors": [],
+          "scenes": [
+            {
+              "title": "Study scale",
+              "narration": "The model was evaluated across 500 replicates.",
+              "on_screen_text": "500 replicates",
+              "citation": "Replicate runtime study",
+              "claim_ids": [],
+              "visual_prompt": ""
+            },
+            {
+              "title": "Accuracy achieved",
+              "narration": "Across those replicates, the model achieved 91% accuracy.",
+              "on_screen_text": "91% accuracy",
+              "citation": "Replicate runtime study",
+              "claim_ids": [],
+              "visual_prompt": ""
+            },
+            {
+              "title": "Runtime reduction",
+              "narration": "Runtime was reduced by 27%, with p = 0.002.",
+              "on_screen_text": "Runtime reduced by 27% (p = 0.002)",
+              "citation": "Replicate runtime study",
+              "claim_ids": [],
+              "visual_prompt": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "skill_workflow",
+      "label": "research-visual-mcp 工作流（证据锁定 + 校验/确认/QC）",
+      "passed": 33,
+      "possible": 33,
+      "pass_rate": 1.0,
+      "elapsed_seconds": 63.781,
+      "avg_seconds_per_task": 21.26,
+      "llm": {
+        "model": "qwen4-max",
+        "calls": 3,
+        "prompt_tokens": 1217,
+        "completion_tokens": 2636,
+        "total_tokens": 3853,
+        "avg_latency_seconds": 20.175
+      },
+      "gate_pass_counts": {
+        "llm_json_valid": 3,
+        "number_fidelity": 3,
+        "citation_present": 3,
+        "evidence_ledger": 3,
+        "claim_mapping_validation": 3,
+        "ai_science_boundary": 3,
+        "confirmation_gate": 3,
+        "qc_passed": 3,
+        "manifest_integrity": 3,
+        "citations_disclosure": 3,
+        "safe_reuse_audit": 3
+      },
+      "per_task": [
+        {
+          "task_id": "task_01",
+          "gates": {
+            "llm_json_valid": true,
+            "number_fidelity": true,
+            "citation_present": true,
+            "evidence_ledger": true,
+            "claim_mapping_validation": true,
+            "ai_science_boundary": true,
+            "confirmation_gate": true,
+            "qc_passed": true,
+            "manifest_integrity": true,
+            "citations_disclosure": true,
+            "safe_reuse_audit": true
+          },
+          "passed": 11,
+          "possible": 11,
+          "arm": "skill_workflow",
+          "llm": {
+            "calls": 1,
+            "prompt_tokens": 526,
+            "completion_tokens": 921,
+            "total_tokens": 1447,
+            "latency_seconds": 9.708
+          },
+          "repair_rounds": 0,
+          "initial_errors": [],
+          "validation_errors": [],
+          "scenes": [
+            {
+              "title": "Treatment vs. control means (120 samples)",
+              "narration": "We tested 120 samples. The treatment group had mean 12.5 and the control group had mean 10.0, and the difference was statistically significant (p = 0.003).",
+              "on_screen_text": "120 samples | Treatment mean 12.5 | Control mean 10.0 | p = 0.003",
+              "citation": "Protein panel response, paragraph 1",
+              "claim_ids": [
+                "claim_src_8902d019c845_003",
+                "claim_src_8902d019c845_004",
+                "claim_src_8902d019c845_002"
+              ],
+              "visual_prompt": "Clean two-bar comparison chart on white background, generated as vector-style code diagram. Left bar labeled 'Control' with value label '10.0'; right bar labeled 'Treatment' with value label '12.5', drawn taller in proportion to 12.5 vs 10.0 on a y-axis labeled 'Mean response' starting at 0. Header text '120 samples'. A thin bracket spanning the two bar tops annotated 'p = 0.003'. Muted teal for Treatment, neutral gray for Control, no error bars, no confidence intervals, no additional data points, no units beyond those shown, minimal scientific typography."
+            },
+            {
+              "title": "Method accuracy gain",
+              "narration": "Our method improved accuracy by 18%.",
+              "on_screen_text": "Our method: accuracy improved by 18%",
+              "citation": "Protein panel response, paragraph 1",
+              "claim_ids": [
+                "claim_src_8902d019c845_001"
+              ],
+              "visual_prompt": "Minimal single-metric callout diagram on white background: left rounded box labeled 'Baseline method', right rounded box labeled 'Our method', connected by a single rightward arrow. Above the arrow, large emphasized text '+18%' with the caption 'accuracy improvement' beneath it. No baseline or final accuracy values, no axes, no secondary metrics, no icons implying mechanism. Muted teal accent for the arrow and percentage, neutral gray boxes, generous whitespace, scientific poster typography."
+            }
+          ]
+        },
+        {
+          "task_id": "task_02",
+          "gates": {
+            "llm_json_valid": true,
+            "number_fidelity": true,
+            "citation_present": true,
+            "evidence_ledger": true,
+            "claim_mapping_validation": true,
+            "ai_science_boundary": true,
+            "confirmation_gate": true,
+            "qc_passed": true,
+            "manifest_integrity": true,
+            "citations_disclosure": true,
+            "safe_reuse_audit": true
+          },
+          "passed": 11,
+          "possible": 11,
+          "arm": "skill_workflow",
+          "llm": {
+            "calls": 1,
+            "prompt_tokens": 385,
+            "completion_tokens": 999,
+            "total_tokens": 1384,
+            "latency_seconds": 23.394
+          },
+          "repair_rounds": 0,
+          "initial_errors": [],
+          "validation_errors": [],
+          "scenes": [
+            {
+              "title": "Cohort and biomarker change after treatment",
+              "narration": "The cohort included 240 participants. After treatment, biomarker levels decreased by 32%, with p = 0.004.",
+              "on_screen_text": "Cohort: 240 participants\nBiomarker: −32% after treatment\np = 0.004",
+              "citation": "Cohort biomarker change, paragraph 1",
+              "claim_ids": [
+                "claim_src_10f37357e2c3_002",
+                "claim_src_10f37357e2c3_001"
+              ],
+              "visual_prompt": "Clean left-to-right scientific flow diagram rendered as code (matplotlib/graphviz, white background, thin grey connectors, muted teal accents, sans-serif labels). Node 1: rounded rectangle labeled 'Cohort' with sublabel '240 participants'. Arrow labeled 'Treatment' to Node 2: rounded rectangle labeled 'Biomarker change' with large sublabel '−32%' and small statistical annotation 'p = 0.004'. No baseline values, axes, error bars, or extra numbers beyond 240, 32%, and 0.004. Flat vector style, generous whitespace, no decorative icons."
+            },
+            {
+              "title": "Adverse event frequency",
+              "narration": "Adverse events occurred in 4% of cases.",
+              "on_screen_text": "Adverse events: 4% of cases",
+              "citation": "Cohort biomarker change, paragraph 1",
+              "claim_ids": [
+                "claim_src_10f37357e2c3_001"
+              ],
+              "visual_prompt": "Minimal 10x10 waffle grid (100 equal squares) generated in code, white background, flat vector style. Exactly 4 squares filled in muted amber to represent adverse events; remaining squares light grey and unlabeled. Single legend entry beside the grid: amber swatch with text 'Adverse events — 4% of cases'. Title above grid: 'Safety'. No counts, no percentages other than 4%, no axes or additional annotations."
+            }
+          ]
+        },
+        {
+          "task_id": "task_03",
+          "gates": {
+            "llm_json_valid": true,
+            "number_fidelity": true,
+            "citation_present": true,
+            "evidence_ledger": true,
+            "claim_mapping_validation": true,
+            "ai_science_boundary": true,
+            "confirmation_gate": true,
+            "qc_passed": true,
+            "manifest_integrity": true,
+            "citations_disclosure": true,
+            "safe_reuse_audit": true
+          },
+          "passed": 11,
+          "possible": 11,
+          "arm": "skill_workflow",
+          "llm": {
+            "calls": 1,
+            "prompt_tokens": 306,
+            "completion_tokens": 716,
+            "total_tokens": 1022,
+            "latency_seconds": 27.423
+          },
+          "repair_rounds": 0,
+          "initial_errors": [],
+          "validation_errors": [],
+          "scenes": [
+            {
+              "title": "Accuracy Across 500 Replicates",
+              "narration": "Across 500 replicates, the model achieved 91% accuracy.",
+              "on_screen_text": "500 replicates → 91% accuracy",
+              "citation": "Replicate runtime study — paragraph 1",
+              "claim_ids": [
+                "claim_src_3e92035b7169_001"
+              ],
+              "visual_prompt": "Clean flat-vector scientific code diagram on white background, left-to-right flow. Left: a stacked grid icon of repeated run blocks labeled '500 replicates'. Arrow into a central rounded rectangle labeled 'Model'. Arrow out to a right-hand result card containing a circular progress ring filled to 91% with the large label '91% accuracy'. Monochrome slate-blue palette with one teal accent for the accuracy ring, thin 2px strokes, generous whitespace, sans-serif labels, no extra numbers, no axes, no decorative imagery."
+            },
+            {
+              "title": "Runtime Reduction and Significance",
+              "narration": "The model reduced runtime by 27%, with p = 0.002.",
+              "on_screen_text": "Runtime −27% | p = 0.002",
+              "citation": "Replicate runtime study — paragraph 1",
+              "claim_ids": [
+                "claim_src_3e92035b7169_001"
+              ],
+              "visual_prompt": "Minimal flat-vector comparison diagram on white background. Two vertical bars of equal width side by side: a taller grey bar labeled 'Baseline runtime' and a shorter teal bar labeled 'Model runtime', with no numeric axis ticks or absolute values. A downward bracket arrow spans the height difference and is annotated '−27% runtime'. Below the bars, a small significance tag reads 'p = 0.002'. Thin 2px strokes, slate-grey and teal palette, sans-serif labels, ample whitespace, no gridlines, no invented values, no decorative elements."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "id": "llm_json_valid",
+      "description": "LLM 返回可解析 JSON 且包含至少一个有效场景"
+    },
+    {
+      "id": "number_fidelity",
+      "description": "画面/旁白中的所有数字均与原始材料一致（独立审计）"
+    },
+    {
+      "id": "citation_present",
+      "description": "每条非装饰场景均带来源标题引用"
+    },
+    {
+      "id": "evidence_ledger",
+      "description": "导出包含完整证据账本（来源 + claim 原文定位）"
+    },
+    {
+      "id": "claim_mapping_validation",
+      "description": "场景映射到真实 claim 且 validate_storyboard 通过"
+    },
+    {
+      "id": "ai_science_boundary",
+      "description": "数据/代码图非 AI 生成；AI 场景仅装饰并标记 ai_generated"
+    },
+    {
+      "id": "confirmation_gate",
+      "description": "付费任务经 preview→confirm→run→collect，指纹与校验和一致"
+    },
+    {
+      "id": "qc_passed",
+      "description": "QC 报告存在且全部检查通过（score = 1.0）"
+    },
+    {
+      "id": "manifest_integrity",
+      "description": "导出 manifest 完整且每个文件 SHA-256 校验通过"
+    },
+    {
+      "id": "citations_disclosure",
+      "description": "CITATIONS.md 与 AI_DISCLOSURE.md 存在且列出 AI 场景"
+    },
+    {
+      "id": "safe_reuse_audit",
+      "description": "相同任务再次预览复用已收集任务，且 job 审计无异常"
+    }
+  ],
+  "total_elapsed_seconds": 113.964
+}

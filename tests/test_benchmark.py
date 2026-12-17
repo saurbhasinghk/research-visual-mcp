@@ -21,3 +21,16 @@ def test_three_arm_benchmark_gradient(tmp_path):
     assert rates["skill_workflow"] == 1.0
     assert (outdir / "SUMMARY.md").exists()
     assert len(data["tasks"]) == 3 and len(data["gates"]) == 9
+
+def test_llm_benchmark_helpers_parse_fenced_json():
+    sys.path.insert(0, str(ROOT / "benchmark"))
+    import run_llm_three_arm as llm
+
+    raw = 'Here is the plan:\n```json\n{"scenes": [{"title": "A", "on_screen_text": "n = 120", ' \
+          '"narration": "", "citation": "Source"}]}\n```'
+    parsed = llm._extract_json(raw)
+    assert parsed is not None
+    clean = llm._clean_scenes(parsed)
+    assert len(clean) == 1 and clean[0]["citation"] == "Source"
+    assert llm._extract_json("not json at all") is None
+    assert llm._clean_scenes({"scenes": [{"title": ""}]}) == []
