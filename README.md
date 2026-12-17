@@ -55,10 +55,10 @@
 - `rv_render_diagram`：`bar` / `line` / `scatter` / `flowchart` / `text_card`
 
 ### 付费生产安全闸门
-- `rv_preview_job`：只预览，不调用供应商
+- `rv_preview_job`：只预览；相同指纹且产物完整的已收集任务自动复用（`reuse_existing=false` 可强制重做）
 - `rv_confirm_job`：一次性确认码绑定任务指纹
 - `rv_run_job`：提交已确认任务
-- `rv_job_status` / `rv_job_collect` / `rv_job_cancel` / `rv_job_audit`
+- `rv_job_status` / `rv_wait_job` / `rv_job_collect` / `rv_job_cancel` / `rv_job_audit`
 
 ### QC 与导出
 - `rv_qc_project`：证据、图像、视频、音频检查

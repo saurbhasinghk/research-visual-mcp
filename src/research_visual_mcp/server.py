@@ -20,6 +20,7 @@ from .store import (
     list_jobs,
     list_projects,
     load_evidence,
+    load_job,
     load_project,
     load_storyboard,
     new_id,
@@ -207,11 +208,20 @@ def rv_preview_job(
     outputs: list[str],
     estimated_cost_usd: float = 0.0,
     metadata: dict[str, Any] | None = None,
+    reuse_existing: bool = True,
 ) -> dict:
-    """Preview a media job without calling a provider. Returns a one-time confirmation code."""
+    """Preview a media job without calling a provider. Returns a one-time confirmation code.
+
+    If an identical collected job with intact outputs exists, it is reused and no new
+    confirmation is issued. Pass reuse_existing=false to force a fresh preview.
+    """
     job = preview_job(project_id, JobModality(modality), provider, payload, outputs,
-                      estimated_cost_usd=estimated_cost_usd, metadata=metadata)
-    return {"job": _dump(job), "confirmation": f"CONFIRM {job.id} {job.confirmation_code}",
+                      estimated_cost_usd=estimated_cost_usd, metadata=metadata,
+                      reuse_existing=reuse_existing)
+    if job.state.value == "collected":
+        return {"job": _dump(job), "reused": True, "confirmation": None,
+                "note": "Identical collected job found with intact outputs; no new paid job is needed."}
+    return {"job": _dump(job), "reused": False, "confirmation": f"CONFIRM {job.id} {job.confirmation_code}",
             "note": "No provider call has been made. Review the full preview before confirming."}
 
 
@@ -231,6 +241,21 @@ def rv_run_job(project_id: str, job_id: str) -> dict:
 def rv_job_status(project_id: str, job_id: str) -> dict:
     """Poll an existing provider task without resubmitting it."""
     return _dump(poll_job(project_id, job_id))
+
+
+@mcp.tool()
+def rv_wait_job(project_id: str, job_id: str, timeout_seconds: int = 20,
+                poll_interval_seconds: float = 3.0) -> dict:
+    """Poll a running job until it leaves running state or the timeout expires (max 55s)."""
+    import time
+    timeout = max(1, min(int(timeout_seconds), 55))
+    interval = max(0.5, min(float(poll_interval_seconds), 10.0))
+    deadline = time.time() + timeout
+    job = load_job(project_id, job_id)
+    while job.state.value == "running" and time.time() < deadline:
+        time.sleep(min(interval, max(0.0, deadline - time.time())))
+        job = poll_job(project_id, job_id)
+    return {"job": _dump(job), "timed_out": job.state.value == "running"}
 
 
 @mcp.tool()

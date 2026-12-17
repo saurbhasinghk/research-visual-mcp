@@ -34,6 +34,26 @@ def _validate_outputs(outputs: list[str]) -> list[str]:
     return clean
 
 
+def _reusable_job(project_id: str, fingerprint: str) -> Job | None:
+    from .store import list_jobs
+    pdir = project_dir(project_id)
+    for existing in list_jobs(project_id):
+        if existing.fingerprint != fingerprint or existing.state != JobState.COLLECTED:
+            continue
+        collected = existing.metadata.get("collected_files", [])
+        if not collected:
+            continue
+        intact = True
+        for item in collected:
+            path = pdir / item["path"]
+            if not path.exists() or sha256_file(path) != item.get("sha256"):
+                intact = False
+                break
+        if intact:
+            return existing
+    return None
+
+
 def preview_job(
     project_id: str,
     modality: JobModality,
@@ -42,6 +62,7 @@ def preview_job(
     outputs: list[str],
     estimated_cost_usd: float = 0.0,
     metadata: dict[str, Any] | None = None,
+    reuse_existing: bool = True,
 ) -> Job:
     project = load_project(project_id)
     settings = get_settings()
@@ -54,6 +75,11 @@ def preview_job(
     adapter = get_adapter(provider, modality)
     cost = max(cost, float(adapter.estimate_cost(modality, payload)))
     fingerprint = canonical_fingerprint({"modality": modality.value, "provider": provider, "payload": payload, "outputs": outputs})
+    if reuse_existing:
+        existing = _reusable_job(project_id, fingerprint)
+        if existing is not None:
+            append_log("job_preview_reused", project_id=project_id, job_id=existing.id)
+            return existing
     job = Job(
         id=new_id("job"),
         project_id=project_id,

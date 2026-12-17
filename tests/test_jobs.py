@@ -31,3 +31,18 @@ def test_budget_limit_blocks_preview():
     p = _project()
     with pytest.raises(ValueError):
         preview_job(p.id, JobModality.IMAGE, "fixture", {"prompt": "x"}, ["assets/a.png"], estimated_cost_usd=2.0)
+
+
+def test_preview_reuses_identical_collected_job():
+    p = _project()
+    payload = {"prompt": "decorative", "size": [512, 512]}
+    job = preview_job(p.id, JobModality.IMAGE, "fixture", payload, ["assets/a.png"])
+    confirm_job(p.id, job.id, f"CONFIRM {job.id} {job.confirmation_code}")
+    submit_job(p.id, job.id)
+    collect_job(p.id, job.id)
+    reused = preview_job(p.id, JobModality.IMAGE, "fixture", payload, ["assets/a.png"])
+    assert reused.id == job.id
+    assert reused.state.value == "collected"
+    fresh = preview_job(p.id, JobModality.IMAGE, "fixture", payload, ["assets/a.png"], reuse_existing=False)
+    assert fresh.id != job.id
+    assert fresh.state.value == "previewed"

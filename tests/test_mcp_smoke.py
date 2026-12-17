@@ -42,4 +42,17 @@ def test_mcp_stdio_tool_chain(tmp_path):
             assert board["validation"]["passed"]
             checked = _result(await session.call_tool("rv_validate_storyboard", {"project_id": pid}))
             assert checked["passed"]
+            preview = _result(await session.call_tool("rv_preview_job", {
+                "project_id": pid, "modality": "image", "provider": "fixture",
+                "payload": {"prompt": "decorative", "size": [256, 256]},
+                "outputs": ["assets/mcp_demo.png"]}))
+            job_id = preview["job"]["id"]
+            _result(await session.call_tool("rv_confirm_job", {
+                "project_id": pid, "job_id": job_id, "confirmation": preview["confirmation"]}))
+            _result(await session.call_tool("rv_run_job", {"project_id": pid, "job_id": job_id}))
+            waited = _result(await session.call_tool("rv_wait_job", {
+                "project_id": pid, "job_id": job_id, "timeout_seconds": 5, "poll_interval_seconds": 0.5}))
+            assert not waited["timed_out"]
+            collected = _result(await session.call_tool("rv_job_collect", {"project_id": pid, "job_id": job_id}))
+            assert collected["state"] == "collected"
     anyio.run(_run)
