@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Deterministic scientific diagrams and academic title cards."""
 from __future__ import annotations
 

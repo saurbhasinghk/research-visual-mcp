@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Four research-visual workflow presets."""
 from __future__ import annotations
 

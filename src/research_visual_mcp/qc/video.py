@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """ffprobe/ffmpeg based video and audio QC."""
 from __future__ import annotations
 

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Image integrity, corner-artifact and contact-sheet QC."""
 from __future__ import annotations
 

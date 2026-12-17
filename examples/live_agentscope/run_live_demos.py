@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Generate real AgentScope demos for research-visual-mcp.
 
 - qwen-image-3.0: text-to-image only (no upload endpoint).

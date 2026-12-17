@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Pydantic data models for research-visual-mcp."""
 from __future__ import annotations
 

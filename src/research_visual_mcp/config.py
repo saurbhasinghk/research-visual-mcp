@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Environment and runtime configuration."""
 from __future__ import annotations
 

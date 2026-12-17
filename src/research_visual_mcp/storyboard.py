@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Storyboard construction and evidence/accuracy validation."""
 from __future__ import annotations
 

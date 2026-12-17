@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """MCP server entry point and tool surface for research-visual-mcp."""
 from __future__ import annotations
 

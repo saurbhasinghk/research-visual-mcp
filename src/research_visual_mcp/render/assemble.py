@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Render storyboard scenes and assemble a research video with ffmpeg."""
 from __future__ import annotations
 

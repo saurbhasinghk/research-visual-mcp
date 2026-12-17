@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Local deterministic diagram adapter."""
 from __future__ import annotations
 

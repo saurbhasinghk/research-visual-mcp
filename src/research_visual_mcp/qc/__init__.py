@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Project-level QC aggregation."""
 from __future__ import annotations
 

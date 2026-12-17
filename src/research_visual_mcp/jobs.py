@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Paid-job safety gate: preview -> confirm -> submit -> poll -> collect -> audit."""
 from __future__ import annotations
 

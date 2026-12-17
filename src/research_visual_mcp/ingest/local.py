@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Local PDF/text ingestion with PyMuPDF and Poppler fallbacks."""
 from __future__ import annotations
 

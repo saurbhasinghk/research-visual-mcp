@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Bohrium CLI wrappers for literature search and structured PDF parsing."""
 from __future__ import annotations
 

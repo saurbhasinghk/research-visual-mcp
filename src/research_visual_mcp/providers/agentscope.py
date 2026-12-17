@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """AgentScope image/video adapter (qwen-image, happywan, wan3.0-video)."""
 from __future__ import annotations
 

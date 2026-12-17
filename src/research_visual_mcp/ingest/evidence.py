@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Source ingestion and evidence-ledger construction."""
 from __future__ import annotations
 

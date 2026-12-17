@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Atomic JSON project store and filesystem helpers."""
 from __future__ import annotations
 

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Provider adapter interface and registry."""
 from __future__ import annotations
 

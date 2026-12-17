@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Export project deliverables with citations, checksums and AI disclosure."""
 from __future__ import annotations
 

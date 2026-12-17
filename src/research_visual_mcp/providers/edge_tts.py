@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Optional Edge TTS adapter; fails clearly when the extra is not installed."""
 from __future__ import annotations
 

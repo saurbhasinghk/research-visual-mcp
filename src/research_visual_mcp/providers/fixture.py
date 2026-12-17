@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Offline fixture provider for tests and end-to-end demos."""
 from __future__ import annotations
 

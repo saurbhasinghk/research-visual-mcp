@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """ShyfAI / Magic-Art image adapter (gpt-image-2.6)."""
 from __future__ import annotations
 
