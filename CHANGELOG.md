@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.3.1] - 2026-12-17
+
+### Added
+- Enforced `RV_HTTP_TOKEN` bearer authentication for Streamable HTTP (`Authorization: Bearer <token>`); non-loopback binds now refuse to start without a token.
+- Automated HTTP auth tests (401 without/wrong token, authenticated MCP handshake, non-loopback guard); tests increased to 26.
+
 ## [0.3.0] - 2026-12-17
 
 ### Added

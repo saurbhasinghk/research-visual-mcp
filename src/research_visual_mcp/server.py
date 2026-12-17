@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import logging
+import secrets
 from pathlib import Path
 from typing import Any
 
@@ -43,6 +44,38 @@ from .storyboard import create_storyboard, validate_storyboard
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 logger = logging.getLogger("research-visual-mcp")
+
+
+class BearerTokenMiddleware:
+    """ASGI middleware enforcing Authorization: Bearer <token> for Streamable HTTP."""
+
+    def __init__(self, app: Any, token: str) -> None:
+        self.app = app
+        self.token = token
+
+    async def __call__(self, scope: dict[str, Any], receive: Any, send: Any) -> None:
+        if scope.get("type") != "http":
+            await self.app(scope, receive, send)
+            return
+        raw_headers = {
+            k.decode("latin-1").lower(): v.decode("latin-1")
+            for k, v in scope.get("headers", [])
+        }
+        auth = raw_headers.get("authorization", "")
+        scheme, _, value = auth.partition(" ")
+        if scheme.lower() != "bearer" or not secrets.compare_digest(value.strip(), self.token):
+            body = b'{"error":"unauthorized","detail":"missing or invalid bearer token"}'
+            await send({
+                "type": "http.response.start", "status": 401,
+                "headers": [
+                    (b"content-type", b"application/json"),
+                    (b"content-length", str(len(body)).encode("ascii")),
+                    (b"www-authenticate", b"Bearer"),
+                ],
+            })
+            await send({"type": "http.response.body", "body": body})
+            return
+        await self.app(scope, receive, send)
 
 mcp = FastMCP(
     "research-visual-mcp",
@@ -352,11 +385,26 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--host", default=get_settings().http_host)
     parser.add_argument("--port", type=int, default=get_settings().http_port)
     args = parser.parse_args(argv)
-    if args.transport == "streamable-http" and args.host not in {"127.0.0.1", "localhost", "::1"}:
-        logger.warning("HTTP mode is intended for localhost; exposing it requires an authenticated reverse proxy")
+    loopback = args.host in {"127.0.0.1", "localhost", "::1"}
+    if args.transport == "streamable-http" and not loopback:
+        logger.warning("HTTP mode on a non-loopback host requires RV_HTTP_TOKEN and/or an authenticated reverse proxy")
     mcp.settings.host = args.host
     mcp.settings.port = args.port
     logger.info("starting research-visual-mcp transport=%s host=%s port=%s", args.transport, args.host, args.port)
+    if args.transport == "streamable-http":
+        token = get_settings().http_token.strip()
+        if not loopback and not token:
+            logger.error("refusing to bind non-loopback host %s without RV_HTTP_TOKEN", args.host)
+            raise SystemExit(2)
+        app = mcp.streamable_http_app()
+        if token:
+            app = BearerTokenMiddleware(app, token)
+            logger.info("HTTP bearer token authentication enabled")
+        else:
+            logger.info("RV_HTTP_TOKEN not set; loopback HTTP mode has no authentication")
+        import uvicorn
+        uvicorn.run(app, host=args.host, port=args.port, log_level=mcp.settings.log_level.lower())
+        return
     mcp.run(transport=args.transport)
 
 
