@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Deterministic three-arm workflow-compliance benchmark for research-visual-mcp.
 
 Arms (all use the offline `fixture` provider so results are reproducible and cost $0):
