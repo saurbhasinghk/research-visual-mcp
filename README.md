@@ -2,11 +2,11 @@
 
 > **一句话**：把论文、摘要和实验材料变成可审核的科研视觉内容——论文解释视频、graphical abstract / 期刊封面、会议报告视觉、招新 / 科普短视频。
 >
-> 作者：牛旭东 ｜ 版本：0.5.0 ｜ 领域：AI4S 科研视觉 / MCP 工作流 ｜ 作品链接：`https://github.com/saurbhasinghk/research-visual-mcp`
+> 作者：牛旭东 ｜ 版本：0.5.1 ｜ 领域：AI4S 科研视觉 / MCP 工作流 ｜ 作品链接：`https://github.com/saurbhasinghk/research-visual-mcp`
 
-**结论先行**：普通生图 / 生视频工具能“画得像”，但很难保证“科研不出错、可追溯、可复现”。research-visual-mcp 用 **25 个 MCP 工具**把流程锁成：证据账本 → 分镜校验 → 代码图 / 装饰 B-roll → 付费确认 → QC → 带引用、校验和与 AI 披露的导出。已完成 **4 类科研视觉工作流**、**36 项自动化测试**、MCP stdio / HTTP 冒烟、离线三组红线基准与**真实 LLM 三臂对照**，以及 **6 个真实兼容网关 demo**（qwen-image-3.0 × 3 + wan3.0-video-prime × 3，6/6 QC 通过，全程不调用上传接口）。
+**结论先行**：普通生图 / 生视频工具能“画得像”，但很难保证“科研不出错、可追溯、可复现”。research-visual-mcp 用 **25 个 MCP 工具**把流程锁成：证据账本 → 分镜校验 → 代码图 / 装饰 B-roll → 付费确认 → QC → 带引用、校验和与 AI 披露的导出。已完成 **4 类科研视觉工作流**、**37 项自动化测试**、MCP stdio / HTTP 冒烟、离线三组红线基准与**真实 LLM 三臂对照**，以及 **6 个真实网关 demo**（qwen-image-3.0 × 3 + wan3.0-video-prime × 3，6/6 QC 通过，全程不调用上传接口）。
 
-![真实兼容网关 demo 预览：qwen-image-3.0 × 3 + wan3.0-video-prime × 3，未调用上传接口](docs/preview.png)
+![真实网关 demo 预览：qwen-image-3.0 × 3 + wan3.0-video-prime × 3，未调用上传接口](docs/preview.png)
 
 ## 一、业务价值：解决什么问题？
 
@@ -30,8 +30,8 @@
 
 ## 三、实际效果
 
-- **真实产物**：6 个兼容网关 demo（3 图 + 3 段 5s / 480P 视频，其中 1 段用 qwen-image 返回 URL 作参考图的 I2V，无上传），全部 QC 通过；另有 4 个合成示例覆盖四类工作流，见 `examples/live_gateway/`。
-- **工程验证**：36 项测试通过；MCP stdio 与 Streamable HTTP 均纳入自动化测试（工具列表、doctor 与调用链）。
+- **真实产物**：6 个网关 demo（3 图 + 3 段 5s / 480P 视频，其中 1 段用 qwen-image 返回 URL 作参考图的 I2V，无上传），全部 QC 通过；另有 4 个合成示例覆盖四类工作流，见 `examples/live_gateway/`。
+- **工程验证**：37 项测试通过；MCP stdio 与 Streamable HTTP 均纳入自动化测试（工具列表、doctor 与调用链）。
 - **三组增益对照（自动审计代理指标，不等同于人工成片质量评估）**：
 
 | 对照臂 | 离线红线（3 任务 × 9 项，fixture） | 真实 LLM 红线（qwen4-max，3 摘要 × 11 项） | 备注 |
@@ -158,11 +158,13 @@ rv_export_project(project_id)
 
 ## 供应商
 
+`gateway` 需遵循当前适配器协议，并非任意服务商可直接接入。
+
 | 能力 | 默认 | 环境变量 |
 |---|---|---|
-| 图片 | 兼容网关 `qwen-image-3.0` | `GATEWAY_API_KEY`、`GATEWAY_MEDIA_BASE_URL` |
+| 图片 | 网关 `qwen-image-3.0` | `GATEWAY_API_KEY`、`GATEWAY_MEDIA_BASE_URL` |
 | 高保真图片编辑 | ShyfAI `gpt-image-2.6` | `SHYFAI_API_KEY`、`SHYFAI_BASE_URL` |
-| 视频 | 兼容网关 `happywan` / `wan3.0-video` | `GATEWAY_MEDIA_BASE_URL` |
+| 视频 | 网关 `happywan` / `wan3.0-video` | `GATEWAY_MEDIA_BASE_URL` |
 | 配音 | Edge TTS（可选） | 无需 Key；需安装 `research-visual-mcp[tts]` |
 | 文献 / PDF | Bohrium CLI 2.12.0（可选） | `BOHR_BIN`；付费命令必须显式 `allow_paid=true` |
 
@@ -176,7 +178,7 @@ rv_export_project(project_id)
 - `examples/graphical_abstract/`：graphical abstract 静态图
 - `examples/talk_visuals/`：5 页会议报告视觉
 - `examples/social_science/`：9:16 科普短视频
-- `examples/live_gateway/`：真实兼容网关 demo（`qwen-image-3.0` + `wan3.0-video-prime`，不上传本地文件）
+- `examples/live_gateway/`：真实网关 demo（`qwen-image-3.0` + `wan3.0-video-prime`，不上传本地文件）
 - `examples/paper_ready_bridge/`：从 paper-ready 的 `results.json` 一键导入证据并导出 graphical abstract
   - `qwen_concept_cover.png`、`qwen_lab_cover.png`、`qwen_social_bg.png`
   - `wan3_neural_t2v.mp4`、`wan3_lab_i2v.mp4`（用 qwen-image 返回 URL 作参考图）、`wan3_social_t2v.mp4`
@@ -196,7 +198,7 @@ uv run python benchmark/run_llm_three_arm.py
 ```
 
 已通过：
-- 36 个单元 / 集成测试；
+- 37 个单元 / 集成测试；
 - 四种工作流的证据校验、渲染、导出与 QC；
 - MCP stdio / Streamable HTTP 自动化冒烟测试；
 - 离线三组红线基准（白板 22.2% / 简单 Prompt 77.8% / 完整流程 100%）；
@@ -204,7 +206,7 @@ uv run python benchmark/run_llm_three_arm.py
 
 ## 成本与 usage 边界（2026-12-17 核实）
 
-兼容网关**有 usage、无实际扣费金额**，因此 `actual_cost_usd` 保持 `null`，`spent_usd` 仍明确是预估：
+网关**有 usage、无实际扣费金额**，因此 `actual_cost_usd` 保持 `null`，`spent_usd` 仍明确是预估：
 
 | 接口 | 实际观察到的 usage | 实际金额 |
 |---|---|---|
@@ -217,14 +219,14 @@ uv run python benchmark/run_llm_three_arm.py
 2. 对已完成视频任务调 `GET /tasks/{task_id}`；`usage` 只有时长/分辨率/数量等，无金额。
 3. 检查 `/models`（无价格字段）、`/openapi.json` 与 `/docs`（均 404）；本地 `media-api-hub` 文档也未提供账单/扣费接口。
 
-**未完成项**：`actual_cost_usd` 的真实记账。阻塞：网关无实际金额与账单 API；需供应商账单接口。价格表只能估算，不能冒充实际扣费。任务 metadata 会保存 `provider_usage` 与 `cost_basis=estimated`。
+**未完成项**：`actual_cost_usd` 的真实记账。阻塞：网关无实际金额与账单 API；需供应商账单接口。价格表只能估算，不能冒充实际扣费。metadata 保存 `provider_usage` / `cost_basis=estimated`。
 
 ## 当前边界
 
 - 支持常见组间比较 / 相关 / 列联表 / 多结局的视觉解释，不替代专业统计咨询；
 - 回归、混合模型、生存分析、贝叶斯推断等复杂统计图需用户提供已验证结果；
 - 自动 claim 抽取是启发式初稿，最终必须人工核对；
-- 已完成 6 个真实兼容网关 demo；完整成片级多镜头生产、成本与供应商稳定性仍需更多验证；
+- 已完成 6 个真实网关 demo；完整成片级多镜头生产、成本与供应商稳定性仍需更多验证；
 - 真实 LLM 三臂对照仅覆盖 qwen4-max、3 个合成摘要与自动红线审计；多模型泛化与人工成片质量评估仍需更多验证；
 - Bohrium 桌面接入方式取决于其 MCP 配置能力，当前先交付 stdio / HTTP 标准 MCP。
 

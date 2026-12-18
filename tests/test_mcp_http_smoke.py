@@ -129,3 +129,13 @@ def test_mcp_http_non_loopback_requires_token(tmp_path):
     )
     assert proc.returncode != 0
     assert "RV_HTTP_TOKEN" in (proc.stdout + proc.stderr)
+
+def test_doctor_accepts_compatible_gateway_key_alias(monkeypatch):
+    from research_visual_mcp.server import rv_doctor
+
+    monkeypatch.delenv("GATEWAY_API_KEY", raising=False)
+    monkeypatch.setenv("AGENTSCOPE_API_KEY", "legacy-test-key")
+    result = rv_doctor()
+    check = next(c for c in result["checks"] if c["name"] == "GATEWAY_API_KEY")
+    assert check["pass"]
+    assert "compatible alias" in check["detail"]

@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.5.1] - 2026-12-18
+
+### Fixed
+- `rv_doctor` now recognizes generic and compatible-alias gateway keys, and reports optional media/chat base URL configuration.
+- README clarifies that `gateway` requires the current adapter contract; `.env.example` documents placeholder replacement.
+
+### Tests
+- 37 tests passing locally and in GitHub Actions CI.
+
 ## [0.5.0] - 2026-12-17
 
 ### Added

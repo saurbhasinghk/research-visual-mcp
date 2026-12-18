@@ -201,8 +201,15 @@ def rv_doctor() -> dict:
         add("rv_root_writable", True, str(settings.root))
     except Exception as exc:  # noqa: BLE001 - diagnostic reports the failure
         add("rv_root_writable", False, str(exc))
-    for env_name in ("GATEWAY_API_KEY", "SHYFAI_API_KEY"):
-        add(env_name, bool(os.getenv(env_name)), "set" if os.getenv(env_name) else "not set", required=False)
+    gateway_key = (os.getenv("GATEWAY_API_KEY", "").strip() or os.getenv("AGENTSCOPE_API_KEY", "").strip()
+                   or os.getenv("WAN3_API_KEY", "").strip())
+    add("GATEWAY_API_KEY", bool(gateway_key), "set (generic or compatible alias)" if gateway_key else "not set",
+        required=False)
+    for env_name in ("GATEWAY_MEDIA_BASE_URL", "GATEWAY_CHAT_BASE_URL"):
+        add(env_name, bool(os.getenv(env_name)), "set" if os.getenv(env_name) else "not set (default/fallback)",
+            required=False)
+    add("SHYFAI_API_KEY", bool(os.getenv("SHYFAI_API_KEY")), "set" if os.getenv("SHYFAI_API_KEY") else "not set",
+        required=False)
     bohr_path = shutil.which(settings.bohr_bin) or shutil.which("bohr")
     add("bohr_cli", bool(bohr_path), bohr_path or "not found (optional)", required=False)
     try:
